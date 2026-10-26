@@ -4594,6 +4594,24 @@
     "colibri-bounty push 349caf3..d299d30 (the live close)",
     "docscan selftest rows: password makerbase (user = None) / password makerbase(user=None) / password makerbase (db_password: str = None)"
    ]
+  },
+  {
+   "id": "EV-286-CHAIN-MAC-POSITIONAL-LEGACY-FOUR-ROUND-ARC",
+   "date": "2026-10-26",
+   "repo": "Tools (adversary-gate/adversary_audit.py - the notarization auditor's HMAC chain legacy exemption)",
+   "layer": "marketplace 0.3.9 gate BLOCK (2026-10-25, canonical queue item) -> WARN (gate_20261026-012027.md) -> WARN (gate_20261026-014616.md) -> WARN (gate_20261026-023532.md) -> CLEAR (gate_20261026-024913.md), all tier 2",
+   "caught": "Original BLOCK: _verify_chain_mac decided the mac-less 'legacy-unsigned' exemption by comparing the note's OWN `when` to the key stamp - every note field is forger-controlled, so when=20000101-000000 exempted any mac-less forgery in a keyed repo (the HMAC chain never had to be defeated; the 2026-10-23 fix had removed only the mac_key_created seed). Then every remediation round caught something real on the author's own fix: r1 WARN - the positional walk re-walked full history per note (O(notes x history) git-notes subprocesses); r2 WARN - the memoization cached FAILED notes reads as 'no note' process-wide, a sticky transient failure that reopened the exact fail-open path the fix closed plus a false-fail chain-prior path; r3 WARN - refusing to cache all rc!=0 un-cached git's definitive rc==1 'no note found' and returned the r1 cost.",
+   "severity": "original = security fail-open in the detection layer (G39 layer 3); round findings = perf regression + fail-open reintroduction",
+   "author_initially": "verified against current bytes before fixing (G35) and reproduced live (stripped-mac + backdated note audited clean) - but the author's contract accepted the walk cost too glibly and the author's first memoization was wrong twice (cached failures, then cached nothing negative)",
+   "resolution": "legacy is POSITIONAL (_first_keyed_ancestor: legacy iff no ancestor note carries a mac - history order is unfakeable without a SHA rewrite, which trips the notarization chain); _note_mac memoizes rc==0 reads and the definitive rc==1 absent-note (empirically pinned), never genuine error codes; walk failures fail closed in both branches (the mac-present silent-GENESIS degrade also removed). RED-first rows every round (61 -> 62 -> 63 -> 64/64; install 97/97); commits a478603 + 96f0415 + 28861e9 + 9af400f (CLEAR; enforcement runtime re-activated at 9af400f). Residual: per-repo CI .githooks copies re-vendor on their next install/activate sweep.",
+   "refs": [
+    "Tools docs/plans/2026-10-26-chain-mac-legacy-positional.md",
+    "Tools .adversary/reviews/gate_20261026-012027.md",
+    "Tools .adversary/reviews/gate_20261026-014616.md",
+    "Tools .adversary/reviews/gate_20261026-023532.md",
+    "Tools .adversary/reviews/gate_20261026-024913.md",
+    "Tools docs/remediation_manifest.json (2026-10-26 row)"
+   ]
   }
  ]
 }

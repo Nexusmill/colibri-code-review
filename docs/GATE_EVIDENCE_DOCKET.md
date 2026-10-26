@@ -1312,3 +1312,17 @@ CLEAR. Full row: gate_evidence.json EV-235-BOUNTY-T3-FORGE-PATH.
 **Resolution:** FIXED at canonical and landed: Tools 0511de1 (two bounds: call-target adjacency + credential-role-prefix guard; SCAN_LOGIC_VERSION v2; 11 new selftest rows incl. every trigger). The same commit carried the WARN-evidence law and the push-guard remedy (a), supplying the CLEAR rows the certified catalog needed - the post-commit activate installed generation 0511de17e88a (the day-long lag closed). Live proof: the colibri-bounty push passed the docs barrier and landed the same session.
 
 **Refs:** Tools .adversary/reviews/gate_20261025-{200844,202537,204128,211823}.md; Tools 0511de1; colibri-bounty 349caf3..d299d30.
+
+## 2026-10-26 Tools: chain-mac legacy exemption made POSITIONAL - the marketplace BLOCK plus THREE real WARN catches on the author's own fix, four rounds to CLEAR (EV-286)
+
+**Layer:** marketplace 0.3.9 gate BLOCK (2026-10-25, canonical queue item) -> WARN (gate_20261026-012027) -> WARN (gate_20261026-014616) -> WARN (gate_20261026-023532) -> CLEAR (gate_20261026-024913), all tier 2.
+
+**Caught:** the original BLOCK finding: `_verify_chain_mac` decided the mac-less "legacy-unsigned" exemption by comparing the note's OWN `when` to the key stamp - every note field is forger-controlled, so `when=20000101-000000` exempted any mac-less forgery in a keyed repo (the HMAC chain never had to be defeated; the 2026-10-23 fix had removed only the `mac_key_created` seed). Reproduced live before the fix: a stripped-mac + backdated note audited clean. Then every remediation round caught something real on the author's own fix: r1 WARN - the positional walk re-walked full history per note (O(notes x history) git-notes subprocesses); r2 WARN - the memoization cached FAILED notes reads as "no note" process-wide, a sticky transient failure that reopened the exact fail-open path the fix closed (plus a false-fail chain-prior path); r3 WARN - refusing to cache all rc!=0 un-cached git's definitive rc==1 "no note found" and returned the r1 cost.
+
+**Severity:** original = security fail-open in the detection layer (G39 layer 3); round findings = perf regression + fail-open reintroduction. All real, all fixed.
+
+**Author's initial reaction:** the flaw was verified against current bytes before fixing (G35) and reproduced live - but the author's contract accepted the walk cost too glibly, and the author's first memoization was wrong twice (cached failures, then cached nothing negative). The gate was right every round; no rebuttals were filed.
+
+**Resolution:** legacy is POSITIONAL (`_first_keyed_ancestor`: legacy iff no ancestor note carries a mac - history order is unfakeable without a SHA rewrite, which trips the notarization chain); `_note_mac` memoizes rc==0 reads and the definitive rc==1 absent-note (empirically pinned), never genuine error codes; walk failures fail closed in both branches (the mac-present silent-GENESIS degrade also removed). RED-first rows every round (battery 61 -> 62 -> 63 -> 64/64; install 97/97); commits a478603 + 96f0415 + 28861e9 + 9af400f (CLEAR; enforcement runtime re-activated at 9af400f, closing the catalog-lag the two WARN catalog commits opened). Residual: per-repo CI .githooks copies re-vendor on their next install/activate sweep.
+
+**Refs:** Tools docs/plans/2026-10-26-chain-mac-legacy-positional.md; Tools .adversary/reviews/gate_20261026-{012027,014616,023532,024913}.md; Tools docs/remediation_manifest.json (2026-10-26 row); commits a478603, 96f0415, 28861e9, 9af400f.
