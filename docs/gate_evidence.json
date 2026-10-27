@@ -4612,6 +4612,22 @@
     "Tools .adversary/reviews/gate_20261026-024913.md",
     "Tools docs/remediation_manifest.json (2026-10-26 row)"
    ]
+  },
+  {
+   "id": "EV-287-GATE-CLEANUP-MIS-STAGED-CAP",
+   "date": "2026-10-26",
+   "repo": "Tools (adversary-gate/adversary_gate.py _warn_flagged_audits + MAX_FILE_BYTES; tiering_selftest.py)",
+   "layer": "gate-review BLOCK (tier 2, artifact .adversary/reviews/gate_20261026-222111.md), then CLEAR (artifact gate_20261026-222507.md)",
+   "caught": "(HIGH) the first staging captured the PRE-cap-edit blob: the diff added the adjudicated-row skip while the staged engine still carried MAX_FILE_BYTES = 300_000 at 300,299 bytes. Because the runtime-catalog rule stages the whole certified catalog, the gate's own budget check refused every catalog-touching commit - and the committed generation would have been permanently ungateable. The author's --context asserted the 320_000 bump while the staged bytes did not contain it; the catch exists only because the gate reviews STAGED bytes, not the working tree. The reviewer quoted the staged constant and the missing hunk verbatim.",
+   "severity": "HIGH (evidence integrity / self-ungateable engine); no product code affected",
+   "author_initially": "Claimed the 320_000 bump as landed while only the working tree carried it; the reviewer was right. No rebuttal filed - the fix was to re-stage the current working-tree bytes and re-review.",
+   "resolution": "FIXED + landed: re-staged both files (staged engine 300,456 bytes, MAX_FILE_BYTES = 320_000 at line 247), re-review CLEAR gate_20261026-222507, Tools commit 429de1d (notarized; runtime activated). Verification after the cap change: gate_selftest 235/235, tiering_selftest 68/68. The same commit's _warn_flagged_audits skip reconciles the three Nexusmill legacy audit rows (EV-261, EV-263 x2) so verify is clean; _unshippable_audits deliberately unchanged, so pushes stay strict.",
+   "refs": [
+    "Tools .adversary/reviews/gate_20261026-222111.md (BLOCK, HIGH) + gate_20261026-222507.md (CLEAR)",
+    "Tools commit 429de1d (notarized CLEAR note)",
+    "Nexusmill .adversary/audit_findings.jsonl (3 adjudicated rows; backup .bak-20261026)",
+    "Tools docs/remediation_manifest.json (2026-10-26 row)"
+   ]
   }
  ]
 }

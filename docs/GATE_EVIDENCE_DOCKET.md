@@ -1326,3 +1326,17 @@ CLEAR. Full row: gate_evidence.json EV-235-BOUNTY-T3-FORGE-PATH.
 **Resolution:** legacy is POSITIONAL (`_first_keyed_ancestor`: legacy iff no ancestor note carries a mac - history order is unfakeable without a SHA rewrite, which trips the notarization chain); `_note_mac` memoizes rc==0 reads and the definitive rc==1 absent-note (empirically pinned), never genuine error codes; walk failures fail closed in both branches (the mac-present silent-GENESIS degrade also removed). RED-first rows every round (battery 61 -> 62 -> 63 -> 64/64; install 97/97); commits a478603 + 96f0415 + 28861e9 + 9af400f (CLEAR; enforcement runtime re-activated at 9af400f, closing the catalog-lag the two WARN catalog commits opened). Residual: per-repo CI .githooks copies re-vendor on their next install/activate sweep.
 
 **Refs:** Tools docs/plans/2026-10-26-chain-mac-legacy-positional.md; Tools .adversary/reviews/gate_20261026-{012027,014616,023532,024913}.md; Tools docs/remediation_manifest.json (2026-10-26 row); commits a478603, 96f0415, 28861e9, 9af400f.
+
+## 2026-10-26 Tools: gate cleanup BLOCKed by its own reviewer - the author's cap bump lived only in the working tree (EV-287)
+
+**Layer:** gate-review BLOCK (tier 2, gate_20261026-222111) -> CLEAR (gate_20261026-222507).
+
+**Caught:** the author staged the adjudicated-row skip and the new selftest, then bumped `MAX_FILE_BYTES` 300_000 -> 320_000 in the working tree WITHOUT re-staging. The staged engine was 300,299 bytes against the staged cap 300_000, and because a certified-catalog file was staged the gate's runtime-catalog budget check refuses before any review - the same refusal the bump existed to fix. Impact if landed: the committed engine would exceed its own cap, so every future Tools commit staging a catalog file would be refused and the installed generation could not gate catalog changes at all. The reviewer quoted the staged constant and the absent hunk; the author's `--context` claim was false against the staged bytes.
+
+**Severity:** HIGH (evidence integrity / self-ungateable engine); no product code affected.
+
+**Author's initial reaction:** the context asserted the bump as landed; the reviewer was right and the claim was wrong. No rebuttal filed - the fix was to re-stage and re-review.
+
+**Resolution:** FIXED + landed: re-staged both files (staged engine 300,456 bytes, cap 320_000 at line 247), re-review CLEAR gate_20261026-222507, Tools commit 429de1d (notarized; runtime activated). Verification after the cap change: gate_selftest 235/235, tiering_selftest 68/68. The same commit's `_warn_flagged_audits` skip reconciles the three Nexusmill legacy audit rows (EV-261, EV-263 x2) so `verify` is clean; `_unshippable_audits` is deliberately unchanged, so pushes stay strict.
+
+**Refs:** Tools .adversary/reviews/gate_20261026-222111.md (BLOCK) + gate_20261026-222507.md (CLEAR); Tools 429de1d; Nexusmill .adversary/audit_findings.jsonl (3 adjudicated rows, backup .bak-20261026).
