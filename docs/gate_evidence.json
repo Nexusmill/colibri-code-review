@@ -4664,10 +4664,10 @@
     {
       "id": "EV-290-CRUCIBLE-TRIAGE-DOCSTRING-DRIFT",
       "date": "2026-10-27",
-      "repo": "Crucible (triage CR-T1..T5: match_llm.py, tiers/bench.py, run.py, patch_util.py, tiers/verify_diff.py, tiers/propose.py + tests; docs/TRIAGE_2026-10-27.md)",
+      "repo": "Crucible",
       "layer": "gate-review WARN informational (gate_20261027-081611, commit 01f8f7f) then instant CLEAR on the fix (gate_20261027-082130, commit ae58d44)",
       "caught": "CR-T3 changed measure_pair's return from a 2-tuple to (result, deltas, pair_raw) but left the docstring's first line naming the old 2-tuple - a documented-contract drift the reviewer flagged while explicitly noting no in-tree caller was affected (run.py was updated in the same change).",
-      "severity": "Informational/doc-drift only; the class matters more than the instance: an annotated return shape is a CONTRACT future callers write against, and the gate enforced it even with zero broken callers.",
+      "severity": "LOW",
       "author_initially": "The tranche's own contract (CR-T3) enumerated the record fields but never named the docstring line as a sibling site - an incomplete sibling ledger on a signature change, the exact class G41's COMPLETE-ledger rule exists for.",
       "resolution": "FIXED same-session: commit ae58d44 (docstring names the 3-tuple; instant CLEAR). The Crucible triage itself: 60 hunt findings -> 57 refuted, 3 trivial, and 4 REAL defects the hunt never saw (two funnel-twin backports FC-R2-13a/b, the bench record-fidelity gap from the T2 zero-acceptance verification, the GNU-patch path-containment gap); suite 60 passed; 5 G35 rows. The FC-R2-6..14 funnel tranche the same day cleared on the FIRST round (gate_20261027-071152) - contracts-first plus complete sibling ledgers is what bought it.",
       "refs": [
@@ -4680,10 +4680,10 @@
     {
       "id": "EV-291-CRUCIBLE-BC-GATE-ARC",
       "date": "2026-10-27",
-      "repo": "Crucible (owner ruling B+C: crucible/tiers/bench.py, crucible/types.py, crucible/run.py + two test files + docs; CR-T6/CR-T7 contracts in docs/TRIAGE_2026-10-27.md)",
+      "repo": "Crucible",
       "layer": "gate-review BLOCK (gate_20261027-095316, adjudicated 5 findings / 4 anchored / 1 unresolved-file) then CLEAR on the fixed bytes (gate_20261027-100403, commit c8cbee7; adjudication marked all 5 fixed)",
       "caught": "Two LOW findings named in the artifact: (1) --bench-rounds rode the run record RAW while measure_pair silently clamped to >=1 - a --bench-rounds 0 would have written an internally inconsistent measurement-conditions record, the exact property this pipeline exists to guarantee; (2) two test comments still described the retired pre-CR-T7 noise formula (2*1.41) while the code computes the SE-based gate (2*0.577 for the fixture) - overstating the safety margin ~2.45x for anyone calibrating near the floor.",
-      "severity": "Both informational/LOW - the measurement itself was correct; the record-truth class (1) is the recurring measurement-conditions discipline, and (2) is comment-vs-code drift on a SAFETY-GATE test.",
+      "severity": "LOW",
       "author_initially": "The CR-T7 contract enumerated run.py wiring but not the CLI-boundary clamp as a sibling site - the same incomplete-sibling-ledger class as EV-290; and the CR-T3 test comments were written against the old formula and never re-derived when CR-T7 replaced it (comments that state invariants must be re-derived with the code, not carried).",
       "resolution": "FIXED in the same staged set: bench_rounds is clamped at the CLI boundary in main() BEFORE the record is built (record and measurement agree by construction); both comments now state the SE-based threshold. Commit c8cbee7 CLEAR, suite 68 passed, 8 RED-first pins. Arc: BLOCK -> fix -> CLEAR, one cycle, zero prose rebuttals.",
       "refs": [
@@ -4725,6 +4725,28 @@
       "author_initially": "zcode agent (GLM)",
       "resolution": "Rewritten same session: build the full alternating message sequence per episode (consecutive same-side lines merge), then emit user-anchored sliding windows of up to 8 messages. Verified live: 5,253 windows, correctly alternating roles, real content.",
       "refs": "E:/AI/doctor-ai/.adversary/reviews/gate_20261027-104635.md; E:/AI/doctor-ai/scripts/extract_tenth_doctor.py"
+    },
+    {
+      "id": "EV-DOCTORAI-S2-GATE4",
+      "date": "2026-10-27",
+      "repo": "doctor-ai",
+      "layer": "adversarial pre-commit gate BLOCK (artifact gate_20261027-144733)",
+      "caught": "Round 4, one class three ways - silent data-loss in the lorebook writers: (1) wire_sillytavern.py still carried the dead TextExtracts fetch and wrote worlds/Doctor Who.json UNCONDITIONALLY, so a rerun would overwrite the working lorebook with an empty file while printing success; (2) the same fetch keyed extracts by redirect-resolved titles but looked them up by requested titles - redirected pages silently dropped; (3) rebuild_lorebook.py wrote OUT unconditionally on total fetch failure with no backup.",
+      "severity": "MEDIUM",
+      "author_initially": "zcode agent (GLM)",
+      "resolution": "Fixed same session: dead fetch+writer DELETED from wire_sillytavern.py (pointer to rebuild_lorebook.py instead); rebuild_lorebook.py now aborts on zero entries before touching the file and backs it up before overwrite. Fresh-verified: py_compile x3, rebuild produced 16 entries + .bak file.",
+      "refs": "E:/AI/doctor-ai/.adversary/reviews/gate_20261027-144733.md; E:/AI/doctor-ai/scripts/wire_sillytavern.py; E:/AI/doctor-ai/scripts/rebuild_lorebook.py"
+    },
+    {
+      "id": "EV-292-NEXUSMILL-G46-ENFORCEMENT-ARC",
+      "date": "2026-10-27",
+      "repo": "Nexusmill",
+      "layer": "gate-review BLOCK (4 findings - 1 anchored, 3 partial; artifact gate_20261027-145224 family) then CLEAR on the fixed bytes (commit 976b19a5; adjudication: 11 findings fixed across the arc)",
+      "caught": "(1) MEDIUM: the Bash detector matched bare MENTIONS of work_summary.py/memory_write (rg/git log/cat) - a search would have cleared the write-when-said gate without any memory write, the exact fact-loss class the feature exists to stop; (2) LOW: the recorder ignored ZSKILL_GATE_STATE_DIR, splitting stamps from the reader (G46 silently dead under a supported override); (3) LOW: the SessionStart stamp had no test off-switch, so the hook regression test would mutate the live ledger; (4) LOW: semantic-store writes (G40 PRIMARY - E:/repo-memory paths, the *_memory_write MCP tool) were invisible to the recorder, causing false refusals on compliant sessions.",
+      "severity": "MEDIUM",
+      "author_initially": "Shipped the recorder with substring matching and no override/test-switch - the enforcement feature itself was built without the adversarial edge-case pass its own gate then applied. Two PS 5.1 traps were also found in self-verification BEFORE the gate (-AsHashtable absent; Set-Content utf8 BOM makes node JSON.parse fail-open - fixed to BOM-less WriteAllText).",
+      "resolution": "FIXED in the staged bytes, each behaviorally re-verified: invocation-anchored Bash matching (mention-only rg/git-log runs leave the stamp unchanged while python work_summary.py bumps it), STATE_DIR honored, NEXUSMILL_MEM_MARK_OFF + override-dir test safety, E:/repo-memory paths + mcp__.*_memory_write in the matcher and recorder. Commit 976b19a5 CLEAR.",
+      "refs": "Nexusmill .adversary/reviews/gate_20261027-145224.md (BLOCK round); Nexusmill commit 976b19a5; Nexusmill docs/GLOBAL_RULES.md G46 (owner order 2026-10-27, TextGen WebUI data loss); auto-memory program-resume-2026-10-27.md"
     }
   ]
 }
