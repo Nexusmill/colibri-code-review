@@ -1340,3 +1340,17 @@ CLEAR. Full row: gate_evidence.json EV-235-BOUNTY-T3-FORGE-PATH.
 **Resolution:** FIXED + landed: re-staged both files (staged engine 300,456 bytes, cap 320_000 at line 247), re-review CLEAR gate_20261026-222507, Tools commit 429de1d (notarized; runtime activated). Verification after the cap change: gate_selftest 235/235, tiering_selftest 68/68. The same commit's `_warn_flagged_audits` skip reconciles the three Nexusmill legacy audit rows (EV-261, EV-263 x2) so `verify` is clean; `_unshippable_audits` is deliberately unchanged, so pushes stay strict.
 
 **Refs:** Tools .adversary/reviews/gate_20261026-222111.md (BLOCK) + gate_20261026-222507.md (CLEAR); Tools 429de1d; Nexusmill .adversary/audit_findings.jsonl (3 adjudicated rows, backup .bak-20261026).
+
+## 2026-10-26 colibri-bounty: a --context claim that was not in the staged bytes - the second mis-stage of the session (EV-288)
+
+**Layer:** gate-review BLOCK (tier 2, gate_20261026-233232), fixed across rounds 3-6 to CLEAR (gate_20261027-002843).
+
+**Caught:** the round-2 rebuttal asserted the vacuous p2 key-guard test had been reworked, but the fix existed only in the working tree; the index still held the old version because the re-stage step had been dropped from the command. The reviewer quoted the staged test and rejected the claim. The same class as EV-287 (the Tools cap bump), about an hour apart, by the same agent. The round also caught a real MEDIUM: tier_state classified a truncated non-empty dump as 'ran', a false measured zero.
+
+**Severity:** MEDIUM evidence-integrity finding, plus a real MEDIUM reporting defect.
+
+**Author's initial reaction:** claimed a staged fix that was not staged; no rebuttal, the gate was right.
+
+**Resolution:** re-staged with explicit `git show :<path>` content checks before every later round; tier_state gained a distinct 'corrupt' state rendered CORRUPT; the unreadable-dump guards were completed (UnicodeError, non-dict items, non-string fields); the ledger release clamp was hardened against cross-instance stale holds; commit c2871e1 (CLEAR, notarized), qwen artifacts 94a358d.
+
+**Refs:** colibri-bounty .adversary/reviews/gate_20261026-233232.md + gate_20261027-002843.md; c2871e1; docs/FIX_CONTRACTS_2026-10-26.md; docket EV-287.

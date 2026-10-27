@@ -4628,6 +4628,22 @@
     "Nexusmill .adversary/audit_findings.jsonl (3 adjudicated rows; backup .bak-20261026)",
     "Tools docs/remediation_manifest.json (2026-10-26 row)"
    ]
+  },
+  {
+   "id": "EV-288-FUNNEL-ROUND-CONTEXT-MIS-STAGED",
+   "date": "2026-10-26",
+   "repo": "colibri-bounty (funnel round 1, pre-commit gate)",
+   "layer": "gate-review BLOCK (tier 2, artifact gateway .adversary/reviews/gate_20261026-233232.md)",
+   "caught": "(MEDIUM, evidence integrity) the round-2 --context asserted that the vacuous test_p2_key_guard_accepts_bounty_llm_model had been reworked, but the fix existed only in the working tree - the index still held the old ([], []) test because the re-stage step had been dropped from the command. The reviewer quoted the staged test and rejected the claim. The SAME mis-staging class as EV-287 (Tools cap bump), about one hour apart, by the same agent. The same round also caught a REAL MEDIUM: my tier_state still classified a truncated non-empty dump as 'ran', so the reporting table would have shown a false measured zero.",
+   "severity": "MEDIUM (assurance/evidence integrity; no runtime defect) + a real MEDIUM reporting defect in the same round",
+   "author_initially": "Claimed a staged fix that was not staged; the gate was right. No rebuttal filed.",
+   "resolution": "Re-staged and verified with git show :<path> before the next round (content checks in the --context itself); tier_state gained a distinct 'corrupt' state rendered CORRUPT, the unreadable-dump guards were completed (UnicodeError, non-dict items, non-string fields), and the release clamp was hardened against cross-instance stale holds across rounds 3-6. Round 6 WARN -> round 7 CLEAR gate_20261027-002843; commit c2871e1; qwen hunt artifacts 94a358d.",
+   "refs": [
+    "colibri-bounty .adversary/reviews/gate_20261026-233232.md + gate_20261027-002843.md",
+    "colibri-bounty commit c2871e1 (notarized CLEAR)",
+    "docs/FIX_CONTRACTS_2026-10-26.md",
+    "docket EV-287 (the same class in Tools)"
+   ]
   }
  ]
 }
