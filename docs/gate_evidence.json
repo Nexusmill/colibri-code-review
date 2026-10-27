@@ -4644,6 +4644,38 @@
     "docs/FIX_CONTRACTS_2026-10-26.md",
     "docket EV-287 (the same class in Tools)"
    ]
+  },
+  {
+   "id": "EV-289-FUNNEL-ROUND2-SEVEN-ROUND-ARC",
+   "date": "2026-10-27",
+   "repo": "colibri-bounty (funnel round 2: metrics.py, p2_llm.py, p2_inv.py, s2.py, match_llm.py + tests; docs/FIX_CONTRACTS_2026-10-27.md)",
+   "layer": "gate-review BLOCK x4 (.adversary/reviews/gate_20261027-022138, -024018, -030458, -032242), WARN x2 (-033611, -034600), CLEAR (-040056); seven rounds",
+   "caught": "(20 findings over six non-CLEAR rounds) r1: metrics docstring vs the implemented formula (my own denominator reading was under-documented); score_by_severity could report severity_acc 2.0; a manifest row cited a nonexistent test; s2 used a shared temp path (the REPLAY-F1e class I had just recorded); the new string-aware scan dropped arrays after an unpaired prose quote. r2: an earlier NON-EMPTY notes array still won over the findings array; a starved '[]' reply with malformed usage booked 0 output (money-safety); a failure row without a suite summary kept failed=0; pid temps stopped torn files but not cross-writer PAIRING; the slice and headline severity metrics disagreed and my manifest claim 'agrees with score()' was FALSE. r3: a billed 200 with an unusable body booked no spend; an example array of findings-shaped dicts still won; the rows-are-evidence fallback overrode a REAL passing summary; phrase text downgraded a green run; two stale reapers could both proceed. r4: the round-3 atomic-rename reap renamed the WINNER's fresh lock - my round-3 --context claim that 'a concurrent reaper can never unlink a FRESH lock' was FALSE; a released lock was misread as held. r5: a green summary plus a spoofed failure row still projected a candidate. r6: the headroom docstring still said chars/4; the adjudicator's prose-reply ordering could pick a decoy.",
+   "severity": "Two MEDIUM-value classes (spend under-booking on malformed/unusable bodies; evidence loss or phantom candidates in the invariant tier) plus metric-integrity and concurrency findings; all fixed RED-first, none shipped.",
+   "author_initially": "Twice asserted things the bytes did not support. (1) r2's manifest claim that severity_acc 'agrees with score()' was false - the fix was a distinct numerator over a record denominator, a mixed unit. (2) r3's --context claim that the atomic rename prevented fresh-lock reaping was false - r4 produced the exact interleaving. Both were resolved by changing the CODE, never by re-arguing: the metrics became per-pair on both surfaces, and the lock reap was REMOVED (a reaper cannot prove identity with the available primitives) in favour of a loud, actionable refusal.",
+   "resolution": "FIXED + landed: colibri-bounty commit e15557af (notarized CLEAR for its 10 reviewed files; 11 files changed including the contracts doc). Suite 531 passed / 1 skipped; 14 G35 rows in the same commit; the seven-round record and per-round disposition tables live in docs/FIX_CONTRACTS_2026-10-27.md. Lesson candidate for the recurrence container: a metric or claim must be checked against the OTHER surface it claims to agree with before it is written into evidence.",
+   "refs": [
+    "colibri-bounty .adversary/reviews/gate_20261027-022138.md, -024018.md, -030458.md, -032242.md, -033611.md, -034600.md, -040056.md",
+    "colibri-bounty commit e15557af",
+    "colibri-bounty docs/FIX_CONTRACTS_2026-10-27.md (triage ledger + FC-R2 contracts + Gate rounds 1-6 tables)",
+    "colibri-bounty docs/remediation_manifest.json (14 round-2 rows)"
+   ]
+  },
+  {
+   "id": "EV-290-CRUCIBLE-TRIAGE-DOCSTRING-DRIFT",
+   "date": "2026-10-27",
+   "repo": "Crucible (triage CR-T1..T5: match_llm.py, tiers/bench.py, run.py, patch_util.py, tiers/verify_diff.py, tiers/propose.py + tests; docs/TRIAGE_2026-10-27.md)",
+   "layer": "gate-review WARN informational (gate_20261027-081611, commit 01f8f7f) then instant CLEAR on the fix (gate_20261027-082130, commit ae58d44)",
+   "caught": "CR-T3 changed measure_pair's return from a 2-tuple to (result, deltas, pair_raw) but left the docstring's first line naming the old 2-tuple - a documented-contract drift the reviewer flagged while explicitly noting no in-tree caller was affected (run.py was updated in the same change).",
+   "severity": "Informational/doc-drift only; the class matters more than the instance: an annotated return shape is a CONTRACT future callers write against, and the gate enforced it even with zero broken callers.",
+   "author_initially": "The tranche's own contract (CR-T3) enumerated the record fields but never named the docstring line as a sibling site - an incomplete sibling ledger on a signature change, the exact class G41's COMPLETE-ledger rule exists for.",
+   "resolution": "FIXED same-session: commit ae58d44 (docstring names the 3-tuple; instant CLEAR). The Crucible triage itself: 60 hunt findings -> 57 refuted, 3 trivial, and 4 REAL defects the hunt never saw (two funnel-twin backports FC-R2-13a/b, the bench record-fidelity gap from the T2 zero-acceptance verification, the GNU-patch path-containment gap); suite 60 passed; 5 G35 rows. The FC-R2-6..14 funnel tranche the same day cleared on the FIRST round (gate_20261027-071152) - contracts-first plus complete sibling ledgers is what bought it.",
+   "refs": [
+    "Crucible .adversary/reviews/gate_20261027-081611.md (WARN), gate_20261027-082130.md (CLEAR)",
+    "Crucible commits 01f8f7f, ae58d44",
+    "Crucible docs/TRIAGE_2026-10-27.md + docs/T2_ZERO_ACCEPTANCE_VERIFICATION.md + docs/remediation_manifest.json (5 rows)",
+    "colibri-bounty commit 0b9dc14 (FC-R2-6..14, first-round CLEAR gate_20261027-071152)"
+   ]
   }
  ]
 }
