@@ -4676,6 +4676,22 @@
     "Crucible docs/TRIAGE_2026-10-27.md + docs/T2_ZERO_ACCEPTANCE_VERIFICATION.md + docs/remediation_manifest.json (5 rows)",
     "colibri-bounty commit 0b9dc14 (FC-R2-6..14, first-round CLEAR gate_20261027-071152)"
    ]
+  },
+  {
+   "id": "EV-291-CRUCIBLE-BC-GATE-ARC",
+   "date": "2026-10-27",
+   "repo": "Crucible (owner ruling B+C: crucible/tiers/bench.py, crucible/types.py, crucible/run.py + two test files + docs; CR-T6/CR-T7 contracts in docs/TRIAGE_2026-10-27.md)",
+   "layer": "gate-review BLOCK (gate_20261027-095316, adjudicated 5 findings / 4 anchored / 1 unresolved-file) then CLEAR on the fixed bytes (gate_20261027-100403, commit c8cbee7; adjudication marked all 5 fixed)",
+   "caught": "Two LOW findings named in the artifact: (1) --bench-rounds rode the run record RAW while measure_pair silently clamped to >=1 - a --bench-rounds 0 would have written an internally inconsistent measurement-conditions record, the exact property this pipeline exists to guarantee; (2) two test comments still described the retired pre-CR-T7 noise formula (2*1.41) while the code computes the SE-based gate (2*0.577 for the fixture) - overstating the safety margin ~2.45x for anyone calibrating near the floor.",
+   "severity": "Both informational/LOW - the measurement itself was correct; the record-truth class (1) is the recurring measurement-conditions discipline, and (2) is comment-vs-code drift on a SAFETY-GATE test.",
+   "author_initially": "The CR-T7 contract enumerated run.py wiring but not the CLI-boundary clamp as a sibling site - the same incomplete-sibling-ledger class as EV-290; and the CR-T3 test comments were written against the old formula and never re-derived when CR-T7 replaced it (comments that state invariants must be re-derived with the code, not carried).",
+   "resolution": "FIXED in the same staged set: bench_rounds is clamped at the CLI boundary in main() BEFORE the record is built (record and measurement agree by construction); both comments now state the SE-based threshold. Commit c8cbee7 CLEAR, suite 68 passed, 8 RED-first pins. Arc: BLOCK -> fix -> CLEAR, one cycle, zero prose rebuttals.",
+   "refs": [
+    "Crucible .adversary/reviews/gate_20261027-095316.md (BLOCK), gate_20261027-100403.md (CLEAR)",
+    "Crucible commit c8cbee7 (CR-T6 noise-gated is_faster + CR-T7 interleaved A/B measurement)",
+    "Crucible docs/TRIAGE_2026-10-27.md (owner ruling section + CR-T6/CR-T7 contracts)",
+    "Crucible docs/T2_ZERO_ACCEPTANCE_VERIFICATION.md (all four hardening items now landed)"
+   ]
   }
  ]
 }
