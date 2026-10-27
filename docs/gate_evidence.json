@@ -4714,6 +4714,17 @@
       "author_initially": "zcode agent (GLM)",
       "resolution": "Remediated same session: exact-pin assert (== '2.8.0+cu128') + --upgrade on the torch install; re-verified live (VERIFY OK on the 5080). Round 1 was EV-DOCTORAI-S2-GATE1.",
       "refs": "E:/AI/doctor-ai/.adversary/reviews/gate_20261027-103231.md; E:/AI/doctor-ai/scripts/verify_indextts.py; E:/AI/doctor-ai/scripts/setup_indextts_venv.ps1"
+    },
+    {
+      "id": "EV-DOCTORAI-S2-GATE3",
+      "date": "2026-10-27",
+      "repo": "doctor-ai",
+      "layer": "adversarial pre-commit gate BLOCK (tier-2, artifact gate_20261027-104635)",
+      "caught": "Round 3: extract_tenth_doctor.py's conversation-window builder flushed its accumulator on EVERY role change, so a window could never hold more than one message - the length filter then discarded everything and tenth_doctor_conversations.jsonl was always empty (0 windows), while the 'conversation windows: 0' stat masked a logic bug as a data characteristic. The agent had self-flagged it in the commit message; the gate rightly refused to land a labeled-broken deliverable.",
+      "severity": "MEDIUM",
+      "author_initially": "zcode agent (GLM)",
+      "resolution": "Rewritten same session: build the full alternating message sequence per episode (consecutive same-side lines merge), then emit user-anchored sliding windows of up to 8 messages. Verified live: 5,253 windows, correctly alternating roles, real content.",
+      "refs": "E:/AI/doctor-ai/.adversary/reviews/gate_20261027-104635.md; E:/AI/doctor-ai/scripts/extract_tenth_doctor.py"
     }
   ]
 }
