@@ -1,0 +1,26 @@
+{
+ "type": "CLEAR",
+ "commit": "e712379efacdc448b9059aae566854e008ad2cbd",
+ "caller": "zcode",
+ "when": "20261027-102950",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "07caa424a1414968010c0406e540ee6ef1bbb65c2ff1c7fa6d95fbd570db4482",
+   "model": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "verdict": "WARN",
+   "when": "20261027-102948",
+   "artifact": ".adversary\\reviews\\gate_20261027-102948.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261027-102948.md": "model: deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8 | provider: DeepInfra | usage: {'prompt_tokens': 439248, 'completion_tokens': 21125, 'total_tokens': 460373, 'cost': 0.04918404792, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 768, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0.04918404792, 'upstream_inference_prompt_cost': 0.04297329792, 'upstream_inference_completions_cost': 0.00621075}, 'completion_tokens_details': {'reasoning_tokens': 20427, 'image_tokens': 0, 'audio_tokens': 0}} | scrubbed: 2 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\n\nI reviewed the staged diff against the surrounding docket: the file still parses as one root object with `_doc`, `_covenant`, and `entries`; the line arithmetic is consistent (4697 \u2192 4708 = one added 11-line row, reindent is line-neutral), no existing entry is dropped or semantically altered, no duplicate `id` is introduced, and every covenant field (`id/date/repo/layer/caught/severity/author_initially/resolution/refs`) is present on the new row. Two real deviations survive, both informational/contract-level rather than runtime.\n\n---\n\n**FINDING 1 \u2014 LOW \u2014 docs/gate_evidence.json \u2014 whole-file reserialization breaks the file's recorded format convention (indent 1\u21922) and drops the trailing newline**\n\nThe one-entry append was produced by a full JSON round-trip instead of an in-place append, so every one of the ~4,700 existing lines changes and the final newline is lost:\n\n- `- \"_doc\": \"GATE EVIDENCE DOCKET`\n- `+  \"_doc\": \"GATE EVIDENCE DOCKET`\n- `\\ No newline at end of file`\n\n**Trigger:** reading the file's byte convention from HEAD (the docket's own rule) or reviewing the staged diff \u2014 the single 11-line addition is buried in ~9,400 changed lines, and the file no longer ends with a newline.\n\n**Impact:** breaks the per-file conventions this docket records for this exact file \u2014 EV-135 (\"preserving its original conventions (no BOM, CRLF, trailing newline)\"), EV-158 (\"indent=1 ... no BOM\"), EV-230 (indent=2/LF reserialize \"exploding a one-row addition into a ~7,400-line review payload\"). Informational/review-integrity only: the JSON still parses and no data is lost.\n\n---\n\n**FINDING 2 \u2014 LOW \u2014 docs/gate_evidence.json \u2014 the new EV-DOCTORAI-S2-GATE1 row's `refs` is a string where the canonical/majority rows use an array**\n\n`+      \"refs\": \"E:/AI/doctor-ai/.adversary/reviews/gate_20261027-101511.md; E:/AI/doctor-ai/scripts/verify_indextts.py; E:/AI/doctor-ai/scripts/setup_indextts_venv.ps1\"`\n\n**Trigger:** a consumer iterating `entry[\"refs\"]` (the \"refs iterator\" EV-117 names) or a validator checking the array shape.\n\n**Impact:** `for ref in entry[\"refs\"]` iterates characters of the string, and array-shape validators reject the row \u2014 the class EV-143 (\"string refs violating array contract ... all historical string refs wrapped in arrays\") and EV-182 (\"refs-as-string vs the sibling array type\") record the docket's own gate catching. Caveat that keeps this LOW: EV-160..170 already carry string `refs` in the committed bytes, so the class is pre-existing and this change adds one more deviating record rather than newly enabling a consumer break.\n\n---\n\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261027-102948.md": {
+   "embedded": "ca44f71748b75493971037344dd3fdc953ad5dd76b22ee9d2470053ca112b606",
+   "disk": "ca44f71748b75493971037344dd3fdc953ad5dd76b22ee9d2470053ca112b606"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "88beab65d4c69d7463322c1681d9a653d747f3d05f949d73b8c19bafae13443e"
+}
