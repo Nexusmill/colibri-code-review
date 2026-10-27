@@ -4703,6 +4703,17 @@
       "author_initially": "zcode agent (GLM)",
       "resolution": "Remediated same session: verify_indextts.py now asserts torch 2.8.0 pin + CUDA availability and exits non-zero on failure; setup_indextts_venv.ps1 runs it as the final gate and throws on non-zero. Re-verified live on the 5080 (VERIFY OK).",
       "refs": "E:/AI/doctor-ai/.adversary/reviews/gate_20261027-101511.md; E:/AI/doctor-ai/scripts/verify_indextts.py; E:/AI/doctor-ai/scripts/setup_indextts_venv.ps1"
+    },
+    {
+      "id": "EV-DOCTORAI-S2-GATE2",
+      "date": "2026-10-27",
+      "repo": "doctor-ai",
+      "layer": "adversarial pre-commit gate BLOCK (tier-2 blind confirm, artifact gate_20261027-103231)",
+      "caught": "Round 2 on the same two scripts: the remediated pin check (torch.__version__.startswith('2.8.0')) still passed ANY cu1xx build (PEP 440 local labels), and pip install was a no-op on a reused venv without --upgrade - a 2.8.0+cu126 venv would pass verification and fail at synthesis time on the 5080.",
+      "severity": "MEDIUM",
+      "author_initially": "zcode agent (GLM)",
+      "resolution": "Remediated same session: exact-pin assert (== '2.8.0+cu128') + --upgrade on the torch install; re-verified live (VERIFY OK on the 5080). Round 1 was EV-DOCTORAI-S2-GATE1.",
+      "refs": "E:/AI/doctor-ai/.adversary/reviews/gate_20261027-103231.md; E:/AI/doctor-ai/scripts/verify_indextts.py; E:/AI/doctor-ai/scripts/setup_indextts_venv.ps1"
     }
   ]
 }
