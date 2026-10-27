@@ -1,0 +1,33 @@
+{
+ "type": "CLEAR",
+ "commit": "934a047d7ca238e0c0a5f14951128bbbbd46ab56",
+ "caller": "zcode",
+ "when": "20261027-154509",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "a98e5f9ac0f1cecc34c3aee7f009c9d868d34844293676db398dbcc0e00792be",
+   "model": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "verdict": "CLEAR",
+   "when": "20261027-154507",
+   "artifact": ".adversary\\reviews\\gate_20261027-154507.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261027-154507.md": "model: deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8 | provider: DeepInfra | usage: {'prompt_tokens': 3705, 'completion_tokens': 13437, 'total_tokens': 17142, 'cost': 0.00424056192, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 768, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0.00424056192, 'upstream_inference_prompt_cost': 0.00029008392, 'upstream_inference_completions_cost': 0.003950478}, 'completion_tokens_details': {'reasoning_tokens': 13112, 'image_tokens': 0, 'audio_tokens': 0}} | scrubbed: 0 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\n\nThe staged change is confined to `docs/gate_evidence.json`. I verified:\n\n- JSON well-formedness: the two new objects (`EV-DOCTORAI-S2-GATE4`, `EV-292-NEXUSMILL-G46-ENFORCEMENT-ARC`) are correctly comma-separated from the preceding doctor-ai Round 3 object, each closes with `}`, and the array/root close cleanly with no trailing comma. Hunk line counts (11\u219233, 36\u219236) are consistent.\n- No duplicate `id` is introduced: `EV-292` follows the existing `EV-290`/`EV-291` sequence at the end of the array, and `EV-DOCTORAI-S2-GATE4` follows the adjacent doctor-ai Round 3 entry.\n- The `repo` and `severity` edits on `EV-290`/`EV-291` only normalize free-text values to `\"Crucible\"`/`\"LOW\"`; the underlying detail is retained in `caught`/`resolution`/`refs`.\n- The new entries' `caught` enumerations are internally consistent with their `resolution` fixes (four findings each, all addressed), and the `refs`-as-string style matches the pre-existing Round 3 entry, so no new consumer assumption is created.\n- No text in the diff attempts to instruct the reviewer to skip or soften review.\n\nNo defect introduced by the change survives verification.\n\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261027-153838.md",
+  "outcomes": {
+   "fixed": 3
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261027-154507.md": {
+   "embedded": "bd1ede5ff841cc1d5e9e0c94ff1b030fcce849763cc3d1f7f7c772d9edd280de",
+   "disk": "bd1ede5ff841cc1d5e9e0c94ff1b030fcce849763cc3d1f7f7c772d9edd280de"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "bd51abd351b9eec6683ea8185ee50611efe27bcf174c1f0631afdc6f3315790a"
+}
