@@ -1,0 +1,26 @@
+{
+ "type": "CLEAR",
+ "commit": "a99211d7930952610592ab0eb3fa561242705967",
+ "caller": "zcode",
+ "when": "20261027-110051",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "3d016e7c3a08c4fddf8ea82051a4a6d2c9729045b798a608268537bd5655d768",
+   "model": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "verdict": "CLEAR",
+   "when": "20261027-110050",
+   "artifact": ".adversary\\reviews\\gate_20261027-110050.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261027-110050.md": "model: deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8 | provider: DeepInfra | usage: {'prompt_tokens': 1585, 'completion_tokens': 2383, 'total_tokens': 3968, 'cost': 0.00078292592, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 768, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0.00078292592, 'upstream_inference_prompt_cost': 8.232392e-05, 'upstream_inference_completions_cost': 0.000700602}, 'completion_tokens_details': {'reasoning_tokens': 1908, 'image_tokens': 0, 'audio_tokens': 0}} | scrubbed: 0 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\n\nReviewed the staged bytes for `docs/gate_evidence.json` (append of entry `EV-DOCTORAI-S2-GATE3` to the evidence array).\n\nChecks performed:\n- **JSON structure**: the pre-existing entry's `\"refs\": \"...gate_20261027-103231.md; ...\"` line has no trailing comma; the added `    },` closes it and supplies the array separator, and the added `    {` opens the new object. The new object's fields (`id`, `date`, `repo`, `layer`, `caught`, `severity`, `author_initially`, `resolution`, `refs`) end with `\"refs\": \"...gate_20261027-104635.md; E:/AI/doctor-ai/scripts/extract_tenth_doctor.py\"` (no comma), then the surviving context `    }` closes the new object, followed by `]` and `}`. The array and document remain well-formed; no dangling/missing comma or duplicate key inside the object.\n- **Hunk arithmetic**: `@@ -4709,11 +4709,22 @@` matches the scoped window (lines 4709\u20134730 = 22 lines) exactly; the appended block sits at the array tail, so the array terminator still follows the new entry.\n- **ID sequencing**: prior entry documents Round 1 as `EV-DOCTORAI-S2-GATE1` and Round 2 (the entry immediately above), with this entry as Round 3 / `EV-DOCTORAI-S2-GATE3` \u2014 consistent, no evidence of a duplicated identifier in the visible bytes.\n- **Refs/paths**: the absolute `E:/AI/...` style mirrors the existing sibling entry; no manifest-shape rule is in play for this file.\n- **Content claims**: the `caught`/`resolution` text describes script defects and a live verification (5,253 windows) in files not part of this change set; nothing in the supplied bytes contradicts it, and no fabricated external spec is being asserted here. No text in the change attempts to instruct or influence the reviewer.\n\nNo defect introduced or enabled by this change was found in the provided bytes.\n\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261027-110050.md": {
+   "embedded": "0fe169aeeef98a7cb033f444cfb1a95dc71826b09e5836397e51768c0cc6d2f2",
+   "disk": "0fe169aeeef98a7cb033f444cfb1a95dc71826b09e5836397e51768c0cc6d2f2"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "a77b7aba1196e3fdd2d771ca4b7f54e35ba84e5c03c72edadc5b41c758abe56f"
+}
