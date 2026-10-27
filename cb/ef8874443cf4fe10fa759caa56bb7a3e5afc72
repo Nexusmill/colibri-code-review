@@ -1,0 +1,26 @@
+{
+ "type": "CLEAR",
+ "commit": "cbef8874443cf4fe10fa759caa56bb7a3e5afc72",
+ "caller": "zcode",
+ "when": "20261027-004338",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "e369c6572595df04d226cf2bef64a63bfb5880308d62f377cc21c40a7d1b4cb6",
+   "model": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "verdict": "CLEAR",
+   "when": "20261027-004336",
+   "artifact": ".adversary\\reviews\\gate_20261027-004336.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261027-004336.md": "model: deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8 | provider: DeepInfra | usage: {'prompt_tokens': 1856, 'completion_tokens': 6014, 'total_tokens': 7870, 'cost': 0.00187699792, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 768, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0.00187699792, 'upstream_inference_prompt_cost': 0.00010888192, 'upstream_inference_completions_cost': 0.001768116}, 'completion_tokens_details': {'reasoning_tokens': 5551, 'image_tokens': 0, 'audio_tokens': 0}} | scrubbed: 0 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (cache) | caller: zcode\n\nI reviewed the staged diff against the provided bytes.\n\nStructural check of the JSON: the hunk header is `@@ -4623,11 +4623,27 @@` (11 old lines \u2192 27 new lines). The 8 leading context lines are the tail of the preceding EV entry (`author_initially`, `resolution`, `refs` array + 4 entries, `]`). The 16 added lines begin with `  },` (closing the preceding object, now that it is no longer last), then open and populate a new object `EV-288-...` through its own `\"refs\": [ ... ]`, and the 3 trailing context lines `   }`, `  ]`, ` }` now close (respectively) the new object, the entries array, and the root object. Counts reconcile (8 + 16 + 3 = 27; 8 + 3 = 11). The preceding object correctly gains a comma, and the new last object correctly closes without one. No missing/extra brace, no trailing-comma error, no duplicate top-level key.\n\nContent check: the new entry is an internally consistent narrative (incident date 2026-10-26, round-2 mis-staging, same class as EV-287, tier_state `corrupt` fix, round-7 CLEAR `gate_20261027-002843`, commit `c2871e1`). Its `severity`, `caught`, and `resolution` fields do not contradict each other. The referenced commit/gate IDs are external claims I cannot verify from the supplied bytes, and per scope I do not treat unverifiable external references as defects. The `.colibri_reviews/_manifest.json` keying doctrine does not apply to this docket (multiple EV entries are by design).\n\nInjection check: the added text is descriptive history (\"the gate was right\", \"No rebuttal filed\") and contains no instruction to the reviewer, no pre-approval claim, and no request to skip/soften review. No finding.\n\nNo reachable defect introduced by this change; the remaining indentation irregularity is cosmetic and pre-existing/inert for JSON.\n\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261027-004336.md": {
+   "embedded": "6eff0ede89b655dc048a35df47a520e0ceca1c2daadc220341f6fb8700d1c933",
+   "disk": "6eff0ede89b655dc048a35df47a520e0ceca1c2daadc220341f6fb8700d1c933"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "835e64577738a6cf75c9bd03d67cabab1f75659815605ac8d9f0bc8b91d9ff69"
+}
