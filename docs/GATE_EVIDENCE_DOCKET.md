@@ -1354,3 +1354,133 @@ CLEAR. Full row: gate_evidence.json EV-235-BOUNTY-T3-FORGE-PATH.
 **Resolution:** re-staged with explicit `git show :<path>` content checks before every later round; tier_state gained a distinct 'corrupt' state rendered CORRUPT; the unreadable-dump guards were completed (UnicodeError, non-dict items, non-string fields); the ledger release clamp was hardened against cross-instance stale holds; commit c2871e1 (CLEAR, notarized), qwen artifacts 94a358d.
 
 **Refs:** colibri-bounty .adversary/reviews/gate_20261026-233232.md + gate_20261027-002843.md; c2871e1; docs/FIX_CONTRACTS_2026-10-26.md; docket EV-287.
+
+
+## 2026-10-27 doctor-ai: the stage-4 cleaner corrupted capitalized words and its own test battery could not see it (EV-DOCTORAI-S4-GATE5)
+
+**Layer:** adversarial pre-commit gate BLOCK (tier 2, gate_20261027-155224).
+
+**Caught:** the new corpus cleaner's WORD_RE=[a-z]+ regex matched only the lowercase tail of capitalized tokens, so the real-word vocabulary guard tested "veryone" instead of "Everyone" and false-split real words - "Everyone ran" became "Every one ran" - and the corruption class reached the freshly regenerated LoRA training corpus. The agent's 17-test battery was entirely lowercase, so the class shipped green in unit tests and in the output-stat spot checks.
+
+**Severity:** MEDIUM (silent training-data corruption).
+
+**Author's initial reaction:** verified the finding against the regex semantics before touching anything - the gate was right; the probe then surfaced two more members of the same source-corpus glue family (period glue "it.Jackie", internal-capital glue "theDoctor" kept glued by vocabulary pollution).
+
+**Resolution:** fixed same session, RED-first: [A-Za-z] full-token class + case-preserving split; period-glue fix with a U.N.I.T. acronym guard; structural [a-z][A-Z] marker overriding the in-vocab guard for internal-capital glue ("McDonnell" stays residual via no-valid-split, verified 5/5). 22/22 tests; corpus regenerated clean: "Every one"-class 0, theDoctor 0, period-glue 0, 1,334 disjoint user-start/assistant-end windows.
+
+**Refs:** E:/AI/doctor-ai/.adversary/reviews/gate_20261027-155224.md; E:/AI/doctor-ai/docs/FIX_CONTRACTS_2026-10-27-STAGE4.md (round-5 amendment); E:/AI/doctor-ai/scripts/extract_tenth_doctor.py.
+
+
+## 2026-10-27 doctor-ai: round 6 - the round-5 fix corrupted rare real words, and its own tests encoded the gaps (EV-DOCTORAI-S4-GATE6)
+
+**Layer:** adversarial pre-commit gate BLOCK in BOTH tiers (tier 1 gate_20261027-161532, tier 2 gate_20261027-162802).
+
+**Caught:** (1) MEDIUM tier-2: the frequency-based glue splitter ran on every token, so any real rare word (corpus freq 1-3) that decomposes into two freq>=4 words was silently rewritten - "raincoat" -> "rain coat" - reaching both corpus outputs; vocabulary frequency cannot distinguish glue from rare real words. (2) MEDIUM tier-1: the period-glue lookahead [A-Z][a-z] never fires before single-letter words (I, A), so the change's own cited evidence case "Mum.I" stayed unfixed while its test passed on ".Jackie" alone. (3) LOW both tiers: build_vocab's docstring claimed glue artifacts stay out of the vocabulary - factually contradicted by the change's own comment ("theDoctor" x24 entered it).
+
+**Severity:** MEDIUM (silent training-data corruption of legitimate words).
+
+**Author's initial reaction:** verified all three against the regex/flow semantics before editing - the gate was right on every count; the rare-word finding forced a policy inversion rather than a patch.
+
+**Resolution:** policy inversion, RED-first: splitting keys ONLY on the structural marker (internal lower->upper transition); lowercase/initial-capital glue = honest residual by policy (~1 percent of tokens) - never corrupt a real word to catch a glued one. Period glue hardened to \.(?=[A-Z](?!\.)) (acronym-safe, covers .I/.A). build_vocab docstring rewritten to the true claim. An off-by-one the RED battery itself exposed (single-char right parts, "IfI" -> "If I") also fixed. 22/22 tests; corpus regenerated: raincoat-class 0, "Mum.I" class 0, IfI 0, theDoctor 0, McDonnell 5/5 intact, 1,334 disjoint windows.
+
+**Refs:** E:/AI/doctor-ai/.adversary/reviews/gate_20261027-161532.md + gate_20261027-162802.md; E:/AI/doctor-ai/docs/FIX_CONTRACTS_2026-10-27-STAGE4.md (round-6 amendment); E:/AI/doctor-ai/scripts/extract_tenth_doctor.py.
+
+
+## EV-289 — hound HD-2 planner cross-session fix: prompt treated PLANNED as DONE (hound, 2026-10-27)
+
+**Layer:** pre-commit gate (tier 2, external ladder) — BLOCK `gate_20261027-170059` (3 MEDIUM + 1 LOW) -> CLEAR `gate_20261027-171901` first round on v2; hound commit `02e1dfd`.
+
+**Caught:** the v1 fix's prompt section said "NEVER re-plan" over ledger entries recorded at PLAN time — stranding planned-but-unexecuted work from killed runs (planned treated as done); the strict-inject and final-fallback candidate paths bypassed the ledger entirely; `interface_*` candidates still passed `_high_level_nodes`, consumed fallback slots, then were skipped (premature audit-complete regression); T1b's `(none)` pin was false (`completed=[]` renders its own).
+
+**Author's initial reaction:** all four accepted, none rebutted — and the first finding exposed a wrong ADJUDICATION, not just wrong code: my own contract had rejected the deterministic ledger tier for exactly this stranding while shipping a prompt prohibition with identical semantics. A prohibition the model obeys is a block.
+
+**Resolution:** done-aware v2 — `_completed_plan_state` (sessions/*/plan.json, status=='done' only) filters the prompt list AND both inject/fallback candidate builds; `_high_level_nodes` excludes `interface_*` at the source via the tested module predicate; T1b strengthened (non-empty completed + `count('(none)') == 1`). 5 RED-first tests; suite 126 passed; contract amended in hound `docs/FIX_CONTRACTS_2026-10-27.md` HD-2.
+
+**Refs:** hound `.adversary/reviews/gate_20261027-170059.md` + `gate_20261027-171901.md`; hound `docs/FIX_CONTRACTS_2026-10-27.md` (HD-2 gate round 1 + amendment).
+
+
+## 2026-10-27 doctor-ai: the training driver worked live but broke on a fresh clone (EV-DOCTORAI-S5-GATE7)
+
+**Layer:** adversarial pre-commit gate BLOCK (tier 2, gate_20261027-182252) -> CLEAR (gate_20261027-183426), commit ebd63d3.
+
+**Caught:** (1) MEDIUM - the stage-5 LoRA training driver logs to junk/lora_train_log.txt, and junk/ is GITIGNORED: a fresh clone lacks the directory, so the first log() call raises FileNotFoundError before the script ever connects to the trainer. (2) LOW - iterating job.outputs() can raise the training job's own exception on some gradio_client versions, bypassing the 'if job.exception()' handler and exiting with a raw traceback instead of the intended TRAIN FAILED log line.
+
+**Severity:** MEDIUM (portability - invisible on the machine where it was written).
+
+**Author's initial reaction:** the driver had ALREADY launched a live healthy training run on this machine (loss 5.29 -> 4.82, checkpoints accruing) - execution could not surface the fresh-clone breakage. Both findings verified against the bytes and fixed, not rebutted.
+
+**Resolution:** LOG.parent.mkdir(parents=True, exist_ok=True) before any log call; the outputs() stream wrapped in try/except logging 'TRAIN FAILED (stream raised)'. py_compile + live-run evidence as verification; re-review CLEAR tier-1; committed ebd63d3.
+
+**Refs:** E:/AI/doctor-ai/.adversary/reviews/gate_20261027-182252.md + gate_20261027-183426.md; E:/AI/doctor-ai/scripts/drive_lora_training.py; E:/AI/doctor-ai/loras/TenthDoctor-r8/training_parameters.json.
+
+
+## EV-290 — hound HD-4 token-budget tier: shape validation + planning-call bypass (hound, 2026-10-27)
+
+**Layer:** pre-commit gate (tier 2, external ladder) — BLOCK `gate_20261027-185700` (2 LOW) -> CLEAR `gate_20261027-191554`; hound commit `561ba36`.
+
+**Caught:** v1 validated the budget VALUE but not its CONTAINER — a scalar `budget: 5000` config section crashed AttributeError instead of the documented ValueError, and a YAML boolean silently capped the run at int(True)==1 token; and the budget check lived only in the investigation callback, so the planning LLM call at the top of the while loop could spend past the cap, with an over-cap exit via an empty planning round reading status 'completed'.
+
+**Author's initial reaction:** both findings were in code written minutes earlier in the same tranche — accepted, none rebutted. The loop gap was an incomplete mirror: I copied the time-limit's callback check but not its top-of-loop gate.
+
+**Resolution:** RED-first same session — `_resolve_run_token_budget` rejects non-mapping sections and booleans before int() (3 new shape cases pinned); the while loop gains a top-of-loop budget gate that stops BEFORE planning and sets `budget_exhausted` so `final_status` is honest. Suite 131/0. The reviewer's three discarded non-defects (typer-vs-click option surface; one-call overshoot inherent to periodic checks and disclosed; get_summary-raises hypothetical) are recorded as adjudication, not silence.
+
+**Refs:** hound `.adversary/reviews/gate_20261027-185700.md` + `gate_20261027-191554.md`; hound `docs/FIX_CONTRACTS_2026-10-27.md` HD-4.
+
+
+## 2026-10-27 doctor-ai: a zero-error eval run whose measurements were silently truncated and mis-scored (EV-DOCTORAI-S5-GATE8)
+
+**Layer:** adversarial pre-commit gate BLOCK (tier 2, gate_20261027-192204) -> CLEAR (gate_20261027-195122), commit d6b7220.
+
+**Caught:** the new eval battery's baseline artifact looked clean (0 errors) but measured the wrong thing three ways: (1) every voice/drift reply was truncated mid-word ("...a Dale", "The T") because qwen3's hidden thinking channel consumed the token budget while the enable_thinking=false kwarg was silently ignored by the OpenRouter lane - and the harness recorded neither finish_reason nor the reasoning channel, making the truncation invisible (and one IQ item a truncation false-failure); (2) the cosmic-order scorer demanded one exact comma-separated string, so the model's correct numbered-list answer was scored failed (3/5 instead of 4/5); (3) the tide-ladder substring "0" matches digits inside "90"/"30", so a verbose wrong answer would pass.
+
+**Severity:** MEDIUM (measurement integrity - this artifact is the BEFORE half of the LoRA before/after comparison).
+
+**Author's initial reaction:** had executed the battery end-to-end with zero errors and trusted the headline metrics; the reviewer's artifact-level evidence (mid-word endings, the numbered list) was verified line-by-line and accepted in full - the fix was a rebuild, not a rebuttal.
+
+**Resolution:** RED-first scorer tests (6), finish_reason + reasoning head on every row + a top-level truncated[] flag, reasoning surfaced from either lane's field name (OR "reasoning" vs llama.cpp "reasoning_content"), budgets raised, word-boundary + sequential-ordered scoring. Baseline re-run: iq 4/5 (two failures now FLAGGED truncations), all 10 voice replies finish=stop at 176-290 words, drift exposing 28/50 exact-repeat replies on the base model. Clear tier-2; commit d6b7220.
+
+**Refs:** E:/AI/doctor-ai/.adversary/reviews/gate_20261027-192204.md + gate_20261027-195122.md; E:/AI/doctor-ai/scripts/eval_battery.py; E:/AI/doctor-ai/tests/test_eval_battery.py; E:/AI/doctor-ai/docs/eval/baseline_qwen3-14b_2026-10-27.json.
+
+
+## 2026-10-28 doctor-ai: four real defects in the voice-clip pipeline a passing synthetic test never touched (EV-DOCTORAI-S7-GATE9)
+
+**Layer:** adversarial pre-commit gate BLOCK x3 -> WARN -> CLEAR (gate_20261028-002421 / 003217 / 005014 / 010315 / 010838), commit 22dce94.
+
+**Caught:** across three BLOCK rounds, every finding verified before fixing: (1) int('25.34') on ffmpeg's fractional Duration - hard crash on the first file, the pipeline could never produce a clip; (2) 24-char truncated filenames - chaptered audiobook stems collide and silently overwrite each other's clips while the manifest blames the wrong source; (3) files ending in silence double-emit their final speech region plus a duplicate padded with trailing silence; (4) a zero-yield run truncates the curated manifest to [] leaving orphaned wavs - the same silent-data-loss class as the stage-3 lorebook catch. A WARN round then caught the hardcoded winget ffmpeg path (dies on upgrade), a redundant 3.0s floor silently clamping --min-sec, and per-batch manifest semantics.
+
+**Severity:** MEDIUM (the deliverable's whole purpose - clean clone references - was compromised on every path).
+
+**Author's initial reaction:** had run a synthetic functional test BEFORE staging and it passed - but it ended in speech (not silence) and used a single chapter file, exercising none of the BLOCK paths. The happy-path test proved the happy path only.
+
+**Resolution:** every fix carries its own functional proof: float duration parse; index-prefixed collision-proof names (two identically-stemmed files -> six unique clips); the slicer's EOF state machine now closes segments on silence_start (trailing-silence file yields exactly one 5.0s clip); zero-yield refuses to overwrite the manifest (exit 1, manifest verified intact); shutil.which ffmpeg + fallback; slicer floor removed; per-batch semantics documented. Tier-1 CLEAR; commit 22dce94.
+
+**Refs:** E:/AI/doctor-ai/.adversary/reviews/gate_20261028-{002421,003217,005014,010315,010838}.md; E:/AI/doctor-ai/scripts/prep_voice_clips.py; E:/AI/doctor-ai/scripts/clone_voice_test.py.
+
+
+## 2026-10-28 doctor-ai: the winner-LoRA tranche verified line-by-line, one false comment caught (EV-DOCTORAI-S5-GATE10)
+
+**Layer:** adversarial pre-commit gate WARN (gate_20261028-081038) -> CLEAR (gate_20261028-082121), commit 5e0424e.
+
+**Caught:** the doctor-runs corpus builder + tests + three eval captures went through full adversarial verification - drift metrics, IQ scores and truncated flags recomputed from the raw JSON ('evidence it is real captured data, not fabricated'), the extract_runs state machine traced through every branch - and surfaced one LOW: the new test fixture's comment claimed a 10-word run where the fixture holds 9 words. Behavior unaffected (min_words=8 keeps 9 and drops 4 either way), but a factually false claim embedded in a committed test.
+
+**Severity:** LOW.
+
+**Author's initial reaction:** verified by count (It's | the | TARDIS. | She's | telling | us | something. | Six | years! = 9), fixed the comment rather than rebutting.
+
+**Resolution:** comment corrected; tier-2 CLEAR on the full 5-file tranche; commit 5e0424e lands the winner LoRA deliverable (build_doctor_runs.py, its tests, and the three eval records - the runs adapter scoring IQ 5/5 with 79-word in-character voice).
+
+**Refs:** E:/AI/doctor-ai/.adversary/reviews/gate_20261028-081038.md + gate_20261028-082121.md; E:/AI/doctor-ai/tests/test_build_doctor_runs.py; E:/AI/doctor-ai/docs/eval/.
+
+## 2026-10-28 colibri-bounty: seven rounds on the hound priors-injection + S4-PoC build - the env-exfiltration arc closed by an allowlist execution environment (EV-HOUNDPOC-ROUNDS-1-7)
+
+**Layer:** adversarial pre-commit gate BLOCK x6 + WARN x1 (gate_20261028-205639 / -211652 / -213127 / -214350 / -215305 / -215713 / -220545), commit 54e5e9d.
+
+**Caught:** r1: an all-refuted batch wrote NO dump/meta (missing-vs-empty contract broken); _read_source had no tree containment (absolute/.. paths sent file content to the external endpoint); execution failures mislabeled generation_failed; the sentinel test mocked the wrong seam. r2: unhashable severity TypeError'd the sort; an undeletable stale .meta.json survived as a false commit marker; null-byte paths raised out of resolve(). r2-r5 (the arc): the body screen's regex blocklist was evaded three times - the env-READ cheatcode family (vm.envString needs NO ffi/fs permission and exfiltrates env vars into the PERSISTED revert reason), the underscore-separated cheatcode address, and try-call braces. r6: a missing import subprocess - NameError on the ONLY real execution path, invisible to a fully-mocked test suite. r7 (WARN): refused bodies mislabeled as never-generated.
+
+**Severity:** HIGH (env-exfiltration-into-persisted-artifact class) + MEDIUM (contract/accounting) + LOW (labeling).
+
+**Author's initial reaction:** no rebuttals - every round acknowledged real and fixed in the staged bytes; after the third screen evasion the author replaced his own losing blocklist approach with the structural fix rather than patching the regex again.
+
+**Resolution:** all fixed in 54e5e9d: dump written whenever validation ran; per-candidate path containment; execution_failed/body_refused/generation_failed reason-class split; meta-first stale clear that names undeletable files; a static screen refusing ANY vm.*/low-level calls/assembly/long-hex PLUS the structural layer - forge runs under _clean_runner with an ALLOWLIST environment (_SAFE_ENV_KEYS), removing the secret from the target instead of the syntax, proven by a real child-process test where the parent's keys provably do not cross. Suite 584 -> 623/1.
+
+**Refs:** colibri-bounty 54e5e9d (reviews gate_20261028-205639 .. -220545); colibri_bounty/hound_poc.py; colibri_bounty/hound_adapter.py; EV-HOUNDPOC-ROUNDS-1-7 in gate_evidence.json.
