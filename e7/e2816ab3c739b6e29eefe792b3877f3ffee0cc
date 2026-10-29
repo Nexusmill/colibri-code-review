@@ -1,0 +1,33 @@
+{
+ "type": "CLEAR",
+ "commit": "e7e2816ab3c739b6e29eefe792b3877f3ffee0cc",
+ "caller": "zcode",
+ "when": "20261028-223339",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "7243172dc8d06cb92af5ebcd6e3d2f554e31d7fac8912829812187d34896b2cd",
+   "model": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "verdict": "WARN",
+   "when": "20261028-223337",
+   "artifact": ".adversary\\reviews\\gate_20261028-223337.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261028-223337.md": "model: deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8 | provider: DeepInfra | usage: {'prompt_tokens': 439977, 'completion_tokens': 17523, 'total_tokens': 457500, 'cost': 0.04819650192, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 768, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0.04819650192, 'upstream_inference_prompt_cost': 0.04304473992, 'upstream_inference_completions_cost': 0.005151762}, 'completion_tokens_details': {'reasoning_tokens': 16905, 'image_tokens': 0, 'audio_tokens': 0}} | scrubbed: 2 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\n\n## Findings\n\n**LOW \u2014 docs/gate_evidence.json \u2014 duplicate entry ordinals introduced by the two new `hound` rows**\n\nNew rows added by this change:\n\n- `\"id\": \"EV-289\",` (repo `hound`, HD-2 planner cross-session fix, gate_20261027-170059/171901)\n- `\"id\": \"EV-290\",` (repo `hound`, HD-4 token-budget tier, gate_20261027-185700/191554)\n\nBoth ordinals are already in use by pre-existing rows in the same `entries` array:\n\n- `\"id\": \"EV-289-FUNNEL-ROUND2-SEVEN-ROUND-ARC\",` (Nexusmill, funnel round 2, 2026-10-27)\n- `\"id\": \"EV-290-CRUCIBLE-TRIAGE-DOCSTRING-DRIFT\",` (Crucible, triage docstring drift, 2026-10-27)\n\nTrigger: any citation of the docket's own reference style (`EV-060`, `EV-179`, `EV-185 family`, \u2026) against `EV-289` / `EV-290`. The docket's stated rule for these keys is that ids are reference keys (\"The entry id retains the '8-ROUND' label from first filing - ids are immutable reference keys\", EV-152), so a bare `EV-289` now resolves to two different catches on the same date in different repos (Nexusmill funnel vs. hound HD-2; Crucible triage vs. hound HD-4).\n\nImpact: an id-keyed reader or a human cross-reference can attribute a catch to the wrong repo/layer/artifact set \u2014 a provenance ambiguity in the record whose entire purpose is unambiguous provenance. Harm is informational/record-keeping (nothing in the file's own consumption paths is shown to key on these ordinals), hence LOW; note the file already carried one such collision (`EV-273`, pre-existing, not introduced here) which this change does not fix but does extend.\n\nNo other finding survived checking: the file remains a single well-formed object with `_doc` / `_covenant` / `entries`, the new rows sit inside `entries[]` (not a parallel container), each carries the covenant field set (`caught`/`resolution`/`layer`/`severity`/`author_initially`/`refs`), the per-round arithmetic in EV-293 (5+4+3+2+3 = 17) and the severity tallies in EV-289/EV-294/EV-295 reconcile, and the indent/trailing-newline normalization back to the file's recorded convention (indent=1, CRLF, trailing newline \u2014 EV-135/EV-230) is a restoration, not a drift.\n\nVERDICT: WARN"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261028-222858.md",
+  "outcomes": {
+   "fixed": 2
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261028-223337.md": {
+   "embedded": "2bb5ae53fcafed14183ac225cd8bc2a04d7cf370b4d0ed19bbff316a1009d782",
+   "disk": "2bb5ae53fcafed14183ac225cd8bc2a04d7cf370b4d0ed19bbff316a1009d782"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "093c791c920ab7ccb5293fcd655cf0692fa0cac1f4230e97df70ab7031f078f6"
+}
