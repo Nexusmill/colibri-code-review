@@ -5029,6 +5029,23 @@
     "hound tests/test_planner_seeding.py",
     "hound commit 9a6da9e"
    ]
+  },
+  {
+   "id": "EV-298",
+   "date": "2026-10-30",
+   "repo": "hound",
+   "layer": "adversary gate (pre-commit external review)",
+   "caught": "Pacer+cache tranche round-3 LOW (gate_20261030-121014, WARN verdict): openai_provider._pace_record_success decayed the OLD pacing key, then switched _pace_provider_key when a successful body carried OpenRouter's top-level provider field - the new key started stateless, RatePacer.wait's never-delayed first-call branch fired, and the learned interval was discarded exactly in the 429-storm scenario pacing exists for (recovery ~log2(learned/initial) further 429s, each paying the legacy 2-8s backoff). The rate_pacer docstring's 'discovery costs at most one relearn' claim was itself false.",
+   "severity": "LOW",
+   "author_initially": "no rebuttal - CONFIRMED against staged bytes; the docstring cost model was factually wrong for any learned interval above 2x initial_interval_s",
+   "resolution": "fixed RED-first same session in hound 9c82b12: RatePacer.adopt(new_key, from_key) seeds the new key with the old key's learned (post-decay) interval under the lock, fresh timestamp (no-op when from_key unknown, new_key already has state, or disabled); _pace_record_success calls adopt BEFORE switching _pace_provider_key (idempotent on repeat sightings - adopt no-ops when the key has state); docstring corrected to state the carryover. 4 RED-first tests: pacer-level carry at 8.0 (not first-call-free), unknown-from_key no-op, no clobber of existing new-key state; provider-level provider='DeepInfra' success after a learned 4.0 interval -> next call paces at the carried post-decay 3.2. Round-3 gate on the result: CLEAR (tier 2, gate_20261030-122907). Suite 192/0.",
+   "refs": [
+    "hound reviews gate_20261030-121014 + gate_20261030-122907 (.adversary/reviews/)",
+    "hound llm/rate_pacer.py",
+    "hound llm/openai_provider.py",
+    "hound tests/test_rate_pacer.py",
+    "hound commit 9c82b12"
+   ]
   }
  ]
 }
