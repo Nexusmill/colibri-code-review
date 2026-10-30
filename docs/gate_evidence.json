@@ -5046,6 +5046,22 @@
     "hound tests/test_rate_pacer.py",
     "hound commit 9c82b12"
    ]
+  },
+  {
+   "id": "EV-299",
+   "date": "2026-10-30",
+   "repo": "hound",
+   "layer": "gate-review BLOCK (round 1 of the formation-seam hypothesis-delta tranche)",
+   "caught": "MEDIUM - the new 'formed during this investigation' filter was a pure time-window ID-diff while loaded_data['hypotheses'] re-seeds from the shared cross-agent store on every _build_context (by design, to see other agents' updates): with concurrent scouts, rows agent B forms inside agent A's window land not-in-baseline and are counted/emitted as A's report output, and the node-delta EXISTING-HYPOTHESES section lists them as A's area - the exact N-formed-vs-M-stored accounting illusion the change exists to eliminate, now bounded to the overlap window.",
+   "severity": "MEDIUM",
+   "author_initially": "no rebuttal - CONFIRMED against staged bytes; store rows already carried created_by/session_id at formation, the ID-diff approach discarded the available attribution",
+   "resolution": "fixed RED-first same session in hound 9d80ddbb: the report delta AND the node-delta EXISTING-HYPOTHESES listing are author-scoped via AutonomousAgent._owns_hypothesis (created_by == agent id OR session_id == current session; falsy/unattributed rows are never claimed), and memory rows carry created_by/session_id from both producers (_load_existing_hypotheses and _form_hypothesis's append, mirroring the stored row). 3 RED-first tests: foreign-authored mid-window row not counted nor listed; self-authored rows still count via both branches (agent id and session id); baseline still excludes pre-existing rows regardless of author. Round-2 gate on the result: CLEAR (tier 2, gate_20261030-143439). Suite 208/0.",
+   "refs": [
+    "hound reviews gate_20261030-140836 + gate_20261030-143439 (.adversary/reviews/)",
+    "hound analysis/agent_core.py",
+    "hound tests/test_investigation_hypothesis_delta.py",
+    "hound commit 9d80ddbb"
+   ]
   }
  ]
 }
