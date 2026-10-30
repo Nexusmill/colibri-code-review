@@ -5062,6 +5062,24 @@
     "hound tests/test_investigation_hypothesis_delta.py",
     "hound commit 9d80ddbb"
    ]
+  },
+  {
+   "id": "EV-300",
+   "date": "2026-10-30",
+   "repo": "colibri-bounty",
+   "layer": "gate-review BLOCK (round 10 of the runops observability tranche)",
+   "caught": "4 x MEDIUM - (1) taxonomy _classify_code prose fallback fired warn_reasoning_null on routine SSE reasoning deltas ('reasoning': null beside 'finish_reason': null on one line) because the prose rule tested the word 'reasoning' plus ANY 'null', flooding metrics/errors and the unbounded events.jsonl per chunk; (2) collector default_credits_fetcher consulted OR_MANAGEMENT_KEY only when OPENROUTER_API_KEY was absent, making the documented credits reader a dead branch and disarming low-credits auto-pause when the inference key cannot read /credits; (3) page _reject_foreign_host_origin expanded Host forms only for loopback binds, so --host 0.0.0.0 made every /api poll 403 with the swallowed fetch error pinning the dashboard at waiting and its controls disabled; (4) the 402 discriminator searched message+raw+entire serialized payload for the single word 'budget', misrouting genuine insufficient-credits 402s (which mention budget anywhere) to the non-pausing err_402_in_flight_budget.",
+   "severity": "MEDIUM",
+   "author_initially": "no rebuttal - all four CONFIRMED against staged bytes by the reviewer (gate_20261030-141244)",
+   "resolution": "fixed RED-first same session in colibri-bounty 6fb9a22: (1) prose reasoning-null fallback now requires the response-block shape - content null/empty evidence (empty/null/no content prose) WHILE the reasoning word is present, same shape the structured _CONTENT_EMPTY_RE/_REASONING_FIELD_RE rules anchor to; bare SSE delta lines stay unclassified. (2) credits fetch consults OR_MANAGEMENT_KEY FIRST and falls back to OPENROUTER_API_KEY; both absent -> None (existing handling). (3) wildcard binds (0.0.0.0/::) accept every local host spelling (loopback forms plus the machine's resolver-reported addresses, cached per process); explicit non-loopback binds keep accepting only their own address forms; foreign hosts still 403. (4) the in-flight key now requires its POSITIVE markers (limit_source openrouter_in_flight_budget / in_flight_budget_exhausted / the documented in-flight prose) instead of a payload-wide 'budget' word, so genuine insufficient-credits 402s reach the auto-pausing class. 9 RED-first tests added (SSE delta unclassified + collector zero-count + response-block sibling still warns; 402 budget-word insufficient + positive-marker in-flight; management-key precedence + fallback + None; wildcard bind loopback+LAN Host 200 / foreign 403 + explicit-LAN-bind sibling). Round-10 commit gate on the result: WARN tier 2 (gate_20261030-143808, 2 LOW noted, clearance written, commit passed). Suite 830 passed / 1 skipped.",
+   "refs": [
+    "colibri-bounty reviews gate_20261030-141244 + gate_20261030-143808 (.adversary/reviews/)",
+    "colibri-bounty colibri_bounty/runops/taxonomy.py",
+    "colibri-bounty colibri_bounty/runops/collector.py",
+    "colibri-bounty colibri_bounty/runops/page.py",
+    "colibri-bounty tests/test_runops.py + tests/test_runops_page.py",
+    "colibri-bounty commit 6fb9a22"
+   ]
   }
  ]
 }
