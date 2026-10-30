@@ -1,0 +1,33 @@
+{
+ "type": "CLEAR",
+ "commit": "d673e53835208123a3482a2227c17f3158bbcdc9",
+ "caller": "zcode",
+ "when": "20261030-031938",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "66398c5273b935ff00c8a96fa0fab6c232910b389eaa969261188b066804cb9e",
+   "model": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "verdict": "CLEAR",
+   "when": "20261030-031936",
+   "artifact": ".adversary\\reviews\\gate_20261030-031936.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261030-031936.md": "model: deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8 | provider: DeepInfra | usage: {'prompt_tokens': 1835, 'completion_tokens': 27376, 'total_tokens': 29211, 'cost': 0.00815536792, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 768, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0.00815536792, 'upstream_inference_prompt_cost': 0.00010682392, 'upstream_inference_completions_cost': 0.008048544}, 'completion_tokens_details': {'reasoning_tokens': 26965, 'image_tokens': 0, 'audio_tokens': 0}} | scrubbed: 0 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (cache) | caller: zcode\n\nThe staged change appends a single new docket object (EV-296) to the top-level array in `docs/gate_evidence.json`. I verified the byte-level structure of the hunk:\n\n- The added `+  },` correctly closes the preceding object (its `refs` array closes at the unchanged `    ]` line) and supplies the required comma before the new element.\n- The new object opens with `+  {`, contains all nine expected fields (`id`, `date`, `repo`, `layer`, `caught`, `severity`, `author_initially`, `resolution`, `refs`) with proper comma separation, its `refs` array opens/closes correctly with no trailing comma, and it is closed by the unchanged `   }` line; the array and root then close at `  ]` / ` }`.\n- Added-line count matches the hunk header (17 added, 11 context = 28), so nothing is elided. No unescaped quotes/backslashes/control characters appear in any of the string values.\n- Content is internally consistent: three findings (one MEDIUM, two LOW) match `\"severity\": \"MEDIUM + 2 LOW\"`; each caught finding maps to its stated fix in `resolution`; the refs are an array (matching the row's own account of the round-2 fix) and point at the reviewed repo/files.\n- The only observable discrepancy is indentation (EV-296 fields at 3 spaces vs. the sibling row's 4), which is formatting and does not affect JSON validity or any consumer; per scope, style/formatting is excluded. External code claims (`report_writer.py`, `event_profile.py`, suite counts) cannot be verified from the provided bytes and are not treated as defects.\n\nNo concrete trigger producing a crash, wrong result, corrupted data, broken contract, or security exposure is reachable from this change.\n\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261030-025412.md",
+  "outcomes": {
+   "fixed": 4
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261030-031936.md": {
+   "embedded": "3477b82a8816419241789e8069862068989b8d896e429cfd253b8157e115c69c",
+   "disk": "3477b82a8816419241789e8069862068989b8d896e429cfd253b8157e115c69c"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "1b7d50823cd3f06ef6ba0a02f001a610c4b055cb72783c07f4662f73329b6475"
+}
