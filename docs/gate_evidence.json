@@ -5013,6 +5013,22 @@
     "tests/test_report_writer.py",
     ".colibri_reviews/docs__plans__2026-10-30-revert-v4lend-policy__spec__f0bf10b4__consistency.md"
    ]
+  },
+  {
+   "id": "EV-297",
+   "date": "2026-10-30",
+   "repo": "hound",
+   "layer": "adversary gate (pre-commit external review)",
+   "caught": "Formation round-3 BLOCK (gate_20261030-110701), 3 findings on the analyzed-ground seeding tranche: MEDIUM - the strict-coverage fallback and the strict_mode=='inject' branch filtered candidates only by this-session visited_ids/done_node_ids, so on a fresh session over an already-hunted project the fallback re-injected exactly the hunted components the seeding was written to avoid (the fix shifted traffic into a pre-existing hole); MEDIUM - _recorded_hypothesis_areas returned [] once the session had its own investigations, on a factually wrong premise (in-session completions do not carry prior sessions' recorded nodes) - batch 1 seeded, batches 2+ silently unseeded, false success; LOW - the seeded section was uncapped (one line per node-bearing store hypothesis) unlike every neighboring 10/15-capped section.",
+   "severity": "2 MEDIUM + 1 LOW",
+   "author_initially": "no rebuttals - all three CONFIRMED against staged bytes; the round-3 suite had even enshrined the wrong early-return contract (test_no_seeding_once_session_has_its_own_investigations), so CI could not catch finding 2",
+   "resolution": "fixed RED-first same session in hound 9a6da9e: shared _load_recorded_hypotheses source + _recorded_hypothesis_node_ids; both inject/fallback filters exclude recorded-hypothesis nodes (an unrecorded component still injects, so the fallback still functions); seeding is the UNION (recorded areas always contribute, in-session goals add theirs; the wrong-contract test rewritten to the corrected contract); section capped at 10 (recorded-store first in store order, then session goals - choice stated in the docstring). Round-4 gate run on the result: WARN (2 LOW, non-blocking), clearance granted, prior BLOCK adjudicated {'fixed': 4, 'cleared-unedited': 1}. Suite 166/1 -> 168 passed / 1 pre-existing env-dependent failure (test_litellm_provider_selected).",
+   "refs": [
+    "hound reviews gate_20261030-110701 + gate_20261030-112245 (.adversary/reviews/)",
+    "hound commands/agent.py",
+    "hound tests/test_planner_seeding.py",
+    "hound commit 9a6da9e"
+   ]
   }
  ]
 }
