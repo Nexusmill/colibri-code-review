@@ -4996,6 +4996,23 @@
     "reviews gate_20261028-205639/-211652/-213127/-214350/-215305/-215713/-220545",
     "colibri-code-review/docs/G39 LAYERED_ENFORCEMENT"
    ]
+  },
+  {
+   "id": "EV-296",
+   "date": "2026-10-30",
+   "repo": "colibri-bounty",
+   "layer": "adversary gate (pre-commit external review)",
+   "caught": "Round-1 BLOCK, 3 findings on the policy-vs-modules consistency tranche (the fix set for the 2026-10-30 consistency eval): MEDIUM - the new profile-driven report gate crashed with AttributeError on a scalar 'report: detailed' block, the first-ever dereference of profile.report, a failure path introduced by the change itself (from_dict never coerced report); LOW - element-replacement semantics narrowed the previously unconditional severity-recognition guard: a profile omitting the 'severity' element let a garbage severity through submittable with poc_mandatory disarmed; LOW - test deception: the ten-element pin read an inline literal while its docstring claimed to pin the live YAML, so a drifted/typo'd element would block every submission via unknown-required-element while the twin test stayed green.",
+   "severity": "MEDIUM + 2 LOW",
+   "author_initially": "no rebuttals - all three CONFIRMED against the current bytes before any edit (the MEDIUM bit hardest: the tranche existed to kill a decorative-YAML drift trap and its own fix introduced a crash on a malformed-YAML shape)",
+   "resolution": "fixed RED-first same session: isinstance(report, dict) guard in _required_elements AND scalar report/poc_rule blocks coerced to {} in _coerce_shapes (unusable scalar == absent, same family as caps); severity recognition made UNCONDITIONAL - the mandatory-PoC rule cannot be element-opted-out, the 'severity' element in a list is a recognized no-op; the pin rewritten to load the LIVE YAML so drift surfaces in-suite. Suite 713 -> 715 passed / 1 skipped. The docket commit itself then BLOCKed round 2 (this row's refs written as a string instead of the sibling array shape; whole-file reserialization) - redone surgically with refs as an array, the file's own indent convention preserved, diff = this row only.",
+   "refs": [
+    "colibri-bounty review gate_20261030-023433 (.adversary/reviews/)",
+    "colibri_bounty/report_writer.py",
+    "colibri_bounty/event_profile.py",
+    "tests/test_report_writer.py",
+    ".colibri_reviews/docs__plans__2026-10-30-revert-v4lend-policy__spec__f0bf10b4__consistency.md"
+   ]
   }
  ]
 }

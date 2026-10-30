@@ -1484,3 +1484,16 @@ CLEAR. Full row: gate_evidence.json EV-235-BOUNTY-T3-FORGE-PATH.
 **Resolution:** all fixed in 54e5e9d: dump written whenever validation ran; per-candidate path containment; execution_failed/body_refused/generation_failed reason-class split; meta-first stale clear that names undeletable files; a static screen refusing ANY vm.*/low-level calls/assembly/long-hex PLUS the structural layer - forge runs under _clean_runner with an ALLOWLIST environment (_SAFE_ENV_KEYS), removing the secret from the target instead of the syntax, proven by a real child-process test where the parent's keys provably do not cross. Suite 584 -> 623/1.
 
 **Refs:** colibri-bounty 54e5e9d (reviews gate_20261028-205639 .. -220545); colibri_bounty/hound_poc.py; colibri_bounty/hound_adapter.py; EV-HOUNDPOC-ROUNDS-1-7 in gate_evidence.json.
+
+
+## EV-296 - 2026-10-30 - colibri-bounty - adversary gate (pre-commit external review)
+
+**Caught:** Round-1 BLOCK, 3 findings on the policy-vs-modules consistency tranche (the fix set for the 2026-10-30 consistency eval): MEDIUM - the new profile-driven report gate crashed with AttributeError on a scalar 'report: detailed' block, the first-ever dereference of profile.report, a failure path introduced by the change itself (from_dict never coerced report); LOW - element-replacement semantics narrowed the previously unconditional severity-recognition guard: a profile omitting the 'severity' element let a garbage severity through submittable with poc_mandatory disarmed; LOW - test deception: the ten-element pin read an inline literal while its docstring claimed to pin the live YAML, so a drifted/typo'd element would block every submission via unknown-required-element while the twin test stayed green.
+
+**Severity:** MEDIUM + 2 LOW
+
+**Author's initial reaction:** no rebuttals - all three CONFIRMED against the current bytes before any edit (the MEDIUM bit hardest: the tranche existed to kill a decorative-YAML drift trap and its own fix introduced a crash on a malformed-YAML shape).
+
+**Resolution:** fixed RED-first same session: isinstance(report, dict) guard in _required_elements AND scalar report/poc_rule blocks coerced to {} in _coerce_shapes (unusable scalar == absent, same family as caps); severity recognition made UNCONDITIONAL - the mandatory-PoC rule cannot be element-opted-out, the 'severity' element in a list is a recognized no-op; the pin rewritten to load the LIVE YAML (test_live_yaml_required_elements_gate_clean_on_complete_inputs) so drift surfaces in-suite as an unknown-element problem. Suite 713 -> 715 passed / 1 skipped.
+
+**Refs:** colibri-bounty (review gate_20261030-023433, tier 2 deepseek-v4.1-flash-1017@deepinfra); colibri_bounty/report_writer.py; colibri_bounty/event_profile.py; tests/test_report_writer.py; .colibri_reviews/docs__plans__2026-10-30-revert-v4lend-policy__spec__f0bf10b4__consistency.md
