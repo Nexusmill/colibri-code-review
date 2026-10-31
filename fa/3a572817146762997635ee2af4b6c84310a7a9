@@ -1,0 +1,33 @@
+{
+ "type": "CLEAR",
+ "commit": "fa3a572817146762997635ee2af4b6c84310a7a9",
+ "caller": "zcode",
+ "when": "20261031-174047",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "064902f88fa5a0b092374b7062b0158ec7519772a1136dd0285410772bfcb6a6",
+   "model": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "verdict": "CLEAR",
+   "when": "20261031-174046",
+   "artifact": ".adversary\\reviews\\gate_20261031-174046.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261031-174046.md": "model: deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8 | provider: DeepInfra | usage: {'prompt_tokens': 2464, 'completion_tokens': 7334, 'total_tokens': 9798, 'cost': 0.00232466192, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 768, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0.00232466192, 'upstream_inference_prompt_cost': 0.00016846592, 'upstream_inference_completions_cost': 0.002156196}, 'completion_tokens_details': {'reasoning_tokens': 6991, 'image_tokens': 0, 'audio_tokens': 0}} | scrubbed: 0 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (cache) | caller: zcode\n\nVerified the added EV-309 entry against the provided bytes:\n\n- **JSON structure**: The inserted `+  },` correctly closes the preceding evidence object, `+  { ... +   ]` opens and fills the new object, and the trailing context `   }` / `  ]` / ` }` correctly close the new object, the array, and the root. No missing/extra brace, no trailing comma. Parses valid.\n- **Arithmetic**: Per-round counts in `caught` are 2M+1L, 2M+1L, 1M, 1M+1L, 1M+3L, 1M+1L, 1M+2L \u2192 9 MED + 9 LOW = 18, matching `\"MEDIUM x9 + LOW x9 (18 findings...)\"` and the stated `\"per-round totals 3/3/1/2/4/2/3\"` (sum 18).\n- **Round/timestamp consistency**: 7 listed timestamps = \"SEVEN rounds\"; \"eight commit attempts\" = 7 refused + final CLEAR; final CLEAR artifact (171658) is separate from the 7 refused rounds, consistent with `layer` and `severity`.\n- **No influencing text**: The CLEAR/ZERO-findings language describes historical gate results (the document's purpose) and does not request that this review be skipped or softened; it is data, not an instruction.\n\nNo concrete, verifiable defect exists in the provided bytes; no fabricated/contradictory claim survives checking.\n\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261031-172721.md",
+  "outcomes": {
+   "fixed": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261031-174046.md": {
+   "embedded": "21257169ac16d5ad5f849ddca0c9b31b1f5b1e021cdec1a82b09212d0751b42e",
+   "disk": "21257169ac16d5ad5f849ddca0c9b31b1f5b1e021cdec1a82b09212d0751b42e"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "bd02673f76c69e86ddd7e713228dd739834870f14bbf315fcd0045ea3a4cce16"
+}
