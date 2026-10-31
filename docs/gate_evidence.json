@@ -5097,6 +5097,21 @@
     "hound tests/test_out_of_scope_components.py + tests/test_iteration_cap_verdict_forcing.py",
     "hound commit bfc9d385"
    ]
+  },
+  {
+   "id": "EV-302-COLLECTOR-SESSION-SCOPE-WARN",
+   "date": "2026-10-30",
+   "repo": "colibri-bounty",
+   "layer": "gate-review WARN (tier 2 deepseek-v4.1-flash, gate_20261030-230634.md, commit 93d4c329)",
+   "caught": "Two LOWs on the collector session-scoping fix: (1) _reset_session_state() omitted the _starvation_announced latch - per-process init meant a restarted run's formation starvation never re-emitted its events.jsonl anomaly; (2) first-sight history classification swallows errors in a run's first poll interval when the log is born non-empty.",
+   "severity": "LOW x2",
+   "author_initially": "Accepted immediately; finding 1 confirmed real by RED-first test (latch stayed closed, 1 anomaly where 2 expected); finding 2 adjudicated.",
+   "resolution": "Finding 1 fixed same-session in 6851319d (latch re-arms with the session ledger; test_collector_session_change_rearms_starvation_anomaly; suite 945/1). Finding 2 ADJUDICATED no-change: conservative direction is deliberate (stamping pre-existing bytes fresh is the false-RED/false-auto-pause path the fix removes); persistent 401/402 classes re-stamp live on their next occurrence so the auto-pause contract holds.",
+   "refs": [
+    "colibri-bounty .adversary/reviews/gate_20261030-230634.md",
+    "colibri-bounty 93d4c329 (session-scope fix) + 6851319d (WARN finding-1 rearm)",
+    "colibri-bounty docs/remediation_manifest.json row dated 2026-10-30, commit field 'fix(runops): session-scoped .debug counting (this commit)'"
+   ]
   }
  ]
 }
