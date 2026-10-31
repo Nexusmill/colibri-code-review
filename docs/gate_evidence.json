@@ -5080,6 +5080,23 @@
     "colibri-bounty tests/test_runops.py + tests/test_runops_page.py",
     "colibri-bounty commit 6fb9a22"
    ]
+  },
+  {
+   "id": "EV-301",
+   "date": "2026-10-30",
+   "repo": "hound",
+   "layer": "gate-review BLOCK (round 2 of the funnel-fixes tranche)",
+   "caught": "1 MEDIUM + 3 LOW - (1) MEDIUM commands/agent.py _plan_investigations returned resume/pending-plan frames UNFILTERED: the exclusion filter covered planner output, strict inject and coverage fallback but not the stored-frame path (a 4th candidate source), so a stale in_progress-then-reset frame naming an excluded component could burn paid investigation on out-of-scope code - including via the len(prepared) >= n early return; (2) LOW analysis/agent_core.py stamped iteration_cap_reached/forced_verdict on a steering abort that landed on the final iteration (iterations == max_iterations with completed_normally False is also the abort shape), mislabeling aborts as cap exhaustion; (3) LOW final_verdict recorded the last assistant entry verbatim - always an 'Action:/Reasoning:' guidance line - so a cap-exhausted run that ignored the forced instruction still emitted a truthy guidance-only verdict (false success for postrun consumers; the round-1 test itself asserted 'still mapping' as a verdict); (4) LOW commands/agent.py checked the coverage-fallback guard on `planned` BEFORE exclusion filtering, so planner output naming only excluded components skipped the fallback and the run reported complete with in-scope unvisited components.",
+   "severity": "MEDIUM",
+   "author_initially": "no rebuttal - all four CONFIRMED against staged bytes by the reviewer (gate_20261030-174754)",
+   "resolution": "fixed RED-first same session in hound bfc9d385: (1) _excluded_components/_names_excluded_component moved to the top of _plan_investigations and the resume loop drops stored frames naming an excluded component (goal + focus areas) before append, so neither the early return nor the normal path can surface them; (2) the cap stamps fire only when not getattr(self, '_abort_requested', False) - the abort close stays unstamped; (3) new module helper _carries_verdict_shape accepts only a form_hypothesis commit or an explicit NO_HYPOTHESES reason; otherwise final_verdict records null + guidance_only true (the round-1 posture test rewritten to the honest contract); (4) the exclusion filter now runs on `planned` BEFORE the fallback guard, so all-excluded planner output empties planned and the fallback injects in-scope unvisited components. 6 round-2 tests: 5 new RED + the rewritten posture test RED, plus 2 pinning tests (NO_HYPOTHESES tail, form_hypothesis tail) that were green before and after. Round-2 commit gate on the result: CLEAR tier 2 (gate_20261030-181058, clearance written, gate adjudicated the prior BLOCK reviews/gate_20261030-174754.md as fixed:5). Suite 246 passed / 0 failed.",
+   "refs": [
+    "hound .adversary/reviews/gate_20261030-174754.md + gate_20261030-181058.md",
+    "hound commands/agent.py",
+    "hound analysis/agent_core.py",
+    "hound tests/test_out_of_scope_components.py + tests/test_iteration_cap_verdict_forcing.py",
+    "hound commit bfc9d385"
+   ]
   }
  ]
 }
