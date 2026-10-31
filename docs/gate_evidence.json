@@ -5188,6 +5188,21 @@
     "Nexusmill tools/knowdit_chain/chain_explorer.py + tools/knowdit_chain/tests/test_chain_explorer.py",
     "Nexusmill e510cfdf (explorer v1) + 7860e077 (docstring fix) + 5fb66517542902a0b3060339cd4e118ddc7b83a9 (filter + tie-break fix, CLEAR)"
    ]
+  },
+  {
+   "id": "EV-308",
+   "date": "2026-10-31",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (provider-pin tranche; gate_20261031-144329 refused -> fixed -> re-gate gate_20261031-144853 CLEAR)",
+   "caught": "One LOW, adjudicated BLOCK (CONFIRMED_ANCHOR x2): tools/knowdit_lane/tests/test_shard_safety.py test_proxy_pins_provider_order re-executed trace_proxy.py under the AMBIENT environment and then asserted the hardcoded default provider tuple - exporting KNOWDIT_PROVIDER_PIN (the very knob the change introduces, invited by its own module docstring) turned the suite red while the proxy behaved exactly as configured (false test failure; test-only, but the test-vs-knob contract is real).",
+   "severity": "LOW (BLOCK-adjudicated)",
+   "author_initially": "No rebuttal - reproduced empirically FIRST: KNOWDIT_PROVIDER_PIN=Foo ran the suite and failed exactly as described (1 failed, 11 passed) before any fix was written.",
+   "resolution": "Fixed RED-first same session: the test loader takes a controlled pin parameter (None forces the default with the env removed during module exec, a string overrides, ambient otherwise; env restored in finally), the default assertion runs env-clean, and the override / empty-disable / env-restoration cases gained their own tests. Verified across the matrix: normal 14/14, KNOWDIT_PROVIDER_PIN=Foo 14/14 (the reviewers exact trigger), empty pin 14/14, stdlib fallback 13 run / 1 skipped / 0 failed. Re-gate on the remediation: CLEAR, zero findings (gate_20261031-144853) - the reviewer re-verified each env-proof mechanic (pin=None removal before exec_module, Foo,Bar override, empty-string disable, finally restore) and the prior refusals findings were adjudicated fixed; both code files per-file CLEAR. Landed as Nexusmill b4f67831fe5fac2d1d06bd0e6813bd34dbdb79ff (pin feature + env-proof tests + README invariant 4).",
+   "refs": [
+    "Nexusmill .adversary/reviews/gate_20261031-144329.md (refusal) + gate_20261031-144853.md (CLEAR re-gate)",
+    "Nexusmill tools/knowdit_lane/tests/test_shard_safety.py + tools/knowdit_lane/trace_proxy.py + tools/knowdit_lane/README.md",
+    "Nexusmill b4f67831fe5fac2d1d06bd0e6813bd34dbdb79ff"
+   ]
   }
  ]
 }
