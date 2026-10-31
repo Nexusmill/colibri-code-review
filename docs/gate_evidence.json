@@ -5112,6 +5112,67 @@
     "colibri-bounty 93d4c329 (session-scope fix) + 6851319d (WARN finding-1 rearm)",
     "colibri-bounty docs/remediation_manifest.json row dated 2026-10-30, commit field 'fix(runops): session-scoped .debug counting (this commit)'"
    ]
+  },
+  {
+   "id": "EV-303",
+   "date": "2026-10-31",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (round 1 of the knowdit_lane tooling tranche)",
+   "caught": "Six findings on the knowdit_lane tooling's first build (gate_20261031-120524): (1) MEDIUM convert_corpus.py module-level HELD_OUTS silently becomes an empty set when E:/bounty-corpus/replay is missing/empty/not-a-directory - main() then skips nothing and held-out replay contests convert into the training corpus, defeating the unseen-by-both bake-off guarantee (should fail closed or need an explicit override); (2) MEDIUM convert_corpus.py main() ID assignment - cid = id_base + n resets n per lane, so a later --only run gives the filtered-in contest ID 1000/5000: audits/<id>.json and reports/<id>.md are overwritten for the original owner while contracts/<id>/ survives (if target.exists(): continue) - one ID mixing two contests' files (concrete data corruption); (3) MEDIUM trace_proxy.py _relay resp.read(8192) buffers SSE until 8192 bytes or EOF - chunk-by-chunk relay is not what the proxy does, clients see delayed tokens/timeouts; (4) LOW run_knowdit.py _start_proxy readiness is a bare connect-check - a stale proxy that survived taskkill passes it and the run flows through the OLD KNOWDIT_TRACE_SESSION/TRACE_NAME (Langfuse mis-sectioning; readiness should verify the newly started child or use a fresh port); (5) LOW tests/test_shard_safety.py test_proxy_port_env_read_present reads only trace_proxy.py - reintroducing a single PROXY_PORT = 8899 in run_knowdit.py passes both tests, so the claimed T1 guard has a hole; (6) LOW trace_proxy.py _relay chunked request handling - Transfer-Encoding: chunked without Content-Length leaves raw=b'', injection is skipped and the body is dropped upstream (Content-Length: 0 forwarded), violating the transparent pass-through claim.",
+   "severity": "MEDIUM x3 + LOW x3",
+   "author_initially": "No rebuttal on the record - the gate's adjudicator confirmed every finding against the staged bytes (5 CONFIRMED_ANCHOR + 1 PARTIAL_ANCHOR; adjudication_20261031-120525); all six remediated in the tranche.",
+   "resolution": "Fixed in-session; all six land in the single adding commit Nexusmill 64356bd6 (tools/knowdit_lane, 6 files: README + 4 scripts + tests). (1) module-level HELD_OUTS replaced by _held_outs() - a missing replay dir refuses unless --allow-no-exclusion (tightened again in round 2). (2) ID assignment is verified against a new id_manifest.json binding (id -> source name): a shifted/reassigned id REFUSES instead of overwriting; pre-manifest dirs are adopted via _bootstrap_manifest, unattributable state refuses. (3) _relay reads resp.read1(8192) and flushes per chunk (true SSE relay). (4) _start_proxy readiness requires the listener pid to BE the just-spawned child (_listener_pid() == child.pid). (5) test_proxy_port_env_read_present now reads run_knowdit.py too. (6) chunked request bodies are dechunked (_read_chunked_body) and the forwarded request drops Transfer-Encoding and sets a real Content-Length. Regression suite 8/8 under pytest. Residual: the round-5 WARN (gate_20261031-125658, all LOW, non-blocking) notes a PARTIAL replay sync still passes the fail-closed shaped-entry check - left open, no remediation forced.",
+   "refs": [
+    "Nexusmill .adversary/reviews/gate_20261031-120524.md + .adversary/adjudication_20261031-120525",
+    "Nexusmill tools/knowdit_lane/convert_corpus.py + trace_proxy.py + run_knowdit.py + tests/test_shard_safety.py",
+    "Nexusmill 64356bd6 (tools/knowdit_lane, 6 files added - the tranche's single commit)"
+   ]
+  },
+  {
+   "id": "EV-304",
+   "date": "2026-10-31",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (round 2 of the knowdit_lane tooling tranche)",
+   "caught": "Two findings on the round-1 fix bytes (gate_20261031-121955): (1) MEDIUM convert_corpus.py - contest IDs are only stable while the pair list is frozen: all_pairs is rebuilt from whatever .tar.gz files exist right now and pairs() yields only COMPLETE pairs, so a corpus that grows/late-arrives/renames shifts indices - contracts/<id> keeps the old contest's files (merging in any new filenames) while reports/<id>.md and audits/<id>.json are unconditionally overwritten with the new contest: knowdit would ingest contest B's findings/audit against contest A's source tree and destroy A's records, silently printing success; (2) LOW convert_corpus.py - the new fail-CLOSED held-out gate rejected only a missing or EMPTY replay dir: any single stray entry (.gitkeep, a README, or the held-out archives themselves stored as .tar.gz) makes the name set non-empty, the gate passes, and ZERO contests are excluded (the leak finding 1 was written to prevent).",
+   "severity": "MEDIUM + LOW",
+   "author_initially": "No rebuttal on the record - adjudication_20261031-121956 confirmed the findings against the staged bytes (2 CONFIRMED_ANCHOR + 1 PARTIAL_ANCHOR + 1 NO_ANCHOR + 1 UNRESOLVED_FILE; every cited path inside convert_corpus.py); both remediated in the tranche.",
+   "resolution": "Both fixed in-session and landed in 64356bd6. (1) The id -> source-name manifest (id_manifest.json) binds every id: a bound id whose name differs REFUSES (would be reassigned) before any write; pre-manifest dirs are adopted by _bootstrap_manifest and unattributable state refuses (unverifiable ownership) - the mixed-tree corruption path is closed (test_converter_manifest_binding). (2) _held_outs() now requires at least one contest-shaped entry (a YYYY-MM- prefix, regex-shaped) and normalizes tarball-form entries via _canon_name, refusing a shaped-entry-less dir unless --allow-no-exclusion. Residual: a partial replay sync still passes the shaped-entry check (round-5 WARN, non-blocking - left open).",
+   "refs": [
+    "Nexusmill .adversary/reviews/gate_20261031-121955.md + .adversary/adjudication_20261031-121956",
+    "Nexusmill tools/knowdit_lane/convert_corpus.py (_held_outs, _load_manifest, the manifest check in main) + tests/test_shard_safety.py",
+    "Nexusmill 64356bd6"
+   ]
+  },
+  {
+   "id": "EV-305",
+   "date": "2026-10-31",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (round 3 of the knowdit_lane tooling tranche)",
+   "caught": "Two findings on the round-2 fix bytes (gate_20261031-123139): (1) MEDIUM convert_corpus.py _bootstrap_manifest stored source names WITH .tar.gz (recovered from the audit details, which convert_pair writes as repo_tgz.name) while the normal path stores the bare base (pairs() strips the extension), and the consistency check compares the two forms directly - bootstrap adoption of ANY pre-manifest dir always refuses with a misleading would-be-reassigned message AND persists the mis-formatted manifest, so the dir is permanently unusable until hand-edited (the documented adoption feature entirely non-functional); (2) MEDIUM convert_corpus.py - a contest converted before it becomes a held-out is skipped on later runs (the held-out branch records and continues) but its prior audits/<id>.json, contracts/<id>/ and reports/<id>.md are never removed: the summary prints it under held-outs excluded while it stays in knowdit_train - silent contamination of the unseen-by-both bake-off.",
+   "severity": "MEDIUM x2",
+   "author_initially": "No rebuttal on the record - adjudication_20261031-123140 anchored both findings to convert_corpus.py (3 CONFIRMED_ANCHOR + 2 PARTIAL_ANCHOR); both remediated in the tranche.",
+   "resolution": "Both fixed in-session and landed in 64356bd6. (1) _canon_name() is now the ONE canonical contest-name form (bare base; .tar.gz/.tgz/.zip stripped) used by bootstrap recovery, held-out matching and manifest binding - adoption works and cannot poison the dir (the audit details provenance keeps the full filename and is normalized on recovery). (2) The held-out branch now finds the prior binding, lists any leftover audits/<id>.json + contracts/<id>/ + reports/<id>.md and REFUSES (would stay in the training set while reported as excluded) unless --purge-held-outs, which removes them and drops the manifest binding - both regression-covered in test_shard_safety.py.",
+   "refs": [
+    "Nexusmill .adversary/reviews/gate_20261031-123139.md + .adversary/adjudication_20261031-123140",
+    "Nexusmill tools/knowdit_lane/convert_corpus.py (_canon_name, _bootstrap_manifest, held-out leftover purge) + tests/test_shard_safety.py",
+    "Nexusmill 64356bd6"
+   ]
+  },
+  {
+   "id": "EV-306",
+   "date": "2026-10-31",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (round 4 of the knowdit_lane tooling tranche)",
+   "caught": "Three findings on the round-3 fix bytes (gate_20261031-124122) - two of them INTRODUCED by the immediately preceding fixes (the G41 pattern the fixing commit names): (1) MEDIUM convert_corpus.py - the held-out branch is evaluated before the --dry-run branch and the purge block has no dry_run check, so python convert_corpus.py --dry-run --purge-held-outs executed shutil.rmtree/target.unlink and _save_manifest, deleting audits/contracts/reports and rewriting the manifest in the one mode documented read-only; (2) MEDIUM tests/test_shard_safety.py - the documented stdlib fallback invokes every test_* with zero arguments and catches only AssertionError, but test_converter_manifest_binding needs pytest's tmp_path: TypeError (not AssertionError) aborts the run after the first test, the remaining six never execute, and the intended PASS/FAIL summary + exit code are never produced; (3) LOW convert_corpus.py _bootstrap_manifest - json.loads can return a valid-JSON non-object (list/string/number) and the following meta.get raises AttributeError instead of the documented REFUSES (None) contract (it still fails closed; the refusal/error path is what breaks).",
+   "severity": "MEDIUM x2 + LOW",
+   "author_initially": "Accepted - adjudication_20261031-124122 confirmed all three against the staged bytes (5 CONFIRMED_ANCHOR + 2 PARTIAL_ANCHOR + 1 FILE_ONLY); the two MEDIUMs were introduced by the round-2/3 fixes (G41 pattern, named in the fixing commit).",
+   "resolution": "All three fixed in-session and landed in 64356bd6 (the round-5 commit): (1) the purge is dry-run guarded - prints [dry-run] would purge ... and touches nothing (functional assert extended); (2) the stdlib fallback detects fixture-needing tests by signature inspection and reports them SKIP - live-verified 7 run / 1 skipped / 0 failed, exit 0, and the manifest-binding test runs under pytest; (3) an isinstance(meta, dict) check returns None (refuse) for valid-JSON non-object audits. Round-5 re-gate on the result: WARN, all LOW, non-blocking (gate_20261031-125658) - the commit cleared (notarization type CLEAR, per-file verdicts WARN); regression suite 8/8 under pytest.",
+   "refs": [
+    "Nexusmill .adversary/reviews/gate_20261031-124122.md + .adversary/adjudication_20261031-124122",
+    "Nexusmill .adversary/reviews/gate_20261031-125658.md (round-5 re-review WARN - commit notarized CLEAR, 20261031-125703)",
+    "Nexusmill tools/knowdit_lane/convert_corpus.py + tests/test_shard_safety.py",
+    "Nexusmill 64356bd6"
+   ]
   }
  ]
 }
