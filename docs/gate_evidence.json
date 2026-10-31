@@ -5173,6 +5173,21 @@
     "Nexusmill tools/knowdit_lane/convert_corpus.py + tests/test_shard_safety.py",
     "Nexusmill 64356bd6"
    ]
+  },
+  {
+   "id": "EV-307",
+   "date": "2026-10-31",
+   "repo": "Nexusmill",
+   "layer": "gate-review WARN remediation chain (chain-explorer v1; gate_20261031-140509 -> 7860e077, its replacement text re-reviewed at gate_20261031-141335 + gate_20261031-141825 -> 5fb6651754)",
+   "caught": "Three LOWs across two rounds on tools/knowdit_chain/chain_explorer.py, all against DOCUMENTED CONTRACTS rather than runtime behavior: (1) gate_20261031-140509 - the module docstring still described the pre-calibration ranking formula (3*|shared contracts|) after the live-data recalibration; a maintainer correcting the code to match it would invert the wide-co-location test; (2) gate_20261031-141335 (tier 1) - the remediation's own NEW docstring claimed mock/test path anchors were excluded while _is_noise_path matched only mock basenames: test-shaped files outside test/ dirs (src/foo_test.py, *.t.sol) passed the filter and could bridge findings; (3) gate_20261031-141825 (tier 2, notarized artifact) - the same new docstring scoped the shared-contract tie-break to precise hinges while the sort key applied it to every candidate: wide pairs tied on score ranked by shared-contract count, contradicting the documented smaller-surfaces-next key. Findings 2-3 are the G41 remediation-introduced pattern in documentation form.",
+   "severity": "LOW x3",
+   "author_initially": "No rebuttal - every LOW confirmed against the staged bytes; the tier-1 and tier-2 reviews of the docstring fix ran on the same blob (sha 8e27794d) and both returned WARN with one LOW; no fixed claim was re-argued.",
+   "resolution": "Same-session remediation chain, each step its own gated commit: 140509 fixed at source in 7860e077 (docstring rewritten to the calibrated formula with the review id inline). The gate's re-review of that text produced two fresh LOWs against the remediation's own prose; both fixed RED-first in 5fb6651754 - _is_noise_path now also filters test-shaped basenames (test_*, test.*, *_test.*, *.t.sol) and the sort key collapses the bridge term to 0 for wide hinges so they fall through to the documented smaller-surfaces key; two new tests encode the gate's exact scenarios (the src/swap_test.py bridge case; the wide-tie (1,1)-over-(2,2) ordering case). Round-3 re-gate on the result: CLEAR, zero findings (gate_20261031-142500) - the reviewer confirmed the basename predicates exactly cover the stated patterns (no false match on latest.sol/contest.sol/TestToken.sol) and both new tests genuinely distinguish the change. Suite 10/10 fresh on the committed bytes; stdlib fallback clean. Pattern recorded: documentation-contract claims must be exactly co-extensive with tested behavior - both tests exist because the prose claimed more than the code did.",
+   "refs": [
+    "Nexusmill .adversary/reviews/gate_20261031-140509.md + gate_20261031-141335.md + gate_20261031-141825.md + gate_20261031-142500.md",
+    "Nexusmill tools/knowdit_chain/chain_explorer.py + tools/knowdit_chain/tests/test_chain_explorer.py",
+    "Nexusmill e510cfdf (explorer v1) + 7860e077 (docstring fix) + 5fb66517542902a0b3060339cd4e118ddc7b83a9 (filter + tie-break fix, CLEAR)"
+   ]
   }
  ]
 }
