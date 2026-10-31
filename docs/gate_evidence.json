@@ -5218,6 +5218,21 @@
     "Nexusmill tools/knowdit_lane/tranche_runner.py + lane_spawn.py + tests/test_tranche_runner.py + README.md",
     "Nexusmill f5cfd814d845ef10d85269bd504b882e45674ff1"
    ]
+  },
+  {
+   "id": "EV-310",
+   "date": "2026-10-31",
+   "repo": "colibri-code-review (docket self-audit)",
+   "layer": "gate-review BLOCK (docket hygiene; gate_20261031-172721 refused the first EV-309 append -> row corrected -> CLEAR gate_20261031-174046)",
+   "caught": "One LOW (anchored): the first EV-309 append was internally inconsistent - it claimed severity 'MEDIUM x9 + LOW x10' and a resolution ledger '3/3/1/2/2/1/1' while its own enumerated rounds summed differently, and the seven-round refusal arc enumerated only six refused rounds. The counts had been assembled from session memory rather than from the review artifacts, violating the evidence covenant (G11/G39) the docket exists to enforce.",
+   "severity": "LOW (evidence-integrity class)",
+   "author_initially": "No rebuttal - the finding was correct. The row was rebuilt by reading the review artifacts' finding headers and re-deriving the per-round counts: 2M+1L / 2M+1L / 1M / 1M+1L / 1M+3L / 1M+1L / 1M+2L = 9 MEDIUM + 9 LOW = 18 findings across 7 refused rounds; per-round totals 3/3/1/2/4/2/3, then the CLEAR eighth attempt.",
+   "resolution": "Corrected in place (amendments in place per the covenant; rows are never deleted); colibri commit fa3a572817146762997635ee2af4b6c84310a7a9; re-gate CLEAR with zero findings after the reviewer independently re-verified the arithmetic, the seven-round enumeration, the JSON structure, and the absence of review-manipulation text. PROCESS FIX banked for every future docket row: counts derive from the review artifacts (read the finding headers, tally, then write), never from memory.",
+   "refs": [
+    "colibri-code-review .adversary/reviews/gate_20261031-172721.md (refusal) + gate_20261031-174046.md (CLEAR)",
+    "colibri-code-review docs/gate_evidence.json (EV-309 row, corrected)",
+    "colibri-code-review fa3a572817146762997635ee2af4b6c84310a7a9"
+   ]
   }
  ]
 }
