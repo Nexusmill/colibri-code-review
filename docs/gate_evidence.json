@@ -5203,6 +5203,21 @@
     "Nexusmill tools/knowdit_lane/tests/test_shard_safety.py + tools/knowdit_lane/trace_proxy.py + tools/knowdit_lane/README.md",
     "Nexusmill b4f67831fe5fac2d1d06bd0e6813bd34dbdb79ff"
    ]
+  },
+  {
+   "id": "EV-309",
+   "date": "2026-10-31",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK arc (tranche_runner; SEVEN rounds 152700/153808/155400/160650/162414/163920/165137 -> final CLEAR with zero findings)",
+   "caught": "Eighteen findings across seven refused rounds (eight commit attempts) on tools/knowdit_lane/tranche_runner.py + lane_spawn.py + tests, every one confirmed against the staged bytes. Per-round ledger, derived from the review artifacts: r1 gate_20261031-152700 (2 MED + 1 LOW - SAVE_LOCK thread race on a shared state file could kill a shard thread into a false-success exit; a Ctrl+C stop-window marked an unattempted contest failed forever; per-child --cap-per-shard multiplied the intended per-shard budget); r2 gate_20261031-153808 (2 MED + 1 LOW - the budget gate failed OPEN on a present-but-unreadable ledger, funding the full cap; Ctrl+C reached the process-group-isolated children so an interrupted contest was recorded failed; no cross-process lock); r3 gate_20261031-155400 (1 MED - a budget-blocked retry recorded a still-pending contest failed, permanently); r4 gate_20261031-160650 (1 MED + 1 LOW - forced exit orphaned the child but released the lock, enabling a concurrent duplicate; --max-retries accepted negatives into a livelock); r5 gate_20261031-162414 (1 MED + 3 LOW - the launch window narrowed but not closed: a kill between Popen and the state write left a live unrecorded orphan; PID-reuse kill advice; a crashed shard thread yielded exit 0; the lock leaked when the final save raised); r6 gate_20261031-163920 (1 MED + 1 LOW - the recorded pid was the wrapper's while the work ran in its grandchild, so the bare taskkill remedy left the workers running; the orphan guard ran before the single-instance lock); r7 gate_20261031-165137 (1 MED + 2 LOW - the journal branch lacked the verify caveat and the journal was never pruned (stale PIDs); the test orphaned its grandchild; exit 0 with contests pending). G41 signature: seven consecutive refused rounds, every round's findings living in code the immediately preceding round introduced or touched.",
+   "severity": "MEDIUM x9 + LOW x9 (18 findings across 7 refused rounds; the 8th attempt CLEAR with zero findings)",
+   "author_initially": "No rebuttals - every finding confirmed against the staged bytes by the tier-1/tier-2 reviews; each was reproduced where executable (the negative-retries livelock reproduced as a hung suite; the composition path traced end to end) before any fix.",
+   "resolution": "All eighteen findings fixed RED-first in the same session across eight commit attempts; the final commit Nexusmill f5cfd814d845ef10d85269bd504b882e45674ff1 (4 files, +1358) passed the gate CLEAR with ZERO findings. Tier-2 (qwen3.8-omni-flash) carried the final CLEAR after tier-1 returned an empty response following repeated WinError 10061 label-prompt fetch failures (the local label service is down; non-fatal, gate fell through correctly). Lane suite 41/41. Shipped design: per-contest children with a durable state ledger; PAUSE sentinel (zero-loss); resume skipping completed; per-shard fail-closed budget read from the shard's own ledger with MIN_HEADROOM; process-group-isolated children; dual-pid launch journal (wrapper + child, last-attempt-only guard, pruned at start, VERIFY-before-tree-kill); lock-before-guard; exit codes 0/1/2. ESCAPE-RATE LEDGER (G41): per-round totals 3/3/1/2/4/2/3 -> 0 (empty-verdict on attempt 8); 100% of refused rounds found defects in prior-round-touched code; the process response that broke the loop was the FULL-FILE review pass (colibri-review discipline, RSI-0007 shaping the journal to a per-shard single writer) rather than further incremental rounds.",
+   "refs": [
+    "Nexusmill .adversary/reviews/gate_20261031-152700.md, -153808.md, -155400.md, -160650.md, -162414.md, -163920.md, -165137.md (final CLEAR artifact gate_20261031-171658.md)",
+    "Nexusmill tools/knowdit_lane/tranche_runner.py + lane_spawn.py + tests/test_tranche_runner.py + README.md",
+    "Nexusmill f5cfd814d845ef10d85269bd504b882e45674ff1"
+   ]
   }
  ]
 }
