@@ -1,0 +1,33 @@
+{
+ "type": "CLEAR",
+ "commit": "34be5ed2f8b9d2f6325a86cd3dce78d51554f0b2",
+ "caller": "zcode",
+ "when": "20261031-195301",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "9004ce6d1bd7bba5f7080f45c5eaac9c46c4e33d838983af0828c79388312f54",
+   "model": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "verdict": "CLEAR",
+   "when": "20261031-195300",
+   "artifact": ".adversary\\reviews\\gate_20261031-195300.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261031-195300.md": "model: deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8 | provider: DeepInfra | usage: {'prompt_tokens': 2943, 'completion_tokens': 11765, 'total_tokens': 14708, 'cost': 0.00367431792, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 768, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0.00367431792, 'upstream_inference_prompt_cost': 0.00021540792, 'upstream_inference_completions_cost': 0.00345891}, 'completion_tokens_details': {'reasoning_tokens': 11188, 'image_tokens': 0, 'audio_tokens': 0}} | scrubbed: 0 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (cache) | caller: zcode\n\nVerification performed against the provided bytes:\n\n- **Per-round arithmetic**: r1(5 LOW)=5, r2(1M+2L)=3, r3(3L)=3, r4(2M)=2, r5(1M+3L)=4, r6(1M+2L)=3, r7(4L)=4, r8(2L)=2 \u2192 totals 5/3/3/2/4/3/4/2, sum 26. MED tally 0+1+0+2+1+1+0+0=5; LOW tally 5+2+3+0+3+2+4+2=21. Matches the stated `\"MEDIUM x5 + LOW x21 (26 findings across 8 review rounds...)\"` and `\"per-round totals 5/3/3/2/4/3/4/2 -> 0\"`.\n- **Round-type counts**: BLOCK = 172626/174307/175031/175323 (r2/r4/r5/r6) = 4; WARN = 172518/174149/180200/180832 (r1/r3/r7/r8) = 4. Consistent with `\"4 BLOCK refusals ... + 4 WARNs incl. the clearing round\"` and the 7-round list + clearing round in `\"layer\"`.\n- **Item-level tallies** in each `\"caught\"` sub-ledger reconcile with the per-round counts (r1=5, r2=3, r3=3, r4=2, r5=4, r6=3, r7=4, r8=2).\n- **JSON structure**: The additive hunk (15 added lines, 11\u219226 per `@@ -5228,11 +5228,26 @@`) closes EV-309 with `},`, opens EV-311, and the retained context `   }` / `  ]` / ` }` correctly close the new object, the array, and the root. Scoped window confirms line 5228 (first context) and line 5253 (` }`, final line) align. No dangling/trailing comma; no removed lines.\n- **No review-manipulation text** present in the added content; the \"PROCESS FIX\"/\"COUNT PROVENANCE\" notes are descriptive, not instruction-bearing.\n- The ID jump EV-309\u2192EV-311 cannot be confirmed as a gap without the omitted body (EV-310 may exist elsewhere/out of order), so it does not survive as a verifiable finding.\n\nNo finding survives scrutiny.\n\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261031-182626.md",
+  "outcomes": {
+   "fixed": 2
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261031-195300.md": {
+   "embedded": "3d435599d522740badd04caa5070ac140730155ae1de203348cc864c0320a7cf",
+   "disk": "3d435599d522740badd04caa5070ac140730155ae1de203348cc864c0320a7cf"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "2c3932ec0ffdb037646c3233de6f5ba02acbc3452866708c580719a81ee00608"
+}
