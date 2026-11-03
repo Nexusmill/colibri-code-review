@@ -1573,3 +1573,17 @@ CLEAR. Full row: gate_evidence.json EV-235-BOUNTY-T3-FORGE-PATH.
 **Resolution:** rebuilt per the settled owner design - versioned dirs carried by the manifest (dir = commit-catalog digest12; legacy fallback generations/commit), eras coexist, retire/rewrite machinery DELETED, active.json publish is the only switch; dir shape-guarded before any filesystem touch and a missing generation dir is RuntimeDenied, never an escaping OS error (healed both pre-existing battery failures incl. the environment-coupled unarmed row); sibling sweep install_gate layout derivation + install_selftest x2; landed Tools 600fcc5 CLEAR round 1 - the post-commit activate installed it LIVE, the first automatic catalog-era install; the era-deadlock is dead.
 
 **Refs:** Tools adversary-gate/enforcement_runtime.py; runtime_loader.py; install_gate.py; artifacts gate_20261102-211103.md, gate_20261102-212901.md, gate_20261103-010523.md; EV-326 in gate_evidence.json.
+
+---
+
+## EV-327 - 2026-11-03 - Tools - gate-review BLOCK x3 + WARN (zip-back pipeline build)
+
+**Caught:** three BLOCK rounds (10 findings, all CONFIRMED, all fixed RED-first) + one rebutted finding + a final WARN with 2 LOW open: battery inheriting the frozen git index; machine riders booked as author rebuttals; the unguarded .adversary config sink; a sha TOCTOU letting the executed command differ from the reviewed one; two byte-ranges for one sha (permanent paid-refusal loop on oversized configs); absent-at-review configs running unreviewed.
+
+**Severity:** MEDIUM (unreviewed-command execution window; corrupted rebuttal attribution).
+
+**Author's initial reaction:** CONFIRMED x10 - fixed RED-first every round; one factual rebuttal (consume-timing) accepted via --context, CLEAR 092821.
+
+**Resolution:** landed Tools f94677c (WARN = LOW-only per the WARN-EVIDENCE law). Config read ONCE at payload time, one byte range across all three sha sites, appear/flip refuses, rider-vs-author separated, single scrub set, carried-guarded consume. Runtime not advanced (WARN is not unqualified CLEAR, EV-273) - next CLEAR carries it. 2 WARN LOWs queued.
+
+**Refs:** artifacts gate_20261103-081420/-084620/-090647/-095245.md; test_verification_zipback.py (22 rows); EV-327 in gate_evidence.json.

@@ -5477,6 +5477,24 @@
     "gate_20261102-212901.md",
     "gate_20261103-010523.md"
    ]
+  },
+  {
+   "id": "EV-327",
+   "date": "2026-11-03",
+   "repo": "Tools",
+   "layer": "gate-review BLOCK x3 + WARN (verification zip-back pipeline build)",
+   "caught": "Round 081420 (4 findings): battery inherits the frozen GIT_INDEX_FILE review env; machine zip-back rider booked as an author rebuttal in the append-only adjudications; unguarded .adversary config sink; non-dict feedback crash. Round 084620 (4): TOCTOU - the recorded sha came from a second read minutes after the payload read, so the executed command could differ from the reviewed one; failed consume could kill a cleared run; uncarried feedback consumed; false shared-scrub-set claim. Round 090647 (2): two sha byte-ranges (whole-file vs 4000-prefix) = permanent paid-refusal loop on oversized configs; absent-at-review/present-at-execution config ran unreviewed. Round 091826: consume-before-round-lands (REBUTTED - the shipped docstring defines the boundary exactly so; rebuttal accepted CLEAR 092821). Final WARN 095245: 2 LOW open (command:null join TypeError on hand-corrupted feedback; concurrent-run consume race eating fresh feedback)",
+   "severity": "MEDIUM (unreviewed-command execution window; corrupted rebuttal attribution)",
+   "author_initially": "CONFIRMED x10 - every round fixed RED-first; 1 factual rebuttal accepted",
+   "resolution": "Landed Tools f94677c (WARN, LOW-only per the WARN-EVIDENCE law; +698/-6, battery test_verification_zipback.py 22 rows RED-first across 4 remediation rounds). Config bytes now read ONCE at payload time - recorded sha, cmd_check guard and execution all use the same 4000-byte read; a config that appears or flips inside the review window REFUSES; rider vs author-context separated for the sidecar; battery env scrubs _GIT_ENV_SCRUB (one definition, PBT shares it); consume is carried-guarded + OSError-degraded. Installed runtime NOT advanced (WARN is not unqualified CLEAR - EV-273 law); the next CLEAR commit carries it. The 2 WARN LOWs are queued for the next tranche",
+   "refs": [
+    "Tools adversary-gate/adversary_gate.py",
+    "Tools adversary-gate/test_verification_zipback.py",
+    "gate_20261103-081420.md",
+    "gate_20261103-084620.md",
+    "gate_20261103-090647.md",
+    "gate_20261103-095245.md"
+   ]
   }
  ]
 }
