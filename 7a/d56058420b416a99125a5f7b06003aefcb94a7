@@ -1,0 +1,26 @@
+{
+ "type": "CLEAR",
+ "commit": "7ad56058420b416a99125a5f7b06003aefcb94a7",
+ "caller": "zcode",
+ "when": "20261103-100620",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "c3d96aeb80419bc35b602adeac5d62e0e176bb9ccbd41db1b67a5257aa1e599d",
+   "model": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "verdict": "WARN",
+   "when": "20261103-100617",
+   "artifact": ".adversary\\reviews\\gate_20261103-100617.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261103-100617.md": "model: deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8 | provider: DeepInfra | usage: {'prompt_tokens': 1608, 'completion_tokens': 27365, 'total_tokens': 28973, 'cost': 0.00812988792, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 768, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0.00812988792, 'upstream_inference_prompt_cost': 8.457792e-05, 'upstream_inference_completions_cost': 0.00804531}, 'completion_tokens_details': {'reasoning_tokens': 27147, 'image_tokens': 0, 'audio_tokens': 0}} | scrubbed: 0 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\n\n**LOW \u2014 docs/gate_evidence.json, EV-327 `caught` / `refs` (lines 5486, 5490\u20135497)**  \nThe entry\u2019s narrative explicitly cites gate review round 091826 and its CLEAR 092821:  \n`\"Round 091826: consume-before-round-lands (REBUTTED - the shipped docstring defines the boundary exactly so; rebuttal accepted CLEAR 092821).\"`  \nbut the `refs` array includes every other gate round mentioned in the same field and omits both of those files:  \n`\"gate_20261103-090647.md\",`  \n`\"gate_20261103-095245.md\"`  \nTrigger: reading EV-327\u2019s own evidence list. Impact: the claimed accepted factual rebuttal/CLEAR is not substantiated by the entry\u2019s refs, making the record internally inconsistent and forcing an auditor to search for the missing gate files. Informational only.\n\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261103-100617.md": {
+   "embedded": "e4d125ad8a1510a1e81f4ea05dd80b1d71368d837c040ef77d331f34bc3ee8b0",
+   "disk": "e4d125ad8a1510a1e81f4ea05dd80b1d71368d837c040ef77d331f34bc3ee8b0"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "88731ac644ad8fbf4b4002c8428b6b2f3eab5cbdfc2ced689de2b4ec0cd52317"
+}
