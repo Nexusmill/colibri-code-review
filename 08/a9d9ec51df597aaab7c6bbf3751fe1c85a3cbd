@@ -1,0 +1,33 @@
+{
+ "type": "CLEAR",
+ "commit": "08a9d9ec51df597aaab7c6bbf3751fe1c85a3cbd",
+ "caller": "zcode",
+ "when": "20261103-084716",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "3b2ba0befc4b50719b24bc93569e757b75f08bcb37eb6d80cadd13f9d5cb25ab",
+   "model": "deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8",
+   "verdict": "CLEAR",
+   "when": "20261103-084714",
+   "artifact": ".adversary\\reviews\\gate_20261103-084714.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261103-084714.md": "model: deepseek/deepseek-v4.1-flash-1017@deepinfra/fp8 | provider: DeepInfra | usage: {'prompt_tokens': 9309, 'completion_tokens': 17143, 'total_tokens': 26452, 'cost': 0.00587931792, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 768, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0.00587931792, 'upstream_inference_prompt_cost': 0.00083927592, 'upstream_inference_completions_cost': 0.005040042}, 'completion_tokens_details': {'reasoning_tokens': 17135, 'image_tokens': 0, 'audio_tokens': 0}} | scrubbed: 0 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\n\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261102-194050.md",
+  "outcomes": {
+   "fixed": 4
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261103-084714.md": {
+   "embedded": "7b062d275f41da08dff7449f035fe63dc4cdda9dae7c7d29d0766c763400f61d",
+   "disk": "7b062d275f41da08dff7449f035fe63dc4cdda9dae7c7d29d0766c763400f61d"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "41b0b1e748d279679e2b578bae0917581ebf6d60a822031256c1dab20f284c1b"
+}
