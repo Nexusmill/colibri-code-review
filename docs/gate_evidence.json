@@ -5495,6 +5495,25 @@
     "gate_20261103-090647.md",
     "gate_20261103-095245.md"
    ]
+  },
+  {
+   "id": "EV-328",
+   "date": "2026-11-03",
+   "repo": "Blink",
+   "layer": "gate-review BLOCK x3 rounds then CLEAR (reuse-only soundtrack)",
+   "caught": "Round 1 (MEDIUM, 20261103-091257): reuse mode recorded music/used.json immediately after copying bank songs into the workdir - BEFORE assembly - so a failed run (missing/dishonest static cards or assemble() EnrichError) burned 7-day cooldown slots for songs nobody heard, draining the fresh pool toward forced repeats. Round 2 (MEDIUM x2, 20261103-093351): (a) pick_bank_songs fallback shuffled the WHOLE bank when fresh ran short, which could drop fresh songs and repeat cooling ones in the same pick (10 songs, 8 cooling, 3 slots, 2 fresh -> picked 3 repeats); (b) module docstring step 7 still promised unconditional publish while songs_base_url is silently ignored in reuse mode. Round 3 (LOW, 20261103-095211): record_bank_use stamped UTC while pick_bank_songs compared local calendar days, skewing the 7-day window by a day in non-UTC zones",
+   "severity": "MEDIUM x2 + LOW (cooldown contract breaks: failed runs poison the fresh pool; whole-bank fallback defeats the cooldown; window skew)",
+   "author_initially": "CONFIRMED x3 - each reproduced red-first (test_failed_run_records_no_bank_usage: used.json existed after a card-missing run; test_fallback_prefers_all_fresh_before_repeats: picked ['03','02','01'] dropping fresh 00; test_bank_use_stamps_local_time: +00:00 stamp vs -05:00 local)",
+   "resolution": "record_bank_use moved after digest = _sha256_file(out) (post-assembly success only, used_files hoisted to the shared init); pick_bank_songs reworked so every fresh song always plays and only the shortfall is filled from the cooling pool; usage stamps switched to local time (datetime.now().astimezone()); docstring step 7 marked generation-only + reuse mode prints when songs_base_url is configured. All with red-first tests; full suite 269 tests green (4 pre-existing blinkpy env errors proven at HEAD via stash). Landed Blink 0539ea8 CLEAR round 4 (20261103-101952)",
+   "refs": [
+    "Blink birdcam/enricher.py::_enrich_compilation_inner",
+    "Blink birdcam/enricher.py::pick_bank_songs",
+    "Blink birdcam/enricher.py::record_bank_use",
+    "gate_20261103-091257.md",
+    "gate_20261103-093351.md",
+    "gate_20261103-095211.md",
+    "gate_20261103-101952.md"
+   ]
   }
  ]
 }
