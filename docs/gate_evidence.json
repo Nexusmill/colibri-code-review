@@ -5514,6 +5514,24 @@
     "gate_20261103-095211.md",
     "gate_20261103-101952.md"
    ]
+  },
+  {
+   "id": "EV-329",
+   "date": "2026-11-03",
+   "repo": "Tools",
+   "layer": "gate-review BLOCK x2 (agent-observability build, rounds 1+2)",
+   "caught": "R1 (5): --json crashed on datetime in turns(); report --date defaulted LOCAL while the hook names files UTC (evening sessions find no file); hook line bound defeated by unbounded tool/sid/ck and char-vs-byte counting; measure_overhead_ms bare-'node' fallback; tests inherited ambient ZCODE_OBSERVE_OFF=1. R2 (2): the r1 node-fallback pin test hard-fails every POSIX host; control chars survive .slice() then JSON-escape 6:1 - bounded fields still reached ~2.2KB, and the ASCII-only test gave false confidence",
+   "severity": "MEDIUM (crash path + broken size-contract bounds; both rounds' fixes lived in prior-round-touched code)",
+   "author_initially": "CONFIRMED x7 - every finding accepted and fixed RED-first; zero rebuttals",
+   "resolution": "Landed 6b0a777 CLEAR (tier 2): turns() ISO-serializes start; default_event_file() by UTC; every hook field stripped of C0/C1 by code point + byte-truncated + degradation ladder guaranteeing <1KB in every encoding; NODE_FALLBACK constant with skipUnless-nt pin; _node_stdin pops the ambient kill switch. Battery 16->22 rows",
+   "refs": [
+    "Tools zcode/zcode_observe_hook.mjs",
+    "Tools zcode/zcode_observe_report.py",
+    "Tools tests/test_zcode_observe.py",
+    "gate_20261103-130826.md",
+    "gate_20261103-134047.md",
+    "gate_20261103-135639.md"
+   ]
   }
  ]
 }

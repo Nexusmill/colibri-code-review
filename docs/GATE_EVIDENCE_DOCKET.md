@@ -1587,3 +1587,18 @@ CLEAR. Full row: gate_evidence.json EV-235-BOUNTY-T3-FORGE-PATH.
 **Resolution:** landed Tools f94677c (WARN = LOW-only per the WARN-EVIDENCE law). Config read ONCE at payload time, one byte range across all three sha sites, appear/flip refuses, rider-vs-author separated, single scrub set, carried-guarded consume. Runtime not advanced (WARN is not unqualified CLEAR, EV-273) - next CLEAR carries it. 2 WARN LOWs queued.
 
 **Refs:** artifacts gate_20261103-081420/-084620/-090647/-095245.md; test_verification_zipback.py (22 rows); EV-327 in gate_evidence.json.
+
+---
+
+## EV-328 - 2026-11-03 - repo-memory - gate-review BLOCK x3 (deferred-embed build)
+
+**Caught:** three rounds on the backfill design - concurrent-backfill duplication; a topic-global sweep deleting other writers rows (doctrine is source-scoped); then the add+sweep architecture itself (mutual sweep deletion = total loss, backfill-vs-write lost update, source-topic cross-product deletes).
+
+**Severity:** MEDIUM (row loss under the query path).
+
+**Author's initial reaction:** CONFIRMED x6, fixed RED-first each round; round 3 forced the primitive swap.
+
+**Resolution:** landed 979455f CLEAR - per-id table.update backfill (idempotent; the race class is structurally gone), lazy model import, zero-vector sentinel, deferred CLI default. Ledger write 10.1s -> 1.19s. Refs: gate_20261103-105220/-110109/-112331.md; EV-328 in gate_evidence.json.
+
+<!-- EV appended 2026-11-03 21:03 UTC (observability gate catches, Tools 6b0a777) -->
+- **EV-329** (MEDIUM, 2026-11-03, Tools@6b0a777) gate BLOCK x2, 7 findings CONFIRMED + fixed RED-first (json datetime crash; UTC/local date skew; byte-bound defeats incl. control-char 6:1 expansion; POSIX-failing pin; ambient kill-switch leak) -> CLEAR tier 2
