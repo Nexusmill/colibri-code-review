@@ -1223,7 +1223,7 @@
    "caught": "A FALSE refusal, twice, recorded because it is evidence about the layer: the tranche moved `_bounded_gunzip` from runtime/http_routes.py to security.bounded_gunzip so import-scip could share the gzip-bomb guard. Round 1 kept the old name bound with `from ..security import bounded_gunzip as _bounded_gunzip`; round 2 with a module-level `_bounded_gunzip = bounded_gunzip` assignment. The pre-check compares DEFINITIONS (def/class) between the old and new bytes, saw the def gone with six unstaged references in tests/test_v1_108_95.py, and refused before any review - both times, while that test file passed on both trees. Only staging the caller re-pointed (the test now imports the helper from its new home) let the review run.",
    "severity": "NONE (false positive of the layer) - the code was correct on all three trees",
    "author_initially": "Believed an import alias was a binding the check would honour; then believed an assignment would be. Neither is: the check is definition-based by design - Tools de3f953 added it after Tools 8245433 shipped exactly the hole where a reviewer never sees unstaged callers (EV-060) - and an alias is exactly what a reviewer cannot verify without the callers staged.",
-   "resolution": "tests/test_v1_108_95.py re-pointed to `from jcodemunch_mcp.security import bounded_gunzip as _bounded_gunzip` (one import statement; six usages unchanged) and staged; http_routes.py keeps the assignment alias for any other caller. Landed as jcodemunch-mcp d9f2521 after round 4 CLEAR (gate_20260913-201642.md). Lesson for the layer: a definition-based removed-symbol check treats `import \u2026 as` and `name = other` rebindings as removals; whether that is the right conservatism (it forces callers into the reviewed set, which is the point) or a gap (a move-with-alias is a common, safe refactor) is a Tools decision - recorded here as data, not as a verdict.",
+   "resolution": "tests/test_v1_108_95.py re-pointed to `from jcodemunch_mcp.security import bounded_gunzip as _bounded_gunzip` (one import statement; six usages unchanged) and staged; http_routes.py keeps the assignment alias for any other caller. Landed as jcodemunch-mcp d9f2521 after round 4 CLEAR (gate_20260913-201642.md). Lesson for the layer: a definition-based removed-symbol check treats `import … as` and `name = other` rebindings as removals; whether that is the right conservatism (it forces callers into the reviewed set, which is the point) or a gap (a move-with-alias is a common, safe refactor) is a Tools decision - recorded here as data, not as a verdict.",
    "refs": [
     "jcodemunch-mcp .adversary/reviews/ (rounds 1-2 wrote NO artifact - a REFUSED pre-check exits before the review; the captures are the session scratchpad gate_scipcap_r1.txt / gate_scipcap_r2.txt)",
     "jcodemunch-mcp .adversary/reviews/gate_20260913-200639.md (round 3 BLOCK, first round the pre-check let through)",
@@ -5247,6 +5247,235 @@
     "Nexusmill .adversary/reviews/gate_20261031-172518.md + -172626.md + -174149.md + -174307.md + -175031.md + -175323.md + -180200.md + -180832.md (clearing WARN for 1fe7d92f) + -181646.md (CLEAR for 0c653cbc)",
     "Nexusmill tools/knowdit_chain/repetition_miner.py + tools/knowdit_chain/create_repetition_dataset.py + docs/HANDOFF_2026-10-31_FULL_PROGRAM.md + docs/2026-10-31-exploit-search-math-model.md",
     "Nexusmill 1fe7d92f5a911694b7b971a9a4eaddb9f9036115 + 0c653cbcdbe19b940bcfb9b76b21c67bb16b85fa"
+   ]
+  },
+  {
+   "id": "EV-313",
+   "date": "2026-11-01",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (WARN adjudicated to BLOCK; round gate_20261101-194855, knowdit fix tranche)",
+   "caught": "mdp_solver.build_model leaked AttributeError/TypeError for malformed specs (non-dict edge entries, non-iterable actions, non-string from/action ids), breaking its own documented fail-closed ValueError contract; the CLI printed a raw traceback instead of the clean 'error:' diagnostic.",
+   "severity": "LOW",
+   "author_initially": "Contract gap survived the author's own 26-check battery (no malformed-shape cases) and the earlier dual review; caught by the external tier-2 reviewer on first staging.",
+   "resolution": "Fixed TDD: battery section 11 (5 checks) reproduced the AttributeError verbatim RED, then shape validation added raising ValueError with named-field messages; CLI now rc 1, 'error: edge 0 must be a JSON object...', no traceback. ALL MDP_SOLVER CHECKS PASSED.",
+   "refs": [
+    "gate_20261101-194855",
+    "tools/knowdit_math/mdp_solver.py build_model",
+    "tools/knowdit_math/test_mdp_solver.py section 11"
+   ]
+  },
+  {
+   "id": "EV-314",
+   "date": "2026-11-01",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (same round gate_20261101-194855)",
+   "caught": "The audit_rank zero-candidates message fix landed without a remediation-manifest row, violating the manifest's own same-commit convention while the same tranche rowed tranche_runner. Side-catch by the same review: 2 live-run artifacts (tools/knowdit_lane/trace_proxy.log, tranche_state_tranche1b-r2.json.lock) had entered the staged index - narrow gitignore patterns (log_*.log, tranche_state_*.json) did not cover them.",
+   "severity": "LOW",
+   "author_initially": "The manifest-convention miss was the author's (asymmetry invisible without cross-file checking); the staging sweep was environmental (live r2 run creating files mid-tranche).",
+   "resolution": "Manifest row appended (docs/remediation_manifest.json entries[585], audit_rank); gitignore broadened to tools/knowdit_lane/*.log, *.jsonl, tranche_state_*.json*; the 4 polluted paths unstaged before re-dispatch.",
+   "refs": [
+    "gate_20261101-194855",
+    "docs/remediation_manifest.json",
+    ".gitignore"
+   ]
+  },
+  {
+   "id": "EV-315",
+   "date": "2026-11-02",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (round gate_20261102-001019, SERVICES health tranche)",
+   "caught": "Three findings on the new session-start SERVICES layer: F1 MEDIUM - the services phase was the only ledger phase with no deadline (worst case ~51.5s kills the 45s grounding window AND the ledger's atomic write, leaving the stale ledger governing the guard); F2 LOW - _tcp_state could never read 'down' in production (the real connector returns True or raises, never False; a refused port read 'unknown'; the battery's False-return check was false assurance); F3 LOW - the autoland caller overwrote a task-query-timeout 'unknown' with a false 'down'.",
+   "severity": "MEDIUM",
+   "author_initially": "All three were written by this agent in the same session; the author's own battery tested the impossible False path (F2) - the exact class where the author's test proves the author's mental model, not the code.",
+   "resolution": "Fixed TDD: deadline param gating every probe group (unknown '(budget)' instead of launching, cheap-first order); refused/timeout -> down with generic OSError staying unknown; _autoland_probe passes the query verdict through. Battery extended (refused/timeout/unknown + budget checks), ALL PASS; live ledger re-verified. Manifest rows entries[586-588].",
+   "refs": [
+    "gate_20261102-001019",
+    "tools/repo_health/health_services.py",
+    "tools/repo_health/health_ledger.py",
+    "tools/repo_health/test_health_services.py"
+   ]
+  },
+  {
+   "id": "EV-316",
+   "date": "2026-11-02",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (round gate_20261102-003037, services+must-reads tranche r2; reviewer WARN, adjudicated BLOCK)",
+   "caught": "Four test-quality LOWs, all the vacuous/hardcoded-check class the repo's own comments say its batteries exist to kill: (1) test_must_read passed a hardcoded True condition (could never fail); (2) _index_coverage substring match counted 'ghost' covered by 'prefix-ghost2.db' (false up); (3) the undated-rows check ran on a single row (position trivially 0); (4) the budget check asserted only non-empty, not all-six-unknown. Coordinator note recorded verbatim from the subagent: the adjudicator escalated a WARN review to BLOCK including one MEDIUM anchored on the review's opening PREAMBLE rather than a finding, and one HIGH re-score anchored on finding 3's test lines - flagged for the owner as possible adjudicator-behavior question; the block was honored regardless.",
+   "severity": "LOW",
+   "author_initially": "All four written by this agent; the vacuous PASS-True rows were VISIBLE in earlier battery output and left as 'harmless noise' - the exact rationalization the class names.",
+   "resolution": "All four fixed with real assertions (disjoint listed-vs-exempt; bounded-token '-name-' matching that also handles owner-name-hash slugs - the live run proved both directions: 'ghost' rejected, 'local-3DPrinting-<hash>' accepted after the first fix's exact-suffix form wrongly dropped it; undated-vs-dated two-row ordering; all-SIX-services budget set check). Batteries ALL PASS; live coverage reads 16/18 indexed with only the two non-git entries missing.",
+   "refs": [
+    "gate_20261102-003037",
+    "tools/repo_health/test_must_read.py",
+    "tools/repo_health/health_services.py",
+    "tools/repo_health/test_summary_ingest_order.py",
+    "tools/repo_health/test_health_services.py"
+   ]
+  },
+  {
+   "id": "EV-317",
+   "date": "2026-11-02",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (round gate_20261102-004854, services+must-reads+arming r3)",
+   "caught": "Four findings, three in the arming artifacts: (1) MEDIUM - arm_repo's canonical guard clobbered Nexusmill's EVOLVED zcode_jcm_guard.ps1 (lost the '\\s-[a-zA-Z]*R[a-zA-Z]*\b' cluster so 'ls -alR' escapes G6, and lost $sawRelative suppression so 'cd <repo> && rg ./relative' from an outside cwd escapes) - the evolved local guard was never upstreamed to Tools/zcode, so arming 'correctly' restored the weaker canonical; (2) LOW - duplicate hook registrations (absolute+relative twins) double-fire the guard per call and break the one-shot OVERRIDE; (3) LOW - health_services.py missing from health_ledger's APPARATUS tamper baseline.",
+   "severity": "MEDIUM",
+   "author_initially": "The arming sweep was owner-ordered and run by this agent; the agent saw the doubled config entries earlier in the session and did not flag them - the reviewer did.",
+   "resolution": "Guard restored to the evolved HEAD bytes (checkout; the file exits the tranche); config deduped to the arm-canonical relative rows (twins + workspace UserPromptSubmit removed - machine-wide hook at user scope now carries it); health_services.py added to APPARATUS. ROOT CAUSE routed to a Tools tranche: upstream the evolved guard to Tools/zcode canonical + propagate to the 12 other armed repos (they carry the weak canonical) + fix arm_repo's stale hooksPath verify row.",
+   "refs": [
+    "gate_20261102-004854",
+    "tools/zcode_jcm_guard.ps1",
+    ".zcode/config.json",
+    "tools/repo_health/health_ledger.py APPARATUS",
+    "Tools/arm-repo/arm_repo.py wire_zcode_jcm"
+   ]
+  },
+  {
+   "id": "EV-318",
+   "date": "2026-11-02",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (round gate_20261102-013011, r4; tier-1 deepseek returned incomplete/0 bytes, tier-2 qwen3.8-omni-flash BLOCK)",
+   "caught": "Two MEDIUMs: (1) adversary_audit._note_mac returned None for BOTH 'no note' and 'read error' - a keyed ancestor whose note could not be read made a mac-less note classify as LEGACY instead of tripping the forged-note wire (fail-open bypass of the chain tripwire; the never-memoize comment was honest but the RETURN still conflated); (2) mem_mark's Bash classifier third regex matched commands merely CONTAINING the token ('echo memory_write --' stamped lastStoreWriteTs), suppressing the brand-new G40 store-sync refusal - the exact contract the same tranche added.",
+   "severity": "MEDIUM",
+   "author_initially": "Both written by this agent in the same tranche; finding 2 is the author's new gate being defeated by its own classifier one tranche-round later.",
+   "resolution": "(1) _READ_ERROR sentinel: read errors AND rc-0-unparseable notes return the sentinel (never memoized), _first_keyed_ancestor propagates it as (False, None) onto the existing fail-closed branch; (2) classifier tightened to invocation shapes only (python-prefixed script path or script-with-args). New battery test_audit_note_error (7 checks) + 3 new store-sync checks, all RED->GREEN.",
+   "refs": [
+    "gate_20261102-013011",
+    ".githooks/adversary_audit.py",
+    "tools/zcode_mem_mark.ps1",
+    "tools/repo_health/test_audit_note_error.py",
+    "tools/repo_health/test_g46_store_sync.py"
+   ]
+  },
+  {
+   "id": "EV-319",
+   "date": "2026-11-02",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (round gate_20261102-015345, r5; tier-1 deepseek full response, itself BLOCK)",
+   "caught": "One MEDIUM: the round-4 _READ_ERROR restructure of _note_mac DROPPED the 'mac = None' binding - an rc-0 valid-JSON mac-less note (the documented legacy state: 'late merges of pre-key branches stay legacy') crashed UnboundLocalError at the cache write, aborting the entire audit with a traceback and exit 1 on legitimate history; the positional-legacy/chain-predecessor paths were unreachable on exactly the keyed repos they target. The round-4 battery covered absent/garbage/read-error but never rc-0 + valid mac-less note - the reviewer named that gap explicitly.",
+   "severity": "MEDIUM",
+   "author_initially": "Introduced by this agent's own round-4 remediation edit (the exact error-introduction class G41 exists to prevent); caught by the tier-1 reviewer one round later.",
+   "resolution": "Binding restored with a comment naming the round; battery extended with the exact skipped case (rc-0 valid mac-less note -> None, memoized) plus the positive mac-string case. ALL AUDIT_NOTE_ERROR CHECKS PASSED (10 checks).",
+   "refs": [
+    "gate_20261102-015345",
+    ".githooks/adversary_audit.py _note_mac",
+    "tools/repo_health/test_audit_note_error.py"
+   ]
+  },
+  {
+   "id": "EV-320",
+   "date": "2026-11-02",
+   "repo": "Nexusmill",
+   "layer": "adversary-gate BLOCK (round gate_20261102-052113, math-verify H-01..H-03 commit on the math-verify-harness worktree; tier-1 deepseek full verdict BLOCK)",
+   "caught": "Two findings on the H-02 scanner fix, both from the gate's diff review. MEDIUM H-04: strip_lean_comments blanked block comments before line comments, so a '/-' inside a '--' comment opened a block that hid the code after it; a real sorry was never scanned and a clean build passed. LOW H-05: exact_checks.py asserted the same delta == 0 expression twice after the H-01 fix. Reproduction then found the same false-negative class for '--' and '/-' inside string literals, and a nested-comment false positive; all fixed in the same change.",
+   "severity": "MEDIUM",
+   "author_initially": "Written by this agent in the same session. The H-02 fix was checked only against the three cases I had in mind, not against Lean's own parser, so the class the reviewer found was missed by my tests. The H-05 duplicate was my own regression from the H-01 edit, which left two checks on one expression.",
+   "resolution": "H-04 fixed TDD: 9 regression cases (7 plus 2 raw-string) were watched failing on the pre-fix stripper, then one single-pass Lean lexer went in (nested block comments, string and raw-string contents blanked, char literals copied). H-05 fixed: the duplicate is removed; two planted mutants (a coupling cell, a residual offset) each still fail a remaining check, so coverage is kept. Differential against the real Lean 4.35.0 binary over 15 probes: 15/15 agreement with Lean's own 'declaration uses sorry' warning. Manifest rows H-04 and H-05 land in the same commit as the fix.",
+   "refs": [
+    "gate_20261102-052113",
+    "Nexusmill-math-verify tools/math_verify/run_all.py, tooling_checks.py, exact_checks.py",
+    "docs/remediation_manifest.json"
+   ]
+  },
+  {
+   "id": "EV-321",
+   "date": "2026-11-02",
+   "repo": "Nexusmill",
+   "layer": "adversary-gate BLOCK (round gate_20261102-054803, the same math-verify commit after the round-1 fixes; tier-1 deepseek full verdict BLOCK)",
+   "caught": "Two findings on the round-1 fix. MEDIUM H-04 (round 2): the lexer blanked the whole string s!\"...\", so a sorry inside an interpolation hole (a Lean term, not text) was erased and a clean build passed; the same blanking hid a guillemet identifier containing '--'. LOW H-06: the H-03 label fix dropped the minus sign of the underflow threshold: 1/log(2^-1075) is negative, the code computes -1/log(2^-1075).",
+   "severity": "MEDIUM",
+   "author_initially": "Written by this agent. The round-1 fix was tested against the cases I had listed and a probe set, not against Lean's interpolation grammar, where the {...} holes are terms; the test encoded my model of the grammar, not Lean's. The H-03 label fix was checked by its numeric magnitude, not by its sign.",
+   "resolution": "H-04 round 2 fixed TDD: 3 red cases (interpolated hole, nested string in a hole, guillemet with --) were watched failing, with 3 guard cases beside them; then the lexer became mode-aware (holes lexed as code, guillemet names copied whole). Differential against the real Lean 4.35.0 binary extended to the new probes: 21/21 agreement with Lean's own sorry warning. H-06: label sign corrected; both formulas evaluated at 60 digits. Manifest rows H-04 (amended in place) and H-06 land with the fix.",
+   "refs": [
+    "gate_20261102-054803",
+    "Nexusmill-math-verify tools/math_verify/run_all.py, tooling_checks.py, numeric_checks.py",
+    "docs/remediation_manifest.json"
+   ]
+  },
+  {
+   "id": "EV-322",
+   "date": "2026-11-02",
+   "repo": "Nexusmill",
+   "layer": "adversary-gate BLOCK (round gate_20261102-075019, the main-branch landing of the same harness; tier-1 deepseek full verdict BLOCK)",
+   "caught": "Three findings on the round-2 fix, all in run_all.py. MEDIUM H-07: the sorry/admit test used \\b word boundaries, so the identifiers sorry' and admit' and a guillemet name containing a keyword matched - the runner reported sorry/admit found with exit 1 on a file Lean compiles clean, a false FAIL of the whole stack. LOW H-08: run() called subprocess.run unguarded, so a machine with no lake on PATH crashed with an unhandled FileNotFoundError instead of reporting a failed tier. LOW H-09: the theorem counter used \\w+, so theorem foo' was not counted.",
+   "severity": "MEDIUM",
+   "author_initially": "Written by this agent. The round-2 fix made the scanner respect Lean's literal grammar but never asked the inverse question - whether the keyword test itself was token-aware. My own tests covered a guillemet name containing -- (H-04) but never a guillemet name containing a keyword, which is the same construct read the other way. H-08 and H-09 were reachable by inspection and were not looked for.",
+   "resolution": "H-07 fixed TDD: the keyword is now a whole token with the identifier class [word ' ! ? .] and a guillemet name body is masked in the stripped code; 3 red cases plus a parenthesised-sorry guard. H-08: run() catches OSError and SubprocessError and returns a failed tier with the reason; 2 regression cases (missing binary, timeout). H-09: the declaration regex accepts primes, ! and dots; 1 regression case, and the real tree still counts 14. All three reproduced against Lean 4.35.0 before the edit; full stack including the Lean tier green afterwards (29 tooling checks).",
+   "refs": [
+    "gate_20261102-075019",
+    "Nexusmill tools/math_verify/run_all.py, tooling_checks.py, FINDINGS.md",
+    "docs/remediation_manifest.json"
+   ]
+  },
+  {
+   "id": "EV-323",
+   "date": "2026-11-02",
+   "repo": "Tools",
+   "layer": "gate selftest + install selftest (another session's 'test gate' order) on the uncommitted gate-trace WIP",
+   "caught": "Two manifestations of the same law violation in the new _local_pregate traced wrapper (GATE TRACE build, owner verbosity order): (1) gate_selftest rc=1 - AttributeError _NullStage has no attribute attrs at adversary_gate.py:3258: the wrapper assigns _st.attrs on the NO-TRACE path where gate_trace.stage() returns a _NullStage carrying no attrs dict, violating the wrapper's own fail-open docstring; (2) install_selftest rc=1 (clearance_obtainable + installed_hook_allows_after_clear) - ModuleNotFoundError gate_trace at :3254: the wrapper's BARE sibling import, which also fails the live runtime's -I -B safe-path (script dir never on sys.path) and install_selftest's fixture copies of adversary_gate.py ALONE.",
+   "severity": "MEDIUM (working-tree WIP only - grep proved all 64 certified generations incl. ACTIVE 429de1dfa508 carry 0 hits; live commits unaffected)",
+   "author_initially": "Both CONFIRMED against the current bytes before any edit - the finding came from another session's store row and the selftest verdict lines were re-captured live in this session before fixing.",
+   "resolution": "Fixed RED-first in the same session: _NullStage now carries an absorbent attrs dict (every instrumented site is safe from the same trap, not just the caught one); _gate_trace() resolver added (inserts the module's own dir on sys.path for the -I -B runtime, returns None on ANY failure) with the wrapper falling back to a banner-only 'emitter unavailable' path; main() and the _orobs_feed run-trace-id join switched to the resolver. Proofs: battery 16/16 (4 of them the new RED-first rows: no-trace attrs absorption, fixture-copy survival, resolver resolution, join fields), gate_selftest 235/235 PASS, install_selftest 0 FAIL.",
+   "refs": [
+    "Tools adversary-gate/gate_trace.py (_NullStage), adversary_gate.py:3240 (_gate_trace, _local_pregate), test_gate_trace.py",
+    "the discovering session's HIGH store row 'GATE TEST 2026-11-02: live runtime CLEAN, WIP trace source breaks gate+install selftests (NullStage.attrs)'"
+   ]
+  },
+  {
+   "id": "EV-324",
+   "date": "2026-11-02",
+   "repo": "Tools",
+   "layer": "gate-review BLOCK/WARN arc, 8 rounds on the GATE TRACE layer landing (tier-2 deepseek-v4.1-flash-1017 effort high)",
+   "caught": "r1 BLOCK: gate_trace.py missing from runtime_loader._GATE_FILES (emitter could never ship inside a certified generation; MEDIUM) + test _CURRENT leak. r2 BLOCK: _now_ns() str()-of-float went scientific at ~1e18 so EVERY span timestamp was the literal '1' (MEDIUM) + selftest/fixture paths performed real OTLP egress. r3 WARN->refused: unemittable traces advertised ids in the OROBS feed + 2 env leaks. r4 WARN->refused: 3 test-env hygiene LOWs. r5 BLOCK: the activation BOOTSTRAP trap (active generation builds the next from its OWN catalog - new catalog entries need ONE manual source-tree install, the docscan precedent; MEDIUM) + LANGFUSE_BASE_URL env-file gap + failed stages stamped status OK + docstring overpromise. r6 WARN->refused: env-file/base-url knob leaks + main() dispatch side effects. r7 WARN->refused: GATE_TRACE_URL path doubling masked by an any-path test server. r8 WARN-landed: emittable-reachability overstatement + env-clean invariant blindness.",
+   "severity": "3 MEDIUM + 11 LOW; production wiring rated clean by tier-2 from r4 on",
+   "author_initially": "no rebuttals - all findings CONFIRMED against the staged bytes before fixing (bootstrap trap verified against docscan.py's own 2026-10 record); one own-fix regression (Win32 cwd-inside-TemporaryDirectory rmtree) caught by the session's own battery",
+   "resolution": "every finding fixed RED-first same session (battery 14 -> 27 rows, 13 new RED-first); landed as Tools 54e7c00 (4 files, 983 insertions, notarized; r1 adjudicated fixed:6) + the r8 hardening round. WARN-EVIDENCE LAW observed live: WARN landed the commit but runtime activation refused the two catalog files ('earn a CLEAR first'). LESSONS: configured is not reachable - demote emittable on first failed flush; a knob-restoring battery must probe the knobs its own setUp strips; a UX fix landed on one spawn family must be swept to all of them the same commit (owner's CREATE_NO_WINDOW catch, same day)",
+   "refs": [
+    "Tools adversary-gate/gate_trace.py",
+    "Tools adversary-gate/test_gate_trace.py",
+    "Tools adversary-gate/adversary_gate.py",
+    "Tools adversary-gate/runtime_loader.py",
+    "Tools .adversary/reviews/gate_20261102-151357.md",
+    "Tools .adversary/reviews/gate_20261102-153829.md",
+    "Tools .adversary/reviews/gate_20261102-160829.md",
+    "Tools .adversary/reviews/gate_20261102-164832.md",
+    "Tools .adversary/reviews/gate_20261102-173228.md",
+    "Tools .adversary/reviews/gate_20261102-180941.md",
+    "Tools .adversary/reviews/gate_20261102-184808.md",
+    "Tools .adversary/reviews/gate_20261102-192013.md",
+    "Tools commit 54e7c00"
+   ]
+  },
+  {
+   "id": "EV-325",
+   "date": "2026-11-02",
+   "repo": "Tools",
+   "layer": "gate-review BLOCK (spawn-flag sweep completeness)",
+   "caught": "Sweep header claimed the whole spawn family flagged; five subprocess.run sites unflagged (notes probe/push, pytest PBT runner, --version probe, biome runner)",
+   "severity": "MEDIUM (incomplete sweep claiming completeness)",
+   "author_initially": "CONFIRMED - no rebuttal",
+   "resolution": "Five sites flagged; _note_type behavioral row + whole-family structural row added; landed c4d309d CLEAR",
+   "refs": [
+    "Tools adversary-gate/adversary_gate.py",
+    "Tools adversary-gate/test_spawn_flags.py",
+    "gate_20261102-224522.md"
+   ]
+  },
+  {
+   "id": "EV-326",
+   "date": "2026-11-03",
+   "repo": "Tools",
+   "layer": "gate-review BLOCK x2 (era-transition atomicity)",
+   "caught": "The b1 attempt rewrote the ACTIVE generation dir in place (retire+replace) while active.json published last - any mid-install failure or concurrent hook bricked every dispatcher machine-wide with no self-heal, and both active-runtime-unchanged messages were false (211103 MEDIUM); the refusal path also leaked a full .incoming generation copy (212901 LOW)",
+   "severity": "MEDIUM (machine-wide enforcement brick window)",
+   "author_initially": "CONFIRMED - working tree reverted to HEAD; both rounds parked as artifacts",
+   "resolution": "Rebuilt per the settled owner design: versioned dirs carried by the manifest (dir = <commit>-<catalog digest12>; legacy fallback generations/<commit>), eras coexist, retire/rewrite machinery DELETED, active.json publish is the only switch; dir shape-guarded before any filesystem touch and missing generation dir is RuntimeDenied not an escaping OS error (healed both pre-existing battery failures incl. the environment-coupled unarmed row); sibling sweep install_gate layout derivation + install_selftest x2; landed Tools 600fcc5 CLEAR round 1 - the post-commit activate installed it live, the first automatic catalog-era install (the era-deadlock is dead)",
+   "refs": [
+    "Tools adversary-gate/enforcement_runtime.py",
+    "Tools adversary-gate/runtime_loader.py",
+    "Tools adversary-gate/install_gate.py",
+    "gate_20261102-211103.md",
+    "gate_20261102-212901.md",
+    "gate_20261103-010523.md"
    ]
   }
  ]

@@ -1522,3 +1522,54 @@ CLEAR. Full row: gate_evidence.json EV-235-BOUNTY-T3-FORGE-PATH.
 **Resolution:** fixed RED-first same session in hound bfc9d385: (1) _excluded_components/_names_excluded_component moved to the top of _plan_investigations and the resume loop drops stored frames naming an excluded component (goal + focus areas) before append - neither the early return nor the normal path can surface them; (2) the cap stamps now fire only when not _abort_requested - the abort close stays unstamped; (3) new _carries_verdict_shape helper accepts only a form_hypothesis commit or an explicit NO_HYPOTHESES reason, otherwise final_verdict records null + guidance_only true (the round-1 posture test rewritten to the honest contract); (4) the exclusion filter runs on `planned` BEFORE the fallback guard, so all-excluded planner output empties planned and the fallback injects in-scope unvisited. 6 round-2 tests (5 new RED + the rewritten posture test RED) plus 2 pinning tests green before and after; suite 246 passed / 0 failed. Commit gate on the result: CLEAR tier 2 (gate_20261030-181058, clearance written; the gate adjudicated the prior BLOCK as fixed:5).
 
 **Refs:** hound .adversary/reviews/gate_20261030-174754.md + gate_20261030-181058.md; commands/agent.py; analysis/agent_core.py; tests/test_out_of_scope_components.py; tests/test_iteration_cap_verdict_forcing.py; EV-301 in gate_evidence.json.
+
+## EV-323 - 2026-11-02 - Tools - gate + install selftests (cross-session catch on the gate-trace WIP)
+
+**Caught:** Another session's "test gate" order broke on this lane's uncommitted trace wiring, two manifestations of one law violation in the new `_local_pregate` traced wrapper: (1) `gate_selftest` rc=1 - `AttributeError: _NullStage has no attribute attrs` (adversary_gate.py:3258): the wrapper assigns `_st.attrs` on the NO-TRACE path, where `gate_trace.stage()` returns a `_NullStage` carrying no attrs dict - violating the wrapper's own fail-open docstring; (2) `install_selftest` rc=1 (`clearance_obtainable`, `installed_hook_allows_after_clear`) - `ModuleNotFoundError: gate_trace` (:3254): a BARE sibling import that also cannot resolve in the live runtime's `-I -B` safe-path (script dir never on sys.path) nor in fixture installs that copy adversary_gate.py alone.
+
+**Severity:** MEDIUM - working-tree WIP only; grep proved all 64 certified generations (incl. ACTIVE 429de1dfa508) carry 0 hits, so live commits were never affected.
+
+**Author's initial reaction:** both CONFIRMED against current bytes before any edit (the discoverer's store row + selftest verdict lines re-captured live in this session); no rebuttals - the wrapper was built this same day and violated its own docstring.
+
+**Resolution:** fixed RED-first the same session: `_NullStage` carries an absorbent `attrs` dict (class-level fix - every future instrumented site is safe, not just the caught one); a `_gate_trace()` resolver inserts the module's own dir on sys.path (for the `-I -B` runtime) and returns None on ANY failure, with the wrapper degrading to a banner-only "emitter unavailable" path; `main()` and the `_orobs_feed` join switched to the resolver. Proofs: battery 16/16, `gate_selftest` 235/235 PASS, `install_selftest` 0 FAIL.
+
+**Refs:** Tools adversary-gate/gate_trace.py, adversary_gate.py:3240, test_gate_trace.py; discoverer's HIGH store row "GATE TEST 2026-11-02 (NullStage.attrs)"; EV-323 in gate_evidence.json.
+
+## EV-324 - 2026-11-02 - Tools - adversary gate (trace-layer landing arc, 8 rounds)
+
+**Caught:** The landing of the GATE TRACE layer (owner order 2026-11-02, self-hosted Langfuse backend) was refused seven times across two verdict classes, every round surfacing real defects in the staged bytes: r1 BLOCK (gate_20261102-151357) - gate_trace.py missing from runtime_loader._GATE_FILES (the emitter could never ship inside a certified generation; MEDIUM) + test _CURRENT leak; r2 BLOCK (gate_20261102-153829) - _now_ns() str()-of-float went scientific at ~1e18 so EVERY span timestamp was the literal "1" (MEDIUM) + selftest/fixture paths performed real OTLP egress; r3 WARN->refused (160829) - unemittable traces advertised ids in the OROBS feed + 2 env leaks; r4 WARN->refused (164832) - 3 test-env hygiene LOWs; r5 BLOCK (173228) - the activation BOOTSTRAP trap (the active generation builds the next from its OWN catalog, so a new catalog entry needs ONE manual source-tree install - the docscan precedent; MEDIUM) + LANGFUSE_BASE_URL env-file gap + failed stages stamped status OK + docstring overpromise; r6 WARN->refused (180941) - env-file/base-url knob leaks + main() dispatch side effects; r7 WARN->refused (184808) - GATE_TRACE_URL path doubling masked by an any-path test server; r8 WARN-landed (192013) - emittable-reachability overstatement + env-clean invariant blindness.
+
+**Severity:** 3 MEDIUM + 11 LOW across 8 review rounds; production wiring rated clean by the tier-2 reviewer from r4 on ("no production-code defect survived").
+
+**Author's initial reaction:** no rebuttals - all findings CONFIRMED against the staged bytes before fixing (the bootstrap-trap claim verified against docscan.py's own 2026-10 record of the same class); one own-fix regression (Win32 cwd-inside-TemporaryDirectory rmtree) caught by the session's own battery, not the reviewer.
+
+**Resolution:** every finding fixed RED-first same session (battery 14 -> 27 rows, 13 new RED-first); landed as Tools 54e7c00 (4 files, 983 insertions, notarized; r1 adjudicated fixed:6) plus the r8 hardening round. WARN-EVIDENCE LAW observed live: the WARN clearance LANDED the commit but the runtime activation refused the two catalog files ("earn a CLEAR first") - the certified generation lags HEAD until a CLEAR round, exactly as documented. LESSONS: (1) a trace layer must state its emittability truth - configured is not reachable; demote on first failed flush; (2) a knob-restoring battery must probe the very knobs its own class setUp strips, or the invariant is blind to the leak class it exists to catch; (3) a UX fix landed on ONE spawn family must be swept to ALL spawn families the same commit (owner's same-day CREATE_NO_WINDOW catch, store row c215e41e).
+
+**Refs:** Tools adversary-gate/{gate_trace.py,test_gate_trace.py,adversary_gate.py,runtime_loader.py}; artifacts gate_20261102-{151357,153829,160829,164832,173228,180941,184808,192013}.md; EV-324 in gate_evidence.json.
+
+
+## EV-325 - 2026-11-02 - Tools - adversary gate (CREATE_NO_WINDOW sweep completeness)
+
+**Caught:** Round-1 BLOCK on the spawn-flag sweep (gate_20261102-224522), 1 MEDIUM: the sweep's own header claimed the whole spawn family was flagged while five subprocess.run sites in the same file remained unflagged (the push-path notes probe _note_type, the notes push, the pre-gate pytest PBT runner, the tool --version probe, and the biome cmd runner) - trigger: any git push from a console-less client flashes windows via the unflagged notes probes.
+
+**Severity:** MEDIUM (incomplete sweep claiming completeness - the exact class the sweep's own comment warns about).
+
+**Author's initial reaction:** CONFIRMED against the staged bytes - my search caught 10 sites, the reviewer found the 5 my context-window lines missed; no rebuttal.
+
+**Resolution:** all five flagged (**_SPAWN_FLAGS); battery extended with a _note_type behavioral row and a whole-family structural row (test_every_run_site_in_module_is_flagged) so any future unflagged subprocess.run in the module fails the battery; landed as Tools c4d309d (CLEAR, notarized - the commit that also carried the live era-B bootstrap).
+
+**Refs:** Tools adversary-gate/adversary_gate.py; adversary-gate/test_spawn_flags.py; artifact gate_20261102-224522.md; owner catch store row c215e41e; EV-325 in gate_evidence.json.
+
+---
+
+## EV-326 - 2026-11-03 - Tools - gate-review BLOCK x2 (era-transition atomicity)
+
+**Caught:** the b1 attempt rewrote the ACTIVE generation dir in place (retire+replace) while active.json published last - any mid-install failure or concurrent hook bricked every dispatcher machine-wide with no self-heal, and both active-runtime-unchanged messages were false (211103 MEDIUM); the refusal path also leaked a full .incoming generation copy (212901 LOW).
+
+**Severity:** MEDIUM (machine-wide enforcement brick window).
+
+**Author's initial reaction:** CONFIRMED - working tree reverted to HEAD; both rounds parked as artifacts.
+
+**Resolution:** rebuilt per the settled owner design - versioned dirs carried by the manifest (dir = commit-catalog digest12; legacy fallback generations/commit), eras coexist, retire/rewrite machinery DELETED, active.json publish is the only switch; dir shape-guarded before any filesystem touch and a missing generation dir is RuntimeDenied, never an escaping OS error (healed both pre-existing battery failures incl. the environment-coupled unarmed row); sibling sweep install_gate layout derivation + install_selftest x2; landed Tools 600fcc5 CLEAR round 1 - the post-commit activate installed it LIVE, the first automatic catalog-era install; the era-deadlock is dead.
+
+**Refs:** Tools adversary-gate/enforcement_runtime.py; runtime_loader.py; install_gate.py; artifacts gate_20261102-211103.md, gate_20261102-212901.md, gate_20261103-010523.md; EV-326 in gate_evidence.json.
