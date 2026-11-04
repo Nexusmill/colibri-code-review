@@ -5581,6 +5581,87 @@
     "Tools adversary-gate/test_ladder_config.py",
     "Tools adversary-gate/install_selftest.py git() harness env"
    ]
+  },
+  {
+   "id": "EV-333",
+   "date": "2026-11-04",
+   "repo": "Tools",
+   "layer": "gate review round gate_20261104-110543 (tier 2, pre-landing review of the tranche-A streaming module)",
+   "caught": "HIGH, total-outage class: gate_stream._sse_request stripped the 'data:' prefix from SSE payloads while _data_payloads (added when the accumulator tests exposed raw lines) REQUIRED it - the real pipeline dropped every payload, every streamed review failed 'empty stream', and EVERY code commit would have been refused ('configured reviewers exhausted'). The unit tests missed it because no test ran _sse_request -> _accumulate end to end with a SUCCESSFUL stream. Also LOW: the reassembled chat dict dropped the generation id, silently darkening the OROBS feed for the streaming lane.",
+   "severity": "HIGH (every commit refused - the gate would have dead-locked the whole machine's commit path) + LOW (observability dark)",
+   "author_initially": "CONFIRMED - both findings verified against the module bytes before fixing; the reviewer's trigger analysis (one-file commits put the changed section at index 0 / the pipeline never fed the accumulators) matched the code exactly",
+   "resolution": "_sse_request returns RAW SSE lines; the accumulators own the data:/[DONE]/junk parsing (one parse path). NEW EndToEndTests run the REAL pipeline against a local SSE server for BOTH lanes (the exact missing test class the reviewer named - RED on the pre-fix bytes). The chat dict carries the generation id (last non-null) so _orobs_feed keeps its key. Landed in d2353f9.",
+   "refs": [
+    "Tools adversary-gate/gate_stream.py _sse_request _data_payloads _accumulate_chat",
+    "Tools adversary-gate/test_gate_stream.py EndToEndTests",
+    "Tools adversary-gate/.adversary/reviews/gate_20261104-110543.md",
+    "Tools d2353f9 (tranche A landing)"
+   ]
+  },
+  {
+   "id": "EV-334",
+   "date": "2026-11-04",
+   "repo": "Tools",
+   "layer": "gate review round gate_20261104-114642 (tier 2, tranche-A reland round 3)",
+   "caught": "MEDIUM, the headline guarantee was not enforceable: the deadline watcher called resp.close(), but close() cannot cancel a reader blocked inside readline() - the BufferedReader close must acquire the lock the reader holds, and even a completed socket close does not wake a blocked recv - so a keep-alive trickle (chunks arriving inside the socket timeout, never terminating) outlived the total budget, the exact blind-wait/billing class the module exists to kill. The shipped test used timeout=1 against a one-chunk-then-stall server, so the SOCKET timeout fired and the watcher itself was never exercised. Also LOW: the messages accumulator dropped cache_read_input_tokens, so the engine's CACHE DRIFT alarm false-fired on preset lanes (cached=0 while the artifact's raw usage recorded 128).",
+   "severity": "MEDIUM (the tranche's core guarantee undelivered; trickle-hang class survives) + LOW (false alarm noise)",
+   "author_initially": "CONFIRMED - the lock analysis checked against the CPython BufferedReader/http.client code paths; the round-3 trickle test reproduced the hang shape RED (reader outlived the budget)",
+   "resolution": "_kill now shutdown(SHUT_RDWR)s the real socket (resp.fp.raw._sock) before close - the cancel that wakes a blocked read. NEW WatcherDeadlineTests row runs a REAL trickle server (keep-alive every 0.5s forever, socket timeout 30s vs total 2s - only the watcher can end it). The messages accumulator carries cache_read_input_tokens/cache_creation_input_tokens. Landed in d2353f9.",
+   "refs": [
+    "Tools adversary-gate/gate_stream.py _kill _accumulate_messages",
+    "Tools adversary-gate/test_gate_stream.py WatcherDeadlineTests AccumulatorTests.test_a3_messages_cache_fields_merge",
+    "Tools adversary-gate/.adversary/reviews/gate_20261104-114642.md",
+    "Tools d2353f9 (tranche A landing)"
+   ]
+  },
+  {
+   "id": "EV-335",
+   "date": "2026-11-04",
+   "repo": "Tools",
+   "layer": "gate review round gate_20261104-121500 (tier 2, tranche-A reland round 4)",
+   "caught": "MEDIUM, the false-CLEAR class: a chat-lane SSE stream that ended WITHOUT a terminal finish_reason chunk (connection drop - or the round-3 cancel itself, since post-shutdown reads return EOF and the reader loop ends 'normally') yielded finish=None with text present; _accumulate_chat only failed when BOTH were empty, and _parse_completion treats finish_reason None as NOT unfinished - so a truncated review whose text already carried 'VERDICT: CLEAR' (the verdict is the last thing emitted) would have scored as a FINISHED review and written a clearance for partially-reviewed bytes. The messages lane was safe (the engine's stop_reason gate); only the chat lane was open. The existing accumulator test asserted the OLD lenient semantics (finish=None passes through) - the test itself was part of the bug.",
+   "severity": "MEDIUM (false clearance on truncated bytes - the exact failure class the gate exists to prevent)",
+   "author_initially": "CONFIRMED - the None-leniency verified in _parse_completion verbatim; the author's own lenient test row was replaced as part of the fix (self-catch recorded)",
+   "resolution": "_accumulate_chat fails CLOSED on ANY missing terminal finish_reason (SystemExit, chain advances); the lenient default-None test row was DELETED and replaced by test_a2_chat_truncated_no_finish_fails_closed (RED on the pre-fix bytes). Landed in d2353f9.",
+   "refs": [
+    "Tools adversary-gate/gate_stream.py _accumulate_chat",
+    "Tools adversary-gate/adversary_gate.py _parse_completion",
+    "Tools adversary-gate/test_gate_stream.py AccumulatorTests.test_a2_chat_truncated_no_finish_fails_closed",
+    "Tools adversary-gate/.adversary/reviews/gate_20261104-121500.md",
+    "Tools d2353f9 (tranche A landing)"
+   ]
+  },
+  {
+   "id": "EV-336",
+   "date": "2026-11-04",
+   "repo": "Tools",
+   "layer": "gate review round gate_20261104-122857 (tier 2, tranche-A reland round 5)",
+   "caught": "MEDIUM: the streaming transport had repurposed the per-read SOCKET timeout into a hard TOTAL budget without changing the value - a healthy-but-slow 64k-token generation at ordinary throughput exceeds the 600s tier-2 stall bound, so the largest payloads (the 252k engine arcs the tranche cites as motivation) would be killed mid-generation: fail-closed -> chain advance -> up to four PAID reviews discarded per commit and a false refusal of a commit the reviewer would have adjudicated. The socket timeout bounds ONE read; a progressing stream needs a different clock.",
+   "severity": "MEDIUM (false refusals + discarded paid reviews on exactly the payloads the tranche targets)",
+   "author_initially": "CONFIRMED - the reviewer's own framing ('a per-rung total-budget knob or a larger default') adopted as the design; the two-clock split was the author's identified gap, not the reviewer's",
+   "resolution": "TWO CLOCKS: `timeout` keeps its historical per-read stall semantics; NEW per-tier TOTAL budgets tier1_total_timeout_s (600s) / tier2_total_timeout_s (1800s) drive the watcher, tier-resolved through _call_model_ex(total_s=...) at the _cmd_run_snapshot call sites. Ladder knobs bounded 10..14400 with compiled bootstrap defaults (G47); LADDER_CONFIG.md updated. RED rows: the trickle test now runs socket-timeout 30s vs total 2s (ONLY the watcher can end it) + a ladder knob bound row. Landed in d2353f9.",
+   "refs": [
+    "Tools adversary-gate/gate_stream.py _sse_request (total_s)",
+    "Tools adversary-gate/adversary_gate.py TIER1_TOTAL_TIMEOUT_S TIER2_TOTAL_TIMEOUT_S _call_model_ex _validate_ladder_profile",
+    "Tools adversary-gate/LADDER_CONFIG.md",
+    "Tools adversary-gate/.adversary/reviews/gate_20261104-122857.md",
+    "Tools d2353f9 (tranche A landing)"
+   ]
+  },
+  {
+   "id": "EV-337",
+   "date": "2026-11-04",
+   "repo": "OpenRouter account (presets)",
+   "layer": "OWNER catch - the 2026-11-04 presets configuration pass (no gate round; account-config defect found by the owner)",
+   "caught": "The presets configuration pass (the 10:25:25 mass update) wrote PARTIAL preset bodies - the create-on-write POST replaced each preset's whole config, silently STRIPPING the owner's provider pins off gate-deepseek-v41-flash (stepfun, throughput sort), gate-haiku-55 (anthropic) and gate-gpt-oss-120b (groq), and desnapshotting haiku's model (-20261007 -> bare). Owner verbatim: 'when you stripped my presets you also stripped the providers i pinned you cant do that' + the standing law: 'two things have to be pinned the fast provider and no fallback'.",
+   "severity": "MEDIUM (live account routing config silently altered - presets rode unpinned providers until restored; unrestrained by any gate because the presets API is outside every repo the gate arms)",
+   "author_initially": "CONFIRMED by the owner - the preset VERSION HISTORY proved it (pins intact through the 09:3x edits, gone at 10:25:25); restored same hour from the latest pinned versions verbatim and live-probed (provider fields: StepFun/Anthropic/Groq/Inception on all four presets)",
+   "resolution": "All four gate presets re-pinned + designated + live-probed 2026-11-04 (restored from the latest PINNED version config verbatim; mercury-3 pinned inception per the owner's rule - single provider per /models/endpoints). LAWS now in both stores: never write a partial preset body (full config GET-modify-write or don't touch); every preset version pins the fast provider AND allow_fallbacks=false. Mechanics cached: presets are versioned (single GET = metadata only; /versions = config history; create-on-write POST auto-designates); the undated standard slug aliases the dated snapshot (no guardrail patch needed). Scripts: Nexusmill junk/or_restore_pins.py, or_probe_pins.py, or_presets_audit.py.",
+   "refs": [
+    "Nexusmill junk/or_restore_pins.py or_probe_pins.py or_preset_versions.py",
+    "Nexusmill docs/research/openrouter/management.md",
+    "Nexusmill store rows gate-ladder-t1-t2-preset-picks, minimax-m3.1-flash gate t2 setup"
+   ]
   }
  ]
 }
