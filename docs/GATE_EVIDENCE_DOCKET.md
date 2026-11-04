@@ -1602,3 +1602,7 @@ CLEAR. Full row: gate_evidence.json EV-235-BOUNTY-T3-FORGE-PATH.
 
 <!-- EV appended 2026-11-03 21:03 UTC (observability gate catches, Tools 6b0a777) -->
 - **EV-329** (MEDIUM, 2026-11-03, Tools@6b0a777) gate BLOCK x2, 7 findings CONFIRMED + fixed RED-first (json datetime crash; UTC/local date skew; byte-bound defeats incl. control-char 6:1 expansion; POSIX-failing pin; ambient kill-switch leak) -> CLEAR tier 2
+
+<!-- EV appended 2026-11-03 late (ladder-config build arc, Tools) -->
+- **EV-331** (MEDIUM+LOW x2, 2026-11-03, Tools ladder-config round 1 gate_20261103-220425) audit-lane multi-rung knob comma-joined into a garbage model id (audits dead-letter REJECTED -> push guard refuses); ladder show --json unreachable via argparse (nargs='*' cannot take an option); gate_selftest routing rows lose hermeticity once a real ladder.json exists. All 3 CONFIRMED, fixed RED-first (single-rung audit law; --json store_true + dispatch; suite-start ladder pin). Battery 22/22, 235/235, 97/97, 68/68.
+- **EV-332** (MEDIUM, 2026-11-03, Tools install_selftest fixture) set-but-empty ADVERSARY_MODEL strip()'d into unset -> the harness's deterministic review-kill silently recovered into a REAL paid DeepInfra review that CLEARED a should-be-blocked fixture commit (94/97 vs 97/97 pristine). Fixed verbatim-set semantics; pinned by test_env_model_set_but_empty_stays_fail_closed.

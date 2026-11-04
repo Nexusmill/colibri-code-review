@@ -5532,6 +5532,55 @@
     "gate_20261103-134047.md",
     "gate_20261103-135639.md"
    ]
+  },
+  {
+   "id": "EV-330",
+   "date": "2026-11-03",
+   "repo": "repo-memory",
+   "layer": "gate-review BLOCK x3 (deferred-embed build)",
+   "caught": "R1: concurrent backfills duplicate a topic + dropped empty-pending early-return (malformed id IN () every hot query). R2: my topic-global sweep deleted OTHER WRITERS rows sharing a topic (store doctrine is source-scoped) + a vacuous regression row (fake table died on the error path before the assertion could fire). R3: the add+sweep design itself - concurrent sweeps delete each others rows (total loss), backfill-vs-write lost update, (source,topic) cross-product deletes",
+   "severity": "MEDIUM (row loss / other-writer deletion under the query path)",
+   "author_initially": "CONFIRMED x6 - every round fixed RED-first; R3 forced the architectural swap",
+   "resolution": "Landed 979455f CLEAR: backfill rewritten to per-id table.update (idempotent, no add/delete/sweep - the race class is structurally gone; probe proved lancedb update accepts vectors); lazy sentence_transformers import (CLI write never loads torch); zero-vector sentinel + deferred CLI default; test_store_dataloss module-level fake leak scoped. 10.1s -> 1.19s per ledger write",
+   "refs": [
+    "repo-memory repo_memory/store.py",
+    "repo-memory repo_memory/cli.py",
+    "gate_20261103-105220.md",
+    "gate_20261103-110109.md",
+    "gate_20261103-112331.md"
+   ],
+   "_note_renumbered_from": "EV-328 (duplicate of committed Blink EV-328; gate_20261103-141339)"
+  },
+  {
+   "id": "EV-331",
+   "date": "2026-11-03",
+   "repo": "Tools",
+   "layer": "gate-review BLOCK (runtime ladder config build, round 1 gate_20261103-220425)",
+   "caught": "3 anchored findings: (MEDIUM) the ladder validator blessed 1-4 rungs for audit/audit_fallback and comma-joined them into ONE knob string, but cmd_audit_drain hands that string to _call_one_model as a single entry - a 2+ rung audit list submits a garbage model id, every queued audit dead-letters REJECTED, and _unshippable_audits then refuses pushes (validator/consumer disagreement). (LOW) `ladder show --json` was unreachable through the real CLI: a bare nargs='*' positional cannot consume an option, argparse exited 2 'unrecognized arguments: --json' - only the in-process test path worked. (LOW) gate_selftest's routing rows set _g.DEFAULT_CHAIN directly and now compare against _ladder_default_chain() - on a machine with a real ladder.json they false-fail the moment the feature is used, contradicting the tranche's own hermeticity claim.",
+   "severity": "MEDIUM (audit dead-letter class) + LOW x2",
+   "author_initially": "CONFIRMED x3 - all accepted, fixed RED-first, zero rebuttals",
+   "resolution": "audit/audit_fallback pinned to EXACTLY ONE rung (primary/backup are the two separate keys; LADDER_CONFIG.md updated); the ladder subparser grew --json store_true threaded through the dispatch; gate_selftest pins ADVERSARY_GATE_LADDER_FILE to a nonexistent path at suite start (compiled defaults for the whole battery). New rows: test_audit_lanes_accept_exactly_one_rung, test_cli_json_flag_reachable_through_main. Battery at fix: ladder 22/22, gate 235/235, install 97/97, tiering 68/68.",
+   "refs": [
+    "Tools adversary-gate/adversary_gate.py",
+    "Tools adversary-gate/gate_selftest.py",
+    "Tools adversary-gate/test_ladder_config.py",
+    "gate_20261103-220425.md"
+   ]
+  },
+  {
+   "id": "EV-332",
+   "date": "2026-11-03",
+   "repo": "Tools",
+   "layer": "install_selftest fixture catch (ladder config build, pre-review battery)",
+   "caught": "_default_chain()'s first cut did env.strip()+truthiness on ADVERSARY_MODEL - a SET-BUT-EMPTY value (install_selftest's fixture harness kills reviews with ADVERSARY_MODEL='') was treated as UNSET and silently recovered into the compiled chain, so the fixture's 'should be blocked' commit ran a REAL paid DeepInfra review and CLEARED instead of failing closed (94/97 vs 97/97 - attributed by single-file pristine swap: 97/97 at HEAD).",
+   "severity": "MEDIUM (fail-open transformation of a fail-closed env contract; a live paid review ran where the harness intended a deterministic kill)",
+   "author_initially": "CONFIRMED - reproduced live, root-caused at the harness env (git() sets ADVERSARY_MODEL=empty + ADVERSARY_SELFTEST=1), accepted fully",
+   "resolution": "Set-but-empty is preserved VERBATIM (the empty string reaches _call_model_ex which exits 'no model given'); pinned by test_env_model_set_but_empty_stays_fail_closed; the test helper itself had to DELETE the var rather than set it empty (the first helper neutralization carried the same bug shape). install 97/97.",
+   "refs": [
+    "Tools adversary-gate/adversary_gate.py _default_chain",
+    "Tools adversary-gate/test_ladder_config.py",
+    "Tools adversary-gate/install_selftest.py git() harness env"
+   ]
   }
  ]
 }
