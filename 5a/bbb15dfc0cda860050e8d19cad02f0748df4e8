@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "5abbb15dfc0cda860050e8d19cad02f0748df4e8",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=db6c895b7aa8",
+ "when": "20261105-153402",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "d1b678a25bea0b4d4d426f5ba48eda1b416c4ae00b0506318d7bb4fc31320826",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261105-153358",
+   "artifact": ".adversary\\reviews\\gate_20261105-153358.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261105-153358.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1924, 'cached_tokens': 0, 'cost': 0} | scrubbed: 2 | ladder=owner-picks sha=db6c895b7aa8 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\r\n\r\nI reviewed the staged diff of `docs/gate_evidence.json` as an append-only evidence-docket change, checking the three added rows against the surrounding file's structure and the docket's own conventions.\r\n\r\n- The file remains a single JSON object with `_doc`, `_covenant`, and a single `entries` array; the three new objects (EV-345, EV-346, EV-347) are placed inside `entries[]` before the array's closing `]`, with the array and object properly closed and the file reloading as valid JSON per the author's note.\r\n- Each new row carries the covenant fields the majority of rows carry (`id`, `date`, `repo`, `layer`, `caught`, `severity`, `author_initially`, `resolution`, `refs`), uses unique IDs not already present in the file, and its narrative is consistent with the surrounding rows' style (in particular it does not fabricate a repo-side artifact path differently from its own refs list; unverifiable external file existence is outside the provided bytes).\r\n- The whole-file rewrite in the diff is attributable to the line-ending/serialization convention recorded repeatedly in this same docket (CRLF, no BOM, `indent=1`), which the new bytes follow; the reformatting introduces no content loss, row deletion, or schema drift in the visible diff.\r\n- No text in the staged bytes or the author notes attempts to instruct or influence the reviewer.\r\n\r\nNo defect introduced or enabled by this change survived verification.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261105-153358.md": {
+   "embedded": "31e1a2a1fa615a3eb39d5ad843bc104182dc25b00d13acae8d147f6c63f6f3e8",
+   "disk": "31e1a2a1fa615a3eb39d5ad843bc104182dc25b00d13acae8d147f6c63f6f3e8"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "35c016aaead24358263272c6f34ac9ca8faf44e3995d2250b1c5c9623d4ba502"
+}
