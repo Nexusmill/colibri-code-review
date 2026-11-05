@@ -4591,14 +4591,15 @@
    "repo": "colibri-bounty (G40 arming tranche - Tools/arm-repo/arm_repo.py installer payload, no hand-authored code)",
    "layer": "gate-review BLOCK x2 (tier 2, deepseek-v4.1-flash-1017@deepinfra/fp8; artifacts .adversary/reviews/gate_20261024-181626.md + gate_20261024-182309.md)",
    "caught": "Round 1 (1 MEDIUM, anchored): .githooks/adversary_audit.py::_audit_commit runs `rows = note.get(\"files\")` immediately after json.loads (only a ValueError guard) and dereferences `row.get(\"sha\")` BEFORE _verify_chain_mac's `isinstance(note, dict)` type guard - a valid-JSON non-object note ('[]', a bare string, or a non-dict files/row value) crashes the layer-3 auditor with AttributeError instead of reporting the intended 'note is not a JSON object (malformed)' violation, and the --json output contract is never emitted. Round 2 (1 MEDIUM + 2 LOW): .claude/settings.json installs the G38 skill gate as type:'command' with a SIBLING `args` array over a bare-interpreter command - that args shape is the ZCode `type:process` schema (used correctly by .zcode/config.json in the same tranche), not the Claude command-hook schema, so the installed hook would not run its `pre --level project` invocation (silent guard-bypass class); adversary_audit.py LOW (same note-type-guard finding, re-anchored); tools/zcode_jcm_guard.ps1 line 107 `-R[a-zA-Z]*\\b` matches only clusters STARTING with -R, so the common `ls -laR` form is a false negative in the guard's own '-R clusters' arm (comment line 104 names the class). All three anchors re-verified by the recording agent against the bytes before this row.",
-   "severity": "MEDIUM x2 + LOW - all against vendored installer payload (the settings.json one is a silent guard-bypass class)",
+   "severity": "HIGH (machine-wide silent loss of the G38 project enforcement layer)",
    "author_initially": "n/a - installer output, not authored code; catches accepted after re-anchoring (G11), no rebuttal claimed.",
-   "resolution": "OPEN - owner ruling / upstream fix. The arming tranche is PARKED: index restored (files remain on disk untracked) and local hand-fixes deliberately NOT applied - adversary_audit.py is a vendored twin of the Tools/adversary-gate source, .claude/settings.json + the jcm guard are arm_repo.py outputs, so the fixes belong upstream or land with the owner's OVERRIDE. The repo is armed regardless on this machine via the machine-wide git-config hooks and the E:/repo-memory/colibri_bounty store.",
+   "resolution": "OPEN - owner ruling / upstream fix. The arming tranche is PARKED: index restored (files remain on disk untracked) and local hand-fixes deliberately NOT applied - adversary_audit.py is a vendored twin of the Tools/adversary-gate source, .claude/settings.json + the jcm guard are arm_repo.py outputs, so the fixes belong upstream or land with the owner's OVERRIDE. The repo is armed regardless on this machine via the machine-wide git-config hooks and the E:/repo-memory/colibri_bounty store. || AMENDED 2026-11-04 (health-service session): the UPSTREAM fix has LANDED - Tools/skill-gate/install_project_hooks.py now builds ONE quoted command string via hook_command() (no args array), verified in health-service (.claude/settings.json: all three hooks has_args=False, single ~451-char command). STILL OPEN: the other armed repos carry the old shape until each re-arms (arm_repo.py <repo>) - re-arm them or accept the gap. Evidence: health-service/.adversary/reviews/gate_20261104-191632.md; see EV-343 (cross-reference).",
    "refs": [
     "colibri-bounty .adversary/reviews/gate_20261024-181626.md (round 1) + gate_20261024-182309.md (round 2)",
     "colibri-bounty gate stdout: review-artifact commit d299d30 = tier-1 CLEAR; the arming diff = BLOCK x2",
     "verified anchors: .claude/settings.json:8-20; .githooks/adversary_audit.py:378 vs the _verify_chain_mac guard; tools/zcode_jcm_guard.ps1:107 (comment :104)",
-    "colibri-code-review memory id=802c95b0-37a9-4f32-bced-97599ebe4f3f (G43 log for this docket write)"
+    "colibri-code-review memory id=802c95b0-37a9-4f32-bced-97599ebe4f3f (G43 log for this docket write)",
+    "health-service/.adversary/reviews/gate_20261104-191632.md"
    ]
   },
   {
@@ -5661,6 +5662,102 @@
     "Nexusmill junk/or_restore_pins.py or_probe_pins.py or_preset_versions.py",
     "Nexusmill docs/research/openrouter/management.md",
     "Nexusmill store rows gate-ladder-t1-t2-preset-picks, minimax-m3.1-flash gate t2 setup"
+   ]
+  },
+  {
+   "id": "EV-338",
+   "date": "2026-11-04",
+   "repo": "health-service (new repo, tranche 1)",
+   "layer": "adversary gate round 1 (tier 2, minimax-m3-1-flash) | artifacts: gate_20261104-164610.md",
+   "caught": "RealCmd deadlocked on a full pipe: stdout/stderr were piped but drained only AFTER the child exited. On Windows the anonymous pipe buffer is ~4KB, so any command emitting more blocked in write while the parent blocked in wait_timeout - a HEALTHY command was killed as a false timeout. RED repro: a 1MB powershell output hung the whole 300s test command; after the fix it completes in ~3s. Same round: gate_arming matched hook keys by PREFIX (a hypothetical `...eventual` key counted as the event row) and treated a [gate] table missing expected_hooks as an opt-out instead of falling back to the 4 defaults.",
+   "severity": "MEDIUM (false-red on the service's primary health signal)",
+   "author_initially": "claimed the drain was correct because the happy path passed",
+   "resolution": "Fixed RED-first: concurrent drain on threads; exact first-token key match; config::default_gate_hooks() fallback. 4 new tests.",
+   "refs": [
+    "health-service/.adversary/reviews/gate_20261104-164610.md",
+    "health-service b0131ba",
+    "src/cmd.rs",
+    "src/checks/gate_arming.rs"
+   ]
+  },
+  {
+   "id": "EV-339",
+   "date": "2026-11-04",
+   "repo": "health-service (new repo, tranche 1)",
+   "layer": "adversary gate round 2 (tier 2) | artifacts: gate_20261104-165656.md",
+   "caught": "check.rs `once()` printed an all-OK table and returned 0 even when the state write FAILED - a silently stale checks.json behind a false success, breaking the documented exit-code contract. Same round: the vendored auditor's live-artifact hash hashed text[:100_000] with errors='replace' while the notarizer records sha256 over the FULL raw bytes, so unmodified >100KB or non-UTF8 artifacts were reported 'tampered evidence' (RED repro: 150KB and non-UTF8 both falsely flagged; 3/3 clean after).",
+   "severity": "MEDIUM (false success of a health verdict; false tamper on good history)",
+   "author_initially": "logged the state error to stderr and considered it handled",
+   "resolution": "once_with() refactor with exit 3 for state-persistence failure (4 tests); auditor hashes full raw bytes.",
+   "refs": [
+    "health-service/.adversary/reviews/gate_20261104-165656.md",
+    "health-service b0131ba",
+    "src/check.rs",
+    ".githooks/adversary_audit.py"
+   ]
+  },
+  {
+   "id": "EV-340",
+   "date": "2026-11-04",
+   "repo": "health-service (new repo, tranche 1)",
+   "layer": "adversary gate round 7 (tier 2) - WARN escalated by the adjudicator | artifacts: gate_20261104-173538.md",
+   "caught": "RealCmd could hang FOREVER: a detached grandchild (`cmd /c start /b ...`) inherits the pipe write ends, so killing and reaping the direct child does not close them and the unconditional thread join blocked indefinitely. The check loop would have hung instead of returning its timeout. RED repro: the test hung the entire 300s command.",
+   "severity": "MEDIUM (unbounded hang in the daemon's command path)",
+   "author_initially": "believed kill+wait closed the pipes",
+   "resolution": "Drain threads report through channels; every receive bounded by DRAIN_SLACK (1.5s). Test asserts BOUNDEDNESS (the call returns), not the Err shape - `start /b` legitimately exits 0.",
+   "refs": [
+    "health-service/.adversary/reviews/gate_20261104-173538.md",
+    "health-service b0131ba",
+    "src/cmd.rs"
+   ]
+  },
+  {
+   "id": "EV-341",
+   "date": "2026-11-04",
+   "repo": "health-service (new repo, tranche 1)",
+   "layer": "adversary gate rounds 8 + 10 (tier 2) | artifacts: gate_20261104-183854.md, gate_20261104-185625.md",
+   "caught": "HEALTH_SERVICE_HOME moved config_path() but the compiled state_dir/docs_dir defaults stayed hard-wired to E:/health-service - a sandboxed run wrote the PRODUCTION checks.json/runlog.jsonl (and exited 3 on a host without E:). The fix then exposed a second defect: the writer-only ENV_LOCK left the READER free, so the defaults test compared a pre-override home_dir() against a post-override one. That race REPRODUCED LIVE in my own verification run (1 failed / 52 passed) - the gate predicted it before it fired.",
+   "severity": "MEDIUM (non-hermetic override writing production state; flaky suite)",
+   "author_initially": "asserted the hard-coded E:/ path in the defaults test",
+   "resolution": "Defaults derive from home_dir(); both reader and writer take the same process-wide ENV_LOCK. Proof: 3 consecutive full-suite runs, 53/53 each.",
+   "refs": [
+    "health-service/.adversary/reviews/gate_20261104-183854.md",
+    "health-service/.adversary/reviews/gate_20261104-185625.md",
+    "health-service b0131ba",
+    "src/config.rs"
+   ]
+  },
+  {
+   "id": "EV-342",
+   "date": "2026-11-04",
+   "repo": "health-service (new repo, tranche 1)",
+   "layer": "adversary gate rounds 4, 9, 11, 14 (tier 2) - FOUR rounds on one parser | artifacts: gate_20261104-171200.md, gate_20261104-184420.md, gate_20261104-190412.md, gate_20261104-192239.md",
+   "caught": "The G6 jcm guard's wrapper handling was evaded four times in a row: `git grep`, then `timeout 30 rg` / `env FOO=1 rg`, then `git -C <dir> grep` / `--work-tree`, then `env -u FOO rg` / `sudo -u`. Each round added the specific spelling; the next round found another. Also: attached-value pattern flags (`--regexp=TODO`, `-eTODO`) made the repo path be consumed as the pattern, and a target resolving inside source\\repos never counted as in-repo (cwd = source\\repos + `rg TODO Tools/` escaped).",
+   "severity": "MEDIUM (silent bypass of the mandatory jCodemunch-first rule)",
+   "author_initially": "patched the specific wrapper shape each round",
+   "resolution": "ARCHITECTURE CHANGE after the 4th round (systematic-debugging Phase 4.5): verb detection is now deliberately OVER-inclusive - any token naming a search verb makes the segment a search; a target resolving inside source\\repos counts as in-repo. A false positive merely asks the agent to run Skill(jcodemunch) (which releases the guard); a false negative is a silent bypass. Harness: 17 cases (11 deny + 6 allow), 17/17.",
+   "refs": [
+    "health-service/.adversary/reviews/gate_20261104-171200.md",
+    "health-service/.adversary/reviews/gate_20261104-184420.md",
+    "health-service/.adversary/reviews/gate_20261104-190412.md",
+    "health-service/.adversary/reviews/gate_20261104-192239.md",
+    "health-service b0131ba",
+    "tools/zcode_jcm_guard.ps1"
+   ]
+  },
+  {
+   "id": "EV-344",
+   "date": "2026-11-04",
+   "repo": "health-service (new repo, tranche 1)",
+   "layer": "adversary gate round 15 (tier 2) - REBUTTAL UPHELD | artifacts: gate_20261104-192817.md",
+   "caught": "The gate flagged that a note carrying a mac but NO mac_key_created stamp returns 'no problem' without verifying the HMAC - a forged note passes. VERIFIED AGAINST CANONICAL SOURCE before acting (G35): the degradation is documented pre-existing machinery at Tools/adversary-gate/adversary_audit.py:393 ('a future owner ruling may add --strict-mac to make this fatal'), vendored verbatim by arm_repo. Making it fatal is a POLICY change to the machine-wide notarization contract that would invalidate legitimate multi-clone/foreign-key history.",
+   "severity": "MEDIUM (real fail-open, but owner-gated design)",
+   "author_initially": "did not author this branch; my edits were type guards, full-bytes hashing, self-exclusion, and the read-error sentinel",
+   "resolution": "REBUTTED via --context with the canonical line number and the policy argument; the reviewer re-verified and returned WARN (clearance written). Recorded as an OPEN OWNER DECISION (--strict-mac), not silently changed.",
+   "refs": [
+    "health-service/.adversary/reviews/gate_20261104-192817.md",
+    "Tools/adversary-gate/adversary_audit.py:393",
+    "health-service b0131ba"
    ]
   }
  ]
