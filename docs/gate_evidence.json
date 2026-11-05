@@ -5759,6 +5759,59 @@
     "Tools/adversary-gate/adversary_audit.py:393",
     "health-service b0131ba"
    ]
-  }
+  },
+{
+ "id": "EV-345",
+ "date": "2026-11-05",
+ "repo": "Nexusmill (G38 fleet re-arm, 19 armed repos)",
+ "layer": "adversary gate at commit - PRE-COMMIT INDEX CATCH (fleet + repo-memory BLOCKs) | artifacts: fleet gate_20261105-093339.md, repo-memory gate_20261105-093441.md",
+ "caught": "The phase-2 commit driver ran a plain `git commit` (full staged index) per repo. In fleet and repo-memory the gate REFUSED: the review's files list showed .githooks/adversary_audit.py, .githooks/.gitattributes and .githooks/adversary_text_rules_epoch STAGED from a prior session - the commit would have swept unrelated mid-flight auditor work under a gate-only message. Confirmed from the artifacts' files lists, not assumed. The findings themselves concern that staged auditor copy (chain-mac reachability, the legacy no-MAC exemption, the truncated live-hash the canonical already fixed) - NOT this session's change; left for the owning lane.",
+ "severity": "MEDIUM (mis-scoped commits with a false message)",
+ "author_initially": "the driver's plain-commit design; I assumed each repo's index held only my staged file",
+ "resolution": "Gate BLOCK accepted as correct. All subsequent commits made pathspec-scoped (git commit -m msg -- .claude/settings.json) with a staged-set pre-check; the 7 earlier sibling commits were audited with git show --name-only (all clean except Nexusmill). Nexusmill's own commit 07381bae had swept 13 staged knowdit-lane files under the gate message - an INCIDENT, reported to the owner; left in place because a concurrent session is live on that checkout and history rewriting under contention is forbidden. fleet + repo-memory left uncommitted (their staged work is not this session's to resolve); their settings.json rows are installed, --verify-only clean, and store-logged.",
+ "refs": [
+  "fleet/.adversary/reviews/gate_20261105-093339.md",
+  "repo-memory/.adversary/reviews/gate_20261105-093441.md",
+  "Nexusmill 07381bae (13-file sweep, incident)"
+ ]
+},
+{
+ "id": "EV-346",
+ "date": "2026-11-05",
+ "repo": "Nexusmill (G38 fleet re-arm)",
+ "layer": "adversary gate round - FALSE POSITIVE, REBUTTED WITH BYTE EVIDENCE | artifacts: watcher gate_20261105-093445.md (same finding in attic/deepagents-quickstarts/gods-eye-view)",
+ "caught": "The tier-2 reviewer BLOCKed the base64 hook-row commits claiming the decoded bootstrap carries SINGLE-backslash path literals and therefore raises SyntaxError on every invocation ('the skill gate never runs at all'). REFUTED against the exact staged bytes (junk/probe_g38_payload.py): the payload decodes to a repr-escaped path literal (doubled backslashes in source text), ast.parse() SUCCEEDS, and executing the decoded bootstrap under the hook's exact contract runs through runpy.run_path into the real gate script and exits SystemExit 0 across six repos. The artifact quoted the payload truncated mid-string with an ellipsis and re-decoded that fragment incorrectly. The IDENTICAL payload was reviewed CLEAR/WARN in 8 sibling repos the same morning (e.g. Nexusmill gate_20261105-093104 WARN).",
+ "severity": "MEDIUM (false BLOCK - reviewer decode hallucination on a truncated quote)",
+ "author_initially": "n/a - the finding targets the canonical installer's output, which was correct",
+ "resolution": "REBUTTED via --context carrying the byte-probe evidence; the reviewer re-verified and cleared all five repos (attic 8b93686, deepagents-quickstarts 034ab11, gods-eye-view 66b858f, watcher 70fcd80, llama.cpp b2811be76 - each commit verified to contain exactly .claude/settings.json). Lesson: an ellipsis-truncated quoted payload is NOT evidence about the bytes - decode the full staged bytes.",
+ "refs": [
+  "watcher/.adversary/reviews/gate_20261105-093445.md",
+  "Nexusmill junk/probe_g38_payload.py (decode+parse+exec probe)",
+  "attic 8b93686 | deepagents-quickstarts 034ab11 | gods-eye-view 66b858f | watcher 70fcd80 | llama.cpp b2811be76"
+ ]
+},
+{
+ "id": "EV-347",
+ "date": "2026-11-05",
+ "repo": "health-service (tranche 2: langfuse funnel + OROBS supervision + preset pins)",
+ "layer": "adversary gate rounds 1-6 on the tranche-2 commit | artifacts: gate_20261105-113701.md, gate_20261105-115556.md, gate_20261105-125440.md, gate_20261105-132404.md, gate_20261105-134055.md, gate_20261105-135502.md",
+ "caught": "r1 (2 real): heal reported SUCCESSFUL relaunches as failures (no fresh state until the first cycle) and the launcher never stopped the existing poller (duplicate-poller race). r2 (2 real): a 'skipped (enabled = false)' row counted as a probe clock - re-enabling a family re-emitted ok=true WITHOUT probing (false GREEN); the OTLP auth pair and the OpenRouter bearer key rode curl's argv. r3 (5 real): the config/launcher pid-circuit split; DESTRUCTIVE force-kill of whatever pid the file held (pid reuse after reboot); clickhouse-client renders DateTime in the SERVER timezone while the code labelled it UTC (the outage detector could be permanently green); plain docker ps never lists exited containers; credential tmp files survived crashes. r4: findings 1+2 were valid against STALE STAGED BYTES (the index held round-2 launcher content while the disk held round-3) - superseded by re-staging (blob c5980184 verified); finding 3 (sweep deletes a concurrent instance's tmp) fixed mtime-gated. r5: findings 1+2 VOID - the payload carried a STALE cached diff copy of the launcher beside the fresh one (the known CACHE DRIFT wart; the reviewer itself noted the newer copy voids them); finding 3 (presets header file never swept) fixed. r6 (real): the drift row destroyed its own baseline - its detail had no slug=hash token, so the next probe's baseline was empty and a changed preset was silently accepted after exactly one alert; fixed by carrying the new baseline token, proven by a chained 3-step drift test. A transient DUPLICATE directory entry displaying as start_orops_poller.py was observed twice and deduplicated (ASCII round-3 kept).",
+ "severity": "MEDIUM x9, LOW x4 (one destructive, one false-GREEN detector class)",
+ "author_initially": "all mine - the tranche-2 first draft (except the two stale-byte rounds)",
+ "resolution": "All real findings fixed through RED->GREEN cycles (observed RED runs 63/29, 92/4, 93/3); final battery 97/97, 0 warnings; live check 13/13 exit 0 with a real canary (2.3s) through the netrc path. Round-5 test+impl landed together (pattern mirror of the reviewed canary sweep) - noted as a TDD deviation, accepted on the mirror argument.",
+ "refs": [
+  "health-service/.adversary/reviews/gate_20261105-113701.md",
+  "health-service/.adversary/reviews/gate_20261105-115556.md",
+  "health-service/.adversary/reviews/gate_20261105-125440.md",
+  "health-service/.adversary/reviews/gate_20261105-132404.md",
+  "health-service/.adversary/reviews/gate_20261105-134055.md",
+  "health-service/.adversary/reviews/gate_20261105-135502.md",
+  "health-service/.adversary/reviews/gate_20261105-145714.md (r9, all three real: launcher kill-before-validate, canary poisoned the freshness watermark - fixed by excluding name='healthsvc-otlp-canary', swallowed heallog failure - log() now escalates to exit 3)",
+  "health-service/.adversary/reviews/gate_20261105-153042.md (r10+11: WARN/CLEAR after the orops-literal root cause - the compiled config default carried the TYPO path while the real launcher sat beside it; the config test's own ends_with carried the same typo, which is why batteries stayed green)",
+  "health-service d599b40 (tranche-2 commit, WARN floor + notarized)",
+  "health-service/docs/AGENT_STATE.md (tranche + rounds record)"
+ ]
+}
+
  ]
 }
