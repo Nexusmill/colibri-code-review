@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "209075d825a935f3999c24dfcca92ff3f364da26",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=36c20f55d5a1",
+ "when": "20261104-221254",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "111e2b53333f4c8ae1e4677f6b4dda6a22fb2c0c5e42ad2f40d84168c5b5e2d0",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261104-221252",
+   "artifact": ".adversary\\reviews\\gate_20261104-221252.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261104-221252.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 5528, 'completion_tokens': 613, 'cached_tokens': 128, 'cost': 0.00119892} | scrubbed: 0 | ladder=owner-picks sha=36c20f55d5a1 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\n\nNo real defect found in the staged change to `docs/gate_evidence.json`. The added records are syntactically well-formed JSON, the cross-reference to EV-343 cannot be shown to be dangling from the provided bytes (it may pre-exist elsewhere in the full file), and the EV-283 amendment cites concrete evidence for the upstream hook-command fix while preserving the still-open items.\n\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261104-220522.md",
+  "outcomes": {
+   "fixed": 7
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261104-221252.md": {
+   "embedded": "e4dd2e060000b23d584050a18ccc172254431842bac8bcb400a7c3a9b068eba0",
+   "disk": "e4dd2e060000b23d584050a18ccc172254431842bac8bcb400a7c3a9b068eba0"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "61513da40c961e5236d5cd99374cb9b4fd7e10daab51861093c7bc47beb39aa7"
+}
