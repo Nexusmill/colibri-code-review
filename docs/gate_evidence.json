@@ -5811,7 +5811,22 @@
   "health-service d599b40 (tranche-2 commit, WARN floor + notarized)",
   "health-service/docs/AGENT_STATE.md (tranche + rounds record)"
  ]
-}
-
+},
+{
+  "id": "EV-348",
+  "date": "2026-11-06",
+  "repo": "Nexusmill (knowdit_chain: chain-explorer tie-break)",
+  "layer": "adversary gate WARN rounds on the tie-break commit | artifacts: gate_20261106-040734.md and the round-2 review",
+  "caught": "Round 1 (2 real, both upheld): (a) the new test_bridge_cap_still_ranks_wide_collocation_last could not fail - its two pairs differed on `score` (6 vs 3) and score is compared BEFORE the bridge key, so the test passed with PRECISE_MAX removed, while the staged manifest claimed it pinned the cap; (b) the new surface tie-break used finding_a then finding_b sizes, but candidates are built with ids = sorted(surfaces) so finding_a is always the LOWER-ID finding, not the tighter one - the key ordered by id orientation and could demote a tighter surface below a looser one. Round 2 (2 real, both upheld): (c) the manifest recorded 327 distinct rank positions while the code comment and test comment both said 527 for the same measurement - the change's own evidence contradicted itself; (d) the manifest claimed the new key was a 'STRICT REFINEMENT ... every pair the old key separated keeps its order', which is false for pairs the old key separated by project_id or finding id after a min() tie.",
+  "severity": "LOW x4 (documentary/evidence defects and one test that could not fail; no runtime behaviour regression - the shipped ordering was correct in both rounds)",
+  "author_initially": "The author (zcode) wrote all four defects. (a) and (b) were introduced in the same edit meant to fix tie saturation; (c) and (d) were introduced while remediating (a) and (b) - the second round's own remediation text carried a stale figure and an overstated guarantee.",
+  "resolution": "All four remediated in the same session. (a) Investigating the finding revealed the cap and score are COUPLED (bridge > PRECISE_MAX forces the wide +1 branch, bridge <= PRECISE_MAX gives the precise +3 branch), so no pair can straddle the cap at equal score; the test was rewritten to assert that coupling and PROVEN to fail when PRECISE_MAX is raised to 99 (got 3 vs 3, expected a 2-point gap). (b) The key was replaced with min() then max() - orientation-independent, verified 0 orientation-dependent keys over the live KG. (c) The stale 527 was corrected to the measured 327 in both the code comment and the test comment. (d) The refinement claim was scoped to the measured data with the counter-case named explicitly.",
+  "refs": [
+   "Nexusmill tools/knowdit_chain/chain_explorer.py",
+   "Nexusmill tools/knowdit_chain/tests/test_chain_explorer.py",
+   "Nexusmill docs/remediation_manifest.json (TIE-SATURATION row)",
+   "Nexusmill 02f57089 (severity-first fix, gate CLEAR)"
+  ]
+ }
  ]
 }
