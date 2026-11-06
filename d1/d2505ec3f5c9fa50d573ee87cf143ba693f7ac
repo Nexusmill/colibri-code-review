@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "d1d2505ec3f5c9fa50d573ee87cf143ba693f7ac",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=db6c895b7aa8",
+ "when": "20261106-042331",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "506871fdbf4633839215019a33b288d6c54fe8edf51e78ff083a1a314ffdadb5",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261106-042328",
+   "artifact": ".adversary\\reviews\\gate_20261106-042328.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261106-042328.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 1250, 'completion_tokens': 10278, 'cached_tokens': 768, 'cost': 0.00636582} | scrubbed: 0 | ladder=owner-picks sha=db6c895b7aa8 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\r\n\r\nI checked the added `EV-348` record against the surrounding JSON structure and against its own narrative.\r\n\r\n- Structure: the previous object's close brace is changed to `},` and the new object is appended as a sibling member of the enclosing array, with the array/object closers still following (`  ]`, `}`) at the end of the file. The added object's own `refs` array and object brace are present, and no stray commas are introduced, so the document remains syntactically well-formed.\r\n- Content: the four recorded defects, the stated couplings (`bridge > PRECISE_MAX` vs `bridge <= PRECISE_MAX`), the `327` vs `527` correction, and the scoped refinement claim are mutually consistent; the resolution explicitly names the counter-case that (d) had overstated, and the `3 vs 3` observation is consistent with the described tie-break behaviour when the cap is raised. Nothing in the added text asserts pre-approval or attempts to steer a reviewer.\r\n- The residual tension between \"no runtime behaviour regression\" and finding (b) is explained by the same sentence (\"the shipped ordering was correct in both rounds\"), and the mislabelled-severity angle is a classification judgement about an evidence ledger, not a reachable defect in this change.\r\n\r\nNo concrete trigger/impact survived my checks.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261106-042328.md": {
+   "embedded": "5d02dc0d23919b9785d7edcbe7b1691f98c94074ec440fa245955ae547830b17",
+   "disk": "5d02dc0d23919b9785d7edcbe7b1691f98c94074ec440fa245955ae547830b17"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "e678e3ac7b6ac93d9a18b1bcb95d37e97367733e759d75dd7f7b8d5eb7e47877"
+}
