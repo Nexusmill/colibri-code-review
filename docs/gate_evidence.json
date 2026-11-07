@@ -5870,6 +5870,23 @@
   "severity": "medium",
   "author_initially": "agent",
   "resolution": "pipeline_outcome takes Vec<(project_id, reason)>; counts derive from identity; panics are diagnostics only; commit 7549676 cleared"
+ },
+ {
+  "id": "EV-358",
+  "date": "2026-11-07",
+  "repo": "Tools",
+  "layer": "gate-pre-commit",
+  "caught": "The auditor baseline fix left the bypass open in the window it named: an UNCOMMITTED .githooks/adversary_baseline still fell back to the working-tree file, which is untracked there, so any local writer could point it at HEAD and hide un-notarized history - the same truncation the change set out to close. The same round found the push guard still reading the working tree, so the auditor's range and the push-side range could disagree (a re-armed baseline honoured by one and ignored by the other).",
+  "refs": [
+   "gate_20261107-080450",
+   "adversary-gate/adversary_audit.py",
+   "adversary-gate/adversary_gate.py",
+   "adversary-gate/audit_selftest.py",
+   "adversary-gate/gate_selftest.py"
+  ],
+  "severity": "medium",
+  "author_initially": "agent",
+  "resolution": "One anchor, one rule: both readers take the committed blob from HEAD's tree and neither trusts an uncommitted baseline (an uncommitted one audits from ROOT - fail closed, self-correcting when the arming commit lands). The push fixtures now reproduce the real arming sequence (baseline committed, arming commit notarized) instead of encoding the old unsafe contract. audit_selftest 69/69, gate_selftest 243/243; Tools a57625d cleared with both findings adjudicated fixed."
  }
  ]
 }
