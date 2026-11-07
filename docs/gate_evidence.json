@@ -5828,5 +5828,48 @@
    "Nexusmill 02f57089 (severity-first fix, gate CLEAR)"
   ]
  }
+ ,
+ {
+  "id": "EV-355",
+  "date": "2026-11-07",
+  "repo": "knowdit",
+  "layer": "gate-pre-commit",
+  "caught": "The exit-0 fix covered only the sequential branch: the concurrent worker's `?` returned into a JoinSet that is never joined, so an extraction error was dropped and the project vanished from the run while the process still printed 'Learning complete.' and exited 0",
+  "refs": [
+   "gate_20261107-004223",
+   "crates/knowdit/src/cmd/learn/learn.rs"
+  ],
+  "severity": "medium",
+  "author_initially": "agent",
+  "resolution": "Result now travels with its project through the channel and is counted; is_completed() errors counted too; commit 9222346 cleared"
+ },
+ {
+  "id": "EV-356",
+  "date": "2026-11-07",
+  "repo": "knowdit",
+  "layer": "gate-pre-commit",
+  "caught": "The concurrent merge path still short-circuited with `?`, abandoning every already-extracted project buffered in out_rx - paid work discarded and the aggregated failure report skipped, while the sequential branch had just been taught to collect and continue",
+  "refs": [
+   "gate_20261107-005525",
+   "crates/knowdit/src/cmd/learn/learn.rs"
+  ],
+  "severity": "medium",
+  "author_initially": "agent",
+  "resolution": "Both branches collect and continue; commit 9222346 cleared"
+ },
+ {
+  "id": "EV-357",
+  "date": "2026-11-07",
+  "repo": "knowdit",
+  "layer": "gate-pre-commit",
+  "caught": "The new accounting invariant counted DIAGNOSTIC STRINGS, not projects: 2 worker panics plus 1 aggregate entry reported '3 of 5 failed; 2 succeeded' when zero projects had been written - a false success report about KG state, the exact class the change set exists to eliminate",
+  "refs": [
+   "gate_20261107-013907",
+   "crates/knowdit/src/cmd/learn/learn.rs"
+  ],
+  "severity": "medium",
+  "author_initially": "agent",
+  "resolution": "pipeline_outcome takes Vec<(project_id, reason)>; counts derive from identity; panics are diagnostics only; commit 7549676 cleared"
+ }
  ]
 }
