@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "7f63e8c4030003efe3e0793186eded3001a030d9",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=5adcee98e82a",
+ "when": "20261107-022732",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "f2fc999739427bcfc45a7338f06747efb711ffabdc7371c485472570e857ee35",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261107-022729",
+   "artifact": ".adversary\\reviews\\gate_20261107-022729.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261107-022729.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 1281, 'completion_tokens': 351, 'cached_tokens': 768, 'cost': 0.00041427} | scrubbed: 0 | ladder=owner-picks sha=5adcee98e82a | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@1 (langfuse) | caller: zcode\r\n\r\nNo defects were found in the staged `docs/gate_evidence.json` change. The added entries are syntactically valid JSON members of the existing evidence array, and the claims reference code and prior gate/commit records outside this scoped diff without contradicting any supplied bytes.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261107-022729.md": {
+   "embedded": "1ac0712adc55b6d2e3b04864ba31dce7d56cfdf7d14077c8fd65eb55c840bdd2",
+   "disk": "1ac0712adc55b6d2e3b04864ba31dce7d56cfdf7d14077c8fd65eb55c840bdd2"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "ca4b5c9a8ca69baa32c6d1e49b8391e18b7a4edcce2ff4cd1a913d736f162ed2"
+}
