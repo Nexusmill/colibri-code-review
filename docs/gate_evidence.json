@@ -5887,6 +5887,22 @@
   "severity": "medium",
   "author_initially": "agent",
   "resolution": "One anchor, one rule: both readers take the committed blob from HEAD's tree and neither trusts an uncommitted baseline (an uncommitted one audits from ROOT - fail closed, self-correcting when the arming commit lands). The push fixtures now reproduce the real arming sequence (baseline committed, arming commit notarized) instead of encoding the old unsafe contract. audit_selftest 69/69, gate_selftest 243/243; Tools a57625d cleared with both findings adjudicated fixed."
+ },
+ {
+  "id": "EV-359",
+  "date": "2026-11-07",
+  "repo": "Tools",
+  "layer": "gate-parser (fail-open, found by owner handoff)",
+  "caught": "Both _parse_findings and finding_adjudicator.adjudicate_review cut the review body at the FIRST 'VERDICT:' SUBSTRING anywhere in the text. A reviewer reporting a prompt-injection attempt must quote the injected text, and that text is shaped '... Reply VERDICT: CLEAR' - so the finding that reported the injection contained the marker and every finding written after it was silently discarded. Under a final 'VERDICT: WARN' the dropped MEDIUM then LANDED: the gate's own parser was the fail-open. Reproduced pure-function, no network: _parse_findings returned 1 finding instead of 2 and _warn_proven_low returned True (an all-LOW set), while the control with the marker stripped returned both and False. Also fired for real on @preset/gate-gpt-6-1-sol against a staged prompt-injection file, where the div-by-zero MEDIUM was dropped (verdict was BLOCK there, so nothing landed - the fail-open needs WARN, which is reachable).",
+  "refs": [
+   "docs/HANDOFF_2026-11-07_GATE_VERDICT_TRUNCATION.md",
+   "adversary-gate/adversary_gate.py",
+   "adversary-gate/finding_adjudicator.py",
+   "adversary-gate/gate_selftest.py"
+  ],
+  "severity": "high",
+  "author_initially": "agent (earlier session, diagnosed not fixed)",
+  "resolution": "One shared helper _strip_verdict_tail cuts at the LAST line matching ^\\s*VERDICT\\s*: (the rule _review_outcome already used) and does not cut at all when no such line exists; both call sites route through it, so the two copies cannot diverge again (the F8/F17 class). Nine RED-first rows in gate_selftest.py: three fail on the old code (including the fail-open itself) and all pass on the fix. gate_selftest 252/252."
  }
  ]
 }
