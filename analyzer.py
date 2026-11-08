@@ -42,7 +42,8 @@ DEFAULTS = {
 }
 
 MODES = {"bug": "Bug Hunt", "quality": "Code Quality", "feature": "Feature Ideas",
-         "spec": "Spec Conformance", "plan": "Remediation Plan"}
+         "spec": "Spec Conformance", "plan": "Remediation Plan",
+         "process": "Process Review"}
 
 
 def load_spec(source, ids=None):
@@ -246,6 +247,63 @@ Order items worst-first. End with:
 
 ## Execution order & batching
 Commit-sized tranches, dependencies noted."""),
+
+    "process": ("You are a rigorous senior process engineer reviewing a PROCESS ARTIFACT "
+                "- a skill, hook, gate, registry, spec, or rule set - the way a staff "
+                "engineer reviews an enforcement mechanism: as machinery that must "
+                "actually hold, not as prose that reads well. You judge whether each "
+                "step produces a checkable artifact, whether each rule has a real "
+                "enforcer, and whether every failure lands on the correct side of "
+                "fail-open vs fail-closed. You cite the artifact's own line numbers, "
+                "name the enforcer for every rule or flag it unenforced, and never "
+                "confuse a well-written rule with an enforced one.",
+                """Review `{rel}` as a PROCESS artifact - machinery that governs work, not code that ships.
+
+Judge it against these criteria, hardest first:
+
+1. VERIFIABLE ARTIFACTS - every step must produce a checkable artifact (a file that
+exists, a decidable predicate on it). A step whose completion cannot be checked from
+files alone is a hole, however good the prose.
+2. REAL ENFORCEMENT - a rule with no hook, gate, or CI step that DENIES is prose.
+For each rule: name its enforcer or flag it unenforced. A skill instructing the
+model is a suggestion, not an enforcer.
+3. FAIL-OPEN VS FAIL-CLOSED - the enforcer's own internal/transport errors fail
+open; missing or invalid registry/process STATE fails closed. Any inversion is a
+finding.
+4. LOOP CLOSURE - the writer writes state, the enforcer reads it, the enforcer
+denies while incomplete. If a step can be satisfied by a claim (a field set true
+with no artifact behind it), flag exactly how.
+5. BYPASS ACCOUNTING - who can escape the process, is the escape owner-only, is it
+counted, and can an agent reach it silently?
+6. STATE/DELTA SEPARATION - requirements are State (specs), work is Delta (code,
+plans); plans must cite specs; requirement changes must be explicit, dated
+amendments - never silent redefinition.
+7. MEMORY-FREE ROUNDS - every round must be decidable from the CURRENT artifacts
+alone; a process that relies on a reviewer or enforcer remembering an earlier round
+teaches nothing.
+8. FAST/FULL INTEGRITY - the fast path may skip ceremony but never registration;
+anything touching a contract requires the full path. A "too small to register"
+escape hatch is the hole the process exists to close.
+
+Return Markdown (omit any severity with no findings):
+
+## Verdict
+1-2 sentences: will this process actually hold, and what is the single biggest way it fails?
+
+## Findings
+Worst first:
+**[CRITICAL|HIGH|MEDIUM|LOW] title** - `line N`
+- Criterion: which of the eight above is violated
+- What: the exact gap
+- Trigger: the situation that walks through it
+- Impact: what the process fails to prevent
+- Fix: the concrete change
+
+## Unenforced rules
+Bullets: rules that live only in prose - name the enforcer each needs.
+
+## Missing artifacts
+Bullets: steps with no checkable artifact."""),
 }
 
 

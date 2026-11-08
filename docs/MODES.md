@@ -109,3 +109,27 @@ review is never thrown away. Usage accounting sums both calls.
   renders the finish_reason. Truncated-but-present output gets a truncation footnote.
 - Usage: real billed cost from the API when present, else `price_in/price_out` estimate;
   saved with every review ([STORAGE.md](STORAGE.md)).
+
+## process - Process Review
+
+Persona: rigorous senior process engineer reviewing a PROCESS ARTIFACT - a skill,
+hook, gate, registry, spec, or rule set - as machinery that must actually hold, not
+as prose that reads well. Never confuses a well-written rule with an enforced one.
+
+Judges the artifact against eight criteria, hardest first: every step produces a
+VERIFIABLE ARTIFACT (checkable from files alone); every rule has a REAL ENFORCER (a
+hook/gate/CI that DENIES - a skill instructing the model is a suggestion); the
+FAIL-OPEN vs FAIL-CLOSED split is correct (enforcer-internal/transport errors open,
+invalid process/registry state closed); the LOOP CLOSES (a claim cannot satisfy a
+step); BYPASSES are owner-only and counted; STATE/DELTA separation holds (plans cite
+specs; requirement changes are dated amendments); rounds are MEMORY-FREE (decidable
+from current artifacts alone); FAST/FULL integrity (fast path skips ceremony, never
+registration).
+
+Output: `## Verdict`, `## Findings` worst-first (`[CRITICAL|HIGH|MEDIUM|LOW]` with
+Criterion / What / Trigger / Impact / Fix), `## Unenforced rules` (name the enforcer
+each needs), `## Missing artifacts`.
+
+**Prerequisite:** none. The artifact under review is the file itself; for `.md`/`.json`
+artifacts tick "Include process artifacts" at Scan. One artifact per review unit - a
+whole process is reviewed piece by piece (skill, then hook, then registry...).

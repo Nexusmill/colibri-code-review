@@ -115,8 +115,12 @@ if not api_key():
 
 MODE_CHOICES = {"Bug Hunt": ["bug"], "Code Quality": ["quality"],
                 "Feature Ideas": ["feature"], "Spec Conformance": ["spec"],
-                "Remediation Plan": ["plan"],
+                "Remediation Plan": ["plan"], "Process Review": ["process"],
                 "All three": ["bug", "quality", "feature"]}
+
+# Process Review needs .md/.json artifacts the code scan skips; the pattern path
+# (scanner.scan(root, patterns)) bypasses CODE_EXT, so extend rather than widen it.
+PROCESS_GLOBS = [f"*{e}" for e in scanner.CODE_EXT] + ["*.md", "*.json"]
 
 
 def per_file_ceiling(tokens_in, n_modes):
@@ -209,6 +213,9 @@ c1, c2 = st.columns([5, 1])
 with c1:
     dir_in = st.text_input("Project directory",
                            value=st.session_state.get("dir", os.environ.get("COLIBRI_DIR", os.getcwd())))
+    st.session_state.include_process = st.checkbox(
+        "Include process artifacts (.md/.json)", value=st.session_state.get("include_process", False),
+        help="Also scan Markdown/JSON for Process Review (skills, specs, registries).")
 with c2:
     st.write("")
     st.write("")
@@ -218,7 +225,8 @@ with c2:
         else:
             with st.spinner("Scanning + ranking core files..."):
                 st.session_state.dir = dir_in
-                st.session_state.scan = scanner.scan(dir_in)
+                _globs = PROCESS_GLOBS if st.session_state.get("include_process") else None
+                st.session_state.scan = scanner.scan(dir_in, _globs)
                 st.session_state.manifest = store.load_manifest(dir_in)
                 st.session_state.pop("pending", None)
 
@@ -230,6 +238,11 @@ if st.session_state.get("scan"):
 
     mode_label = st.radio("Review type", list(MODE_CHOICES), horizontal=True)
     modes = MODE_CHOICES[mode_label]
+    if "process" in modes:
+        st.info("Process Review reviews PROCESS ARTIFACTS - skills, hooks, gates, "
+                "registries, specs, rule sets (docs/MODES.md). Code-shaped artifacts "
+                "(.py/.mjs/...) are already scanned; tick 'Include process artifacts' "
+                "at Scan to also pick up .md/.json artifacts.")
     if "spec" in modes:
         st.info("Spec Conformance PREREQUISITE: the feature expectations - a spec-harness "
                 "registry file (tests/harness/specs/<product>/<surface>.json) or any "
