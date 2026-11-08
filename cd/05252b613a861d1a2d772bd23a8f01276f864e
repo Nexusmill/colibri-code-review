@@ -1,0 +1,41 @@
+{
+ "type": "CLEAR",
+ "commit": "cd05252b613a861d1a2d772bd23a8f01276f864e",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261108-163527",
+ "files": {
+  "analyzer.py": {
+   "sha": "8244e8c6e722e13a53f006b79374b1a45c1e5bbd0ea60738a96df3f6d24b79ea",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261108-163522",
+   "artifact": ".adversary\\reviews\\gate_20261108-163522.md"
+  },
+  "app.py": {
+   "sha": "380941b286abe530c769f081619ef039424f13e86dc7ceba89137927c4224a38",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261108-163522",
+   "artifact": ".adversary\\reviews\\gate_20261108-163522.md"
+  },
+  "tests/test_process_mode.py": {
+   "sha": "7b510a0d5f550d6ed8f961a2a5f9fe97813405c4b05fd2611af0754cf84bd0f4",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261108-163522",
+   "artifact": ".adversary\\reviews\\gate_20261108-163522.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261108-163522.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1449, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['analyzer.py', 'app.py', 'tests/test_process_mode.py'] | prompt: gate/adversary-review@2 (langfuse) | caller: zcode\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261108-163522.md": {
+   "embedded": "6835bdf60407f56c676cb1dfb8a7a10ccc7dc8534cf09c6056b405c613e717b0",
+   "disk": "6835bdf60407f56c676cb1dfb8a7a10ccc7dc8534cf09c6056b405c613e717b0"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "7b43b67a3cc288ba20653b00e2bc629739c486e22178adec48df2a592403abde"
+}
