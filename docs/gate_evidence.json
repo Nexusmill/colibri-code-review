@@ -6057,6 +6057,14 @@
       "file-remediated": "Tools/adversary-gate/adversary_gate.py (_catalog_import_edges/_slim_review_set)",
       "finding": "The first slim-ride cut used OUT-edges (file -> what it imports) as if they were importers: a changed module pulled its DEPENDENCIES while its real importers - the coupling sites whose behavior depends on the changed API - were excluded, and the slim set was also written as the clearance set. My own hub test passed for the wrong reason (it asserted a dependency edge and named it an importer); the reviewer's MEDIUM inverted the relation, plus a LOW on silent no-import on parse/reader failure (now fails closed) and a live catch where the loud failure correctly refused to AST-parse the shell dispatchers. Also fixed en route: removed paths have no index blob - they must never enter the blob-riding set.",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); artifacts Tools/.adversary/reviews/gate_20261109-04*.md"
+    },
+    {
+      "id": "EV-371",
+      "date": "2026-11-09",
+      "commit": "Nexusmill ab3759c1 (tranche C of nexusmill/memory-resident-server)",
+      "file-remediated": "Nexusmill tools/repo_health/semantic_search_inline.py + semantic_prompt_hook.py",
+      "finding": "Two external BLOCK rounds on one staged diff caught five real defects. Round 060929: (1) the session cap reserved NO wall for the in-process fallback - a slow-but-up server would eat 16s then die at the kill clock (recall broken, the exact case the change claimed to fix); (2) transport-success-with-zero-rows never fell open (server-side store errors are silently swallowed into empty lists - LIVE for the unregistered 'general' store in E:/repo-memory/_registry.json); (3) an exhausted-budget floor could overrun the advertised budget. Round 062717: (4) the first-round fix conflated completed-but-empty sessions with stalls (the stall threshold sat BELOW the measured 4.7-4.9s healthy session, so every healthy-empty hit would print {} instead of trying recall); (5) the http path discarded kw_words in the merge, making fast-path ranking non-equivalent to the fallback it replaces. All five remediated RED-first (battery 33 -> 38 green). The docket-worthy core: the reviewer's arithmetic proved an ABSOLUTE fail-open guarantee is physically impossible under the 20s hook budget once the warm session costs 4.7-4.9s and the fallback ~13s - the landed design scopes the guarantee to fast failures (down-server probe) and labels the rest honestly (via=stall / via=http-empty), with the recoverable variants queued as an owner fork.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); artifacts Nexusmill/.adversary/reviews/gate_20261109-060929.md + gate_20261109-062717.md"
     }
   ]
 }
