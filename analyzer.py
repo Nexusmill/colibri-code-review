@@ -3,6 +3,53 @@ import os
 import time
 from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
 
+def _process_system():
+    """(owner order 2026-11-08) process mode serves its persona from Langfuse
+    (colibri/process, label production) with the committed text as the fail-open
+    floor. Never blocks a review; 10-minute in-process cache."""
+    cached = getattr(_process_system, "_cache", None)
+    if cached and time.time() - cached[0] < 600:
+        return cached[1]
+    text = None
+    try:
+        import urllib.request, base64
+        keys = {}
+        try:
+            env_path = os.environ.get("COLIBRI_LANGFUSE_ENV",
+                                      r"C:\Users\User\source\repos\3DPrinting\.env")
+            for line in open(env_path, encoding="utf-8", errors="replace"):
+                line = line.strip()
+                for k in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGFUSE_HOST"):
+                    if line.startswith(k + "="):
+                        keys[k] = line.split("=", 1)[1].strip().strip('"')
+        except OSError:
+            pass  # no .env here - the env-var fallbacks below still apply
+        pk = keys.get("LANGFUSE_PUBLIC_KEY") or os.environ.get("LANGFUSE_PUBLIC_KEY", "")
+        sk = keys.get("LANGFUSE_SECRET_KEY") or os.environ.get("LANGFUSE_SECRET_KEY", "")
+        host = keys.get("LANGFUSE_HOST") or os.environ.get("LANGFUSE_HOST", "http://localhost:3000")
+        if pk and sk:
+            from urllib.parse import urlsplit
+            u = urlsplit(host)
+            if u.scheme == "http" and u.hostname not in ("localhost", "127.0.0.1", "::1"):
+                raise RuntimeError("refusing to send Langfuse credentials over non-local HTTP")
+            req = urllib.request.Request(
+                host.rstrip("/") + "/api/public/v2/prompts/colibri/process?label=production",
+                headers={"Authorization": "Basic " + base64.b64encode(f"{pk}:{sk}".encode()).decode()})
+            with urllib.request.urlopen(req, timeout=5) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            p = d.get("prompt")
+            t2 = p.get("prompt") if isinstance(p, dict) else p
+            text = t2 if isinstance(t2, str) and t2.strip() else None
+    except Exception:
+        text = None
+    if text:
+        # cache ONLY successful remote fetches - a failed fetch serves the
+        # fallback UNCACHED so the next review retries Langfuse (gate round 2)
+        _process_system._cache = (time.time(), text)
+        return text
+    return _PROMPTS["process"][0]
+
+
 try:
     from static_context import build_static_context
 except Exception:                                      # never let a static-pass import break reviews
@@ -502,7 +549,8 @@ def review_code(code, rel_path, mode="bug", cfg=None, prior_md=None, fmt="md", s
 
         _mt = c.get("max_tokens")                          # AUTO (None/<=0) -> the model's own ceiling
         max_tokens = int(_mt) if (_mt or 0) > 0 else model_max_tokens(c["model"], c["api_base"])
-        messages = [{"role": "system", "content": _PROMPTS[mode][0]},
+        _sys = _process_system() if mode == "process" else _PROMPTS[mode][0]
+        messages = [{"role": "system", "content": _sys},
                     {"role": "user", "content": prompt}]
 
         def _call(msgs):
