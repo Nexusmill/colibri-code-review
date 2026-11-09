@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "ae62bfa3b55b815eeff79e89e268effcf060b726",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261108-175027",
+ "files": {
+  "analyzer.py": {
+   "sha": "a8e21195e39eeab9e959e85bbdbddd0038a2a18a702a7fa09fea910228f43b41",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261108-175023",
+   "artifact": ".adversary\\reviews\\gate_20261108-175023.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261108-175023.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 626, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['analyzer.py'] | prompt: gate/adversary-review@2 (langfuse) | caller: zcode\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261108-174238.md",
+  "outcomes": {
+   "fixed": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261108-175023.md": {
+   "embedded": "0e4aa0bd564cd337ebffecfdf0a028199b53f08d18018bbaff2ffa769013c9e6",
+   "disk": "0e4aa0bd564cd337ebffecfdf0a028199b53f08d18018bbaff2ffa769013c9e6"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "425245ea8eb6bd51289591155eab24bf39d52045621f9a9f9090d183c503be3c"
+}
