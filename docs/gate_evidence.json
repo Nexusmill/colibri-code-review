@@ -6049,6 +6049,14 @@
       "file-remediated": "health-service/src/config.rs (MemoryServer::port_or_default) + manifest row + spec amendment",
       "finding": "gate 20261109-023646 MEDIUM (tier-2 review of the tranche-B diff): port_or_default read REPO_MEMORY_HTTP_PORT from the healthsvc process's OWN env while the documented live source is the SERVER task's env - cross-process env is not shared, so a task-only port would false-RED the memory-server row forever and loop the daemon's auto-heal (task start on every cooldown, bind budget always exhausts). CONFIRMED against bytes; fixed RED-first: port resolves TOML explicit > bootstrap 8765 with NO env read; a non-default server port is pinned in the live TOML (plan D1's installer writes the key when it installs a non-default task); test memory_server_port_resolves_toml_then_bootstrap_only pins env-ignoring under a set env; health-service docs/remediation_manifest.json row in the same commit.",
       "source": "adversary gate automatic review, health-service tranche B of nexusmill/memory-resident-server"
+    },
+    {
+      "id": "EV-370",
+      "date": "2026-11-09",
+      "commit": "Tools 7bcf0cc (slim catalog ride, item nexusmill/gate-review-context-slim)",
+      "file-remediated": "Tools/adversary-gate/adversary_gate.py (_catalog_import_edges/_slim_review_set)",
+      "finding": "The first slim-ride cut used OUT-edges (file -> what it imports) as if they were importers: a changed module pulled its DEPENDENCIES while its real importers - the coupling sites whose behavior depends on the changed API - were excluded, and the slim set was also written as the clearance set. My own hub test passed for the wrong reason (it asserted a dependency edge and named it an importer); the reviewer's MEDIUM inverted the relation, plus a LOW on silent no-import on parse/reader failure (now fails closed) and a live catch where the loud failure correctly refused to AST-parse the shell dispatchers. Also fixed en route: removed paths have no index blob - they must never enter the blob-riding set.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); artifacts Tools/.adversary/reviews/gate_20261109-04*.md"
     }
   ]
 }
