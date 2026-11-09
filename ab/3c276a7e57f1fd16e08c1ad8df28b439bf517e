@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "ab3c276a7e57f1fd16e08c1ad8df28b439bf517e",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261108-212235",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "1d4ed18f73a183c2ef685fc71bb42a2658e3235473a7f2cec624b4240efe95ca",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "WARN",
+   "when": "20261108-212131",
+   "artifact": ".adversary\\reviews\\gate_20261108-212131.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261108-212131.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 4074, 'cached_tokens': 0, 'cost': 0} | scrubbed: 2 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@2 (langfuse) | caller: zcode\r\n\r\nLOW docs/gate_evidence.json `_doc` / whole-file re-serialization `  \"_doc\": \"GATE EVIDENCE DOCKET (machine-readable; human view GATE_EVIDENCE_DOCKET.md).` \u2014 the staged file is rewritten from the recorded one-space indentation (the removed side uses `- \"_doc\": \"GATE EVIDENCE DOCKET ...`) to two-space indentation, and the docket's own settled convention for this file is the opposite: `file reserialized to the file's own convention (indent=1, CRLF, no BOM) -> 37-line diff -> CLEAR gate_20260928-020650 -> commit 84cf3e1.` plus `gate_evidence.json re-serialized at indent=1/CRLF so the staged diff collapsed to 17 lines.` (EV-158 / EV-230 rows). The trigger is simply committing this change: the intended append of the EV-355..EV-368 rows lands as a full-file replacement of all ~6038 lines instead of a small localized diff, so the staged review payload for this code-class (.json) file balloons by two orders of magnitude and the governance file no longer matches the encoding/indentation convention its own docket records as the file's contract; no row content, id, or field is wrong, so the impact is limited to diff reviewability and the recorded per-file formatting convention.\r\n\r\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261108-212131.md": {
+   "embedded": "e0a723eb6e57b2f4773d2f52d164cc96d98ae237a87dee57344300e42314abc6",
+   "disk": "e0a723eb6e57b2f4773d2f52d164cc96d98ae237a87dee57344300e42314abc6"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "fb80823e393f9b0276a411434223fcb86c412e36f6c0ecaa9674aa433693fa6e"
+}
