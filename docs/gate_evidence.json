@@ -6081,6 +6081,43 @@
       "file-remediated": "work/tests/invariants/* (25 GENERATED scaffolds + conftest.py) + nexusmill/first-contract-rows/state.json",
       "finding": "Three BLOCK rounds plus the largest agent-caught scaffold defect set to date. Round 071951 (2 MEDIUM, the handoff blocker): hypothesis strategies generated inputs that broke their own unconditional assertions on both sides of the substance invariant. Round 072531 (1 MEDIUM): the shape fix dropped the per-command timestamps the same change's VERIFY_ARTIFACT contract row requires - the staged change contradicted itself. Round 3 (1 MEDIUM): the recorded proving command carried an inline annotation, breaking verbatim re-runnability. Agent-caught before any run (the suite had NEVER been executable): tests import conftest but the helper shipped as test_helper.py (21 files, ImportError at collection); GATE resolved to tests/work/gate (parents[1] plus a phantom work segment); the hook DENIES with exit 0 so every returncode assert was always-false on deny and vacuous on allow (fixed with a decision() payload parser); the helper set WORK_ROOT while the gate reads WORK_GATE_ROOT (every hook test silently ran against the REAL repo's registry - deny tests passing for the wrong reason); the pointer helper computed name-slug+backslash-hash while the gate computes full-path-slug+forward-slash-hash (no test pointer was ever findable); write_item wrote top-level spec.path while the gate reads steps.spec.artifact; --verify fixtures used a pre-schema state shape; positional @given binds TRAILING parameters so candidate fell through to pytest as a missing fixture; reg_active_t2 unlinked a pbi the helper never created; registry tests were cwd-dependent. Also surfaced: the gate's substance measure counts UTF-16 code units (astral chars count 2x, allow-side only) - a code-point approximation assert failed on a Linear-B falsifying example; recorded for a future contract row rather than silently absorbed.",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); artifacts work/.adversary/reviews/gate_20261109-071951.md + gate_20261109-072531.md + successor; agent verification per colibri-review Phase D (RED ladder: 21 collection errors -> 13F/8P module-not-found -> 11F deny-blind -> 24 passed, reproduced twice)"
+    },
+    {
+      "id": "EV-374-GITDO-MSGFILE",
+      "date": "2026-11-09",
+      "repo": "Nexusmill",
+      "layer": "gate-review BLOCK (round 20261109-075325 on the GIT_DO_MSG_FILE feature commit)",
+      "caught": "An EMPTY GIT_DO_MSG_FILE file fell through to the generic 'chore: update' label - the exact misattribution class the per-lane message path exists to kill; and UnicodeDecodeError (a ValueError, not an OSError) crashed past the refusal on a UTF-16 message file (PowerShell > redirect default).",
+      "severity": "MEDIUM x2 (both in the mislabel/crash classes the feature was built to prevent)",
+      "author_initially": "Accepted both immediately.",
+      "resolution": "Both remediated with refusal paths + live probes (empty -> REFUSED, UTF-16 -> REFUSED, no traceback); commit landed a7f380f7 gate CLEAR, self-hosting its own message via GIT_DO_MSG_FILE while another lane concurrently held the legacy shared slot.",
+      "refs": [
+        "Nexusmill a7f380f7",
+        ".adversary/reviews/gate_20261109-075325.md"
+      ]
+    },
+    {
+      "id": "EV-375-MCP-REAPER-ARC",
+      "date": "2026-11-09",
+      "repo": "Nexusmill",
+      "layer": "gate-review BLOCK (SEVEN rounds, 20261109-072844 -> 083406, on mcp_reaper.py - a process killer)",
+      "caught": "16 remediated findings across 6 rounds: dead self-protection rail (self_pid=None hard-coded at the only production call site); protected check on the matched descendant instead of the tree actually killed (enumeration-order-dependent); _subtree unbounded recursion on parent-PID cycles; orphan walk could name a user terminal/explorer as the taskkill /T top (two variants: climb-past and resurrection-above); bare-word identity markers claimed pytest/npx test processes into the kill budget; duplicate min-age measured from wrapper age instead of newest server age; ISO 7-digit-fraction timestamps silently degraded to epoch 0.0 (defeating min-age); live protected hosts (code.exe, healthsvc.exe) walked past into orphan kills (the never_kill host rail was dead code); PID-reuse TOCTOU on the taskkill target; unknown-age read as infinitely old instead of protected; live user-session chains killed as orphans AND as fleet instances (ZCode embedded-terminal-under-ZCode.exe is a real topology); a raising taskkill escaped and would terminate --loop. OPEN (round 7, 20261109-083406, 2 MEDIUM): _print_human KeyErrors on the loop-fallback report's empty totals; the orphan branch has no age floor so a fresh server with a dead launcher is reaped immediately.",
+      "severity": "HIGH (multiple desktop-destroying / live-session-killing classes in a tool whose only job is safe killing)",
+      "author_initially": "Zero rebuttals - all 16 accepted and remediated RED-first on the spot (battery 14 -> 32).",
+      "resolution": "Reaper is live-proven (25 trees / 1,425.9 MB freed, idempotent second pass) but UNCOMMITTED pending the two round-7 fixes; owner handed the continue/OVERRIDE/park decision. Strongest arc evidence yet that fresh adversarial eyes on a KILLER tool find real edge classes every round - findings moved from design bugs to bugs-in-remediation-code by round 5.",
+      "refs": [
+        "Nexusmill tools/repo_health/mcp_reaper.py (uncommitted)",
+        ".adversary/reviews/gate_20261109-{072844,075924,080705,081159,081850,082707,083406}.md",
+        "junk/commit_msgs/reaper-20261109.txt (full arc in the commit message)"
+      ]
+    },
+    {
+      "id": "EV-376-D1-INSTALLER",
+      "date": "2026-11-09",
+      "commit": "repo-memory 9bc8423 (D1 installer, tranche D1)",
+      "file-remediated": "repo-memory scripts/install_task.py (new, 232 lines)",
+      "finding": "Three BLOCK rounds (8 findings, all fixed) on a 232-line installer - the small-diff gate is not decorative. Round 1: schtasks /Run rc discarded (false STARTED/DONE on a failed start); docstring promised any-user logon while the trigger was per-user (the daemon-proven shape - doc fixed, not behavior); run_cmd captured stderr then promised it in the error message without printing it. Round 2: HIGH - ET.register_namespace alone does NOT qualify elements, so the generated task XML carried no task-definition xmlns and Task Scheduler would have REJECTED the registration (the dry-run looked fine; caught pre-run); MEDIUM - the SID resolved inside the ELEVATED process may be a different admin account (SID now a required --run argument resolved by --plan in the USER'S session). Round 3: docstring omitted --sid (self-contradicting contract); the --plan one-liner broke on paths with spaces and on relative __file__ plus ShellExecute's System32 cwd (absolute resolve + embedded quoting); unguarded report-file writes could crash every exit path (save_report try/except).",
+      "source": "paid ladder (tier1 @preset/gate-kimi-k3-1-pro + tier2 @preset/gate-minimax-m3-1-flash on gate/adversary-review@3); artifacts repo-memory/.adversary/reviews/gate_20261109-0910*.md + gate_20261109-0913*.md + gate_20261109-091819.md"
     }
   ]
 }
