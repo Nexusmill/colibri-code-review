@@ -6041,6 +6041,14 @@
       "file-remediated": "Tools/adversary-gate/adversary_gate.py + spec_scaffold.py + tests",
       "finding": "Gate Spec-Conformance Layer build rounds: 1 WARN + 6 BLOCK review rounds, every finding real and fixed - rendered-bytes sha binding; MAX_FILE_BYTES catalog cap (the 3 silent commit refusals misdiagnosed first as the streaming defect); REMAINDER subparser cannot capture leading options; mixed-shape contract merge; intra-draft id collisions; partial-apply ordering; toplevel slug resolve; dropped-row content binding; verdict-classifier would have killed the batch lane; verdict-suffix strip for --local; vacuous estimate assertion (fixture temp-dir name injected the asserted token into stdout).",
       "source": "adversary-gate paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); artifacts Tools/.adversary/reviews/gate_20261109-000933.md .. gate_20261109-01*.md"
+    },
+    {
+      "id": "EV-370-MS-ENV-FALSE-SOURCE",
+      "date": "2026-11-09",
+      "commit": "health-service 1306d87",
+      "file-remediated": "health-service/src/config.rs (MemoryServer::port_or_default) + manifest row + spec amendment",
+      "finding": "gate 20261109-023646 MEDIUM (tier-2 review of the tranche-B diff): port_or_default read REPO_MEMORY_HTTP_PORT from the healthsvc process's OWN env while the documented live source is the SERVER task's env - cross-process env is not shared, so a task-only port would false-RED the memory-server row forever and loop the daemon's auto-heal (task start on every cooldown, bind budget always exhausts). CONFIRMED against bytes; fixed RED-first: port resolves TOML explicit > bootstrap 8765 with NO env read; a non-default server port is pinned in the live TOML (plan D1's installer writes the key when it installs a non-default task); test memory_server_port_resolves_toml_then_bootstrap_only pins env-ignoring under a set env; health-service docs/remediation_manifest.json row in the same commit.",
+      "source": "adversary gate automatic review, health-service tranche B of nexusmill/memory-resident-server"
     }
   ]
 }
