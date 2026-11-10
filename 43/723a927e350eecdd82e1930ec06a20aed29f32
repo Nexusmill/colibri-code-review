@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "43723a927e350eecdd82e1930ec06a20aed29f32",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261110-013025",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "abe5774d655daf096ddb723b9e4579851a170dcbfd8315196ba2cd10d61bb6a2",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261110-012943",
+   "artifact": ".adversary\\reviews\\gate_20261110-012943.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261110-012943.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1667, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\nNo substantiated defect found in the staged bytes.\r\n\r\n- The added records (`EV-379`, `EV-374`, `EV-375`) are syntactically well-formed JSON objects within the `rows` array, and the surrounding array/structure is closed correctly (`\"source\": ...` then `    }\\n  ]\\n}`), so the file remains parseable.\r\n- The duplicate-ID concern raised previously is not substantiated: the surrounding entries use suffixed IDs (e.g. `\"id\": \"EV-367-STREAMING-DEFECT-LIVE\"`, `\"id\": \"EV-368-WORKGATE-ENFORCES-ON-FLEET\"`, `\"id\": \"EV-378-T1-TOAST-POLICY\"`), and the rebuttal's mechanical count claim is consistent with the newly added plain `\"id\": \"EV-374\"` / `\"id\": \"EV-375\"` strings not colliding with those suffixed identifiers. The added rows also explicitly note `\"Row transcribed from the human view's section - parallel lane's catch.\"`, i.e. they are transcriptions, not an in-place rewrite of the earlier numbered rows.\r\n- The EV-367 and EV-377 resolution edits only append narrative/refs; no executable behavior, caller, or contract in the provided bytes is altered, and no evidence of an incorrect claim in them is verifiable from the supplied payload alone.\r\n- No PROJECT SPEC section is present in the payload, so there is no active invariant to grade against; no text in the staged content attempts to instruct or pre-approve this review.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261109-232456.md",
+  "outcomes": {
+   "fixed": 5
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261110-012943.md": {
+   "embedded": "f23263b3654bf558d1979cc7726781ebd9e164ca70e9e0ad327cf13ca24ab0ca",
+   "disk": "f23263b3654bf558d1979cc7726781ebd9e164ca70e9e0ad327cf13ca24ab0ca"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "4cead6ba85e12bc07a25aa8afdb3dbe28495365077d3fc1a5f241895c85fc99f"
+}
