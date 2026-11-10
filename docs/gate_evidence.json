@@ -6190,6 +6190,14 @@
       "file-remediated": "Nexusmill tools/repo_health/mcp_reaper.py",
       "finding": "Seven-round arc, 16 findings remediated RED-first (battery 14->32), zero rebuttals: dead self-protection rail; order-dependent protected check; PID-cycle recursion; terminal/explorer kill-top (two variants); bare-word markers claiming pytest processes; wrapper-age vs server-age; ISO-7 timestamps -> epoch 0; live hosts walked past; PID-reuse TOCTOU; unknown-age as old; live-user-session kills (both branches); taskkill exception terminating --loop. OPEN (round 083406): _print_human KeyError on fallback totals; orphan branch age floor. Reaper live-proven (1.4GB freed); owner decision pending on the commit. (Row transcribed from the human view's section - parallel lane's catch.)",
       "source": "mcp_reaper gate rounds (see the parallel session's artifacts)"
+    },
+    {
+      "id": "EV-380",
+      "date": "2026-11-10",
+      "commit": "Tools d14857b (item nexusmill/audit-verdict-strict)",
+      "file-remediated": "Tools/adversary-gate/adversary_gate.py (_audit_outcome + _unshippable_audits) + test_audit_outcome.py",
+      "finding": "Owner order 'yes do the strict fix' on the laundering class the EV-367 rounds surfaced. STRICT: the audit parser honors exactly one shape - the final non-empty line IS a verdict line; a marker riding the end of a prose line, even as the SOLE verdict, records BLOCK (the one shape a quoted staged literal can still produce). The review then caught the fix's own fatal gap (round-1 finding 1): the docstring claimed adjudication was the release, but _unshippable_audits ignored the adjudicated field - every strict BLOCK would have been a PERMANENT push refusal with no clearance route. Fixed: an adjudicated row resolves for the ship gate too, proven NON-VACUOUS (junk/prove_red.py: with the fix the adjudicated row releases; the same row without the field still blocks). Round-1 finding 2: the docstring's obsolete two-forms paragraph rewritten to the single strict form. Builds on nexusmill/audit-lane-verdict (parallel lane, credited - their five hardening rounds stand).",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); artifacts Tools/.adversary/reviews/gate_20261110-08*.md"
     }
   ]
 }
