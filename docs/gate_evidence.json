@@ -6137,6 +6137,24 @@
         "work .adversary/reviews/gate_20261109-1208{16,20}.md (the live proof artifacts)",
         "Tools .adversary/reviews/gate_20261109-{114316,115043}.md (the fix's own review rounds; 115043 = the double-prefix catch)"
       ]
+    },
+    {
+      "id": "EV-377",
+      "date": "2026-11-10",
+      "repo": "work + Tools + Nexusmill (the audit-drain evidence ledger in each)",
+      "layer": "batch audit lane (post-hoc sampled tier-1 audits) - evidence-ledger integrity",
+      "caught": "The standing commit-time warning 'N sampled tier-1 audit(s) returned BLOCK on landed commits' had fired on every work-repo gate run for two days (5, then 6; 1 in Tools; 2 in Nexusmill - the 2026-11-05 triage's unadjudicated tail). Triage 2026-11-10 (handoff 5.1.6 + owner 'yes please continue'): 9 unadjudicated BLOCK rows; 8 were FALSE against their own evidence artifacts, 1 real-but-moot. Mechanism, mechanically reproduced with the current gate code on each row's own artifact: (a) 7x the audit model rendered VERDICT: WARN with LOW-only findings, but _warn_proven_low collapsed WARN->BLOCK because _parse_findings counts ANY paragraph carrying a severity WORD as a finding of that severity - audit prose routinely NEGATES or MENTIONS severities ('Nothing in the change reaches MEDIUM', 'No MEDIUM-or-higher defect survives checking', 'I do not assert this as a definite MEDIUM'), so free-form analytical audit texts systematically defeat the LOW proof (the G-E owner rule 2026-10-08 was designed for the commit gate's structured finding blocks); (b) 1x the model placed 'VERDICT: CLEAR' INLINE at the end of a prose line - _review_outcome requires the verdict as its own final line, returned 'incomplete', and the row write coerced to BLOCK (fail-closed by design; the CLEAR intent is legible in the artifact tail); (c) 1x a REAL catch (clamp(nan) returns nan unchanged, violating its docstring - tier-1 had CLEARed the change at commit time and the batch audit contradicted it on a real edge, the lane working as designed) but gate_test_subject.py NEVER LANDED in Tools history (a 2026-11-06 scratch staging whose commit never happened; the audited tree e9b6734d exists only as the queue snapshot), so verified-stale/moot against the current source (G35).",
+      "severity": "MEDIUM (evidence-ledger integrity: 8 of 9 standing BLOCK rows were false labels; the warning burned owner/agent attention for two days; the same parser artifact will flip future audit WARNs to BLOCK whenever audit prose mentions a severity word)",
+      "author_initially": "n/a - surfaced by the standing-warning triage; no prior session disputed the rows (the 2026-11-05 triage had already flagged the refresh.py pair as prior-session backlog).",
+      "resolution": "All 9 rows adjudicated IN PLACE (rows never deleted; .bak-20261110 backups beside each ledger; every adjudicated block carries status + per-row evidence + the mechanically extracted prose mentions + this docket ref). The warning counter (adversary_gate.py:3728 skips rows with an adjudicated record) verified 0 warnings on fresh gate checks in work, Tools and Nexusmill. NO gate code changed this tranche. OPEN DESIGN QUESTION for the owner (non-blocking): the audit drain reuses the commit gate's _warn_proven_low strictness on free-form audit prose, so false BLOCKs will recur; options: (a) audit-lane-specific verdict handling (trust the audit's own tail verdict; structured finding blocks not required for the drain), (b) teach _parse_findings to skip negated/mentioned severities (shared authority with the commit gate - F8/F17 divergence class), (c) accept the strictness and keep adjudicating by hand.",
+      "refs": [
+        "work/.adversary/audit_findings.jsonl (+ .bak-20261110); Tools + Nexusmill twins",
+        "work artifacts: audit_20261108-{161026,163624,174307,205907,231953}.md + audit_20261109-044206-a566c6efc1.md",
+        "Tools: audit_20261106-120623-e9b6734dc3.md (real NaN catch) + gate_20261106-120534.md (the tier-1 CLEAR it contradicted)",
+        "Nexusmill: audit_20261104-081749/081935 rows (refresh.py WARN pair)",
+        "probes: Nexusmill junk/ev377_{triage,mech,adjudicate}_20261110.py",
+        "gate code: adversary_gate.py:3728 (counter), cmd_audit_drain (outcome derivation + G-E collapse)"
+      ]
     }
   ]
 }
