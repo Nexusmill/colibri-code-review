@@ -6155,6 +6155,14 @@
         "probes: Nexusmill junk/ev377_{triage,mech,adjudicate}_20261110.py",
         "gate code: adversary_gate.py:3728 (counter), cmd_audit_drain (outcome derivation + G-E collapse)"
       ]
+    },
+    {
+      "id": "EV-378-T1-TOAST-POLICY",
+      "date": "2026-11-09",
+      "commit": "health-service d1826c8 (T1 toast policy hardening, nexusmill/health-alert-interface)",
+      "file-remediated": "health-service src/daemon.rs + src/config.rs + src/toast.rs",
+      "finding": "FIVE BLOCK rounds on one tranche (16 findings total, every one real, every one fixed RED-first) - the deepest single-diff arc the gate has run at health-service. R1: promotion path ignored mute/exclusion; stale PassState for vanished checks; pending DOWN promoted post-restart without streak/grace. R2: the promotion was a second dispatcher outside the state machine (promoted DOWN never marked the episode -> re-toast every cooldown; its recovery lost; green promotion announced unannounced episodes) + history never written. R3: episode flags set at PLAN time (a failed send burned the episode); deferred recovery dropped after the planner's green reset; duplicate DOWN in one pass (stale toast_ts promoted a consumed deferral); history direction sniffed from free-form titles. R4: muted check never closed its announced episode (permanent post-unmute silence); streak not CONSECUTIVE (green didn't reset it); save_muted shipped dead (cut to T2). R5: promotion ignored the enabled=false kill switch (phantom dispatch effects - toast::send no-ops Ok under it); a green blip swallowed the next outage's DOWN. ARCHITECTURAL LESSON now in the code: episode flags are DISPATCH-TIME state with one writer class (apply_dispatch_effect), the streak is strictly consecutive (green zeroes it), and saw_green discriminates ongoing vs flapped episodes. Battery 178->187 all green; my own tests also caught two remediation bugs before the reviewer did.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); artifacts health-service/.adversary/reviews/gate_20261109-2*.md"
     }
   ]
 }
