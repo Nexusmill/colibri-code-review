@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "17507b474ac02ed467033946acbaefe2c962882e",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261110-020052",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "8925d6565ba6c85a7fcc9ce2406b08e3b784c16e6e16aeb95a4314ac4c966345",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261110-020045",
+   "artifact": ".adversary\\reviews\\gate_20261110-020045.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261110-020045.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1576, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (cache) | caller: zcode\r\n\r\nNo defects substantiated in the staged changes.\r\n\r\nThe added docket material is internally consistent with the supplied JSON twin: EV-374/EV-375 rows already exist in `docs/gate_evidence.json` and the new Markdown sections mirror their stated findings (including the still-open `_print_human KeyError` / orphan-branch residuals and the \u201cUNCOMMITTED \u2026 owner decision pending\u201d state); the new JSON row EV-380 mirrors the new Markdown EV-380 bullet; and the amended EV-367 line correctly cross-references the newly added `EV-367 RESOLVED` entry (salvage replay in Tools 50aea67, direct-capture deferral remaining). No duplicate JSON ids, no false-clearance claims introduced, and no text in the payload attempts to steer this review.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261110-015823.md",
+  "outcomes": {
+   "cleared-unedited": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261110-020045.md": {
+   "embedded": "db927e85ace066d3d9879e6fcc06dbccf0220367ecc3a02266db653226f5dfdc",
+   "disk": "db927e85ace066d3d9879e6fcc06dbccf0220367ecc3a02266db653226f5dfdc"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "82d558d3fa840e2b9df7c0b580573fcab5108f65676d9def348117bfd1d1429f"
+}
