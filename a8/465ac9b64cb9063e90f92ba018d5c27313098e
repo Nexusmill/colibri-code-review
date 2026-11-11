@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "a8465ac9b64cb9063e90f92ba018d5c27313098e",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261111-120237",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "cfb2ef6e7edfd45d2f9fc7783cb2609d9c69ad6d9b4ba82f06462899cc181975",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261111-120234",
+   "artifact": ".adversary\\reviews\\gate_20261111-120234.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261111-120234.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 597, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\nNo substantive defects found in the staged `docs/gate_evidence.json` change. The added entries are syntactically valid JSON, consistent with the surrounding structure, and their claims are scoped to external repositories/artifacts not present in the provided bytes, so they cannot be independently refuted here. The placement of `EV-387` at the head of `entries` differs from the append-order of the neighboring rows but is not a stated invariant violation.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261111-120054.md",
+  "outcomes": {
+   "fixed": 3
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261111-120234.md": {
+   "embedded": "d9d94e2a855f4399b020432cfa68345266ff55555f7151f23d6d987b742a0916",
+   "disk": "d9d94e2a855f4399b020432cfa68345266ff55555f7151f23d6d987b742a0916"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "2bf99e4804807e2a87e756dd12a436eb92d9f191b0725efcc7787e3d29321831"
+}
