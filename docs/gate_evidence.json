@@ -6208,7 +6208,7 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); artifacts Tools/.adversary/reviews/gate_20261110-08*.md"
     },
     {
-      "id": "EV-381",
+      "id": "EV-400",
       "date": "2026-11-10",
       "commit": "Nexusmill + fleet (helper transplant tranche; UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet _git_do.py (delegation seam) + tools/git_do_only.py (expand_paths)",
@@ -6216,7 +6216,7 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T1 (5/5 post-fix)"
     },
     {
-      "id": "EV-382",
+      "id": "EV-401",
       "date": "2026-11-10",
       "commit": "Nexusmill + fleet (helper transplant tranche; UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (post-commit shared-index refresh)",
@@ -6224,7 +6224,7 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T2 (5/5 post-fix)"
     },
     {
-      "id": "EV-383",
+      "id": "EV-402",
       "date": "2026-11-10",
       "commit": "Nexusmill + fleet (helper transplant tranche; UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (--msg-file handling)",
@@ -6232,7 +6232,7 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T3 (5/5 post-fix)"
     },
     {
-      "id": "EV-384",
+      "id": "EV-403",
       "date": "2026-11-10",
       "commit": "Nexusmill + fleet (helper transplant tranche; UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet _git_do.py (run() + _finish stdout)",
@@ -6240,15 +6240,15 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T4 (5/5 post-fix)"
     },
     {
-      "id": "EV-385",
+      "id": "EV-404",
       "date": "2026-11-10",
       "commit": "Nexusmill + fleet (helper transplant tranche; UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (integrity-failure branch)",
-      "finding": "Fleet round gate_20261110-232256 finding 5 (MEDIUM, CONFIRMED): a parent/tree integrity mismatch was REPORTED and exited 1 but never repaired - our tree-built-from-old-base commit silently reverts the parallel lane's landed content. FINAL REMEDIATION (after two adversarial rounds on the fix itself, both CONFIRMED, rows EV-386/387 and the gate_20261111-002824 rounds): the branch now calls repair_integrity() - soft reset to the parallel commit (HEAD moves, worktree untouched), THEIR changed files refreshed to the new HEAD's blobs via --cacheinfo (never worktree bytes), independent staged blobs left alone loudly, OUR files re-staged under the ownership guard, REPAIR UNAVAILABLE (honest refusal) when no parent exists, and the branch exits 1 either way - a rolled-back run is never a success. Evolution: gate_20261110-234628 caught the first cut leaving phantom index entries and a sibling-clobbering re-stage; gate_20261111-000733 caught the dead `fail` flag exiting 0 after a rollback (the first row text said 'fail stays true' - dead code, see EV-386). Honest boundary: the race window is milliseconds by construction - T5/T10 prove the repair on constructed bad commits; reachability is inspection-verified.",
+      "finding": "Fleet round gate_20261110-232256 finding 5 (MEDIUM, CONFIRMED): a parent/tree integrity mismatch was REPORTED and exited 1 but never repaired - our tree-built-from-old-base commit silently reverts the parallel lane's landed content. FINAL REMEDIATION (after two adversarial rounds on the fix itself, both CONFIRMED, rows EV-405/406 and the gate_20261111-002824 rounds): the branch now calls repair_integrity() - soft reset to the parallel commit (HEAD moves, worktree untouched), THEIR changed files refreshed to the new HEAD's blobs via --cacheinfo (never worktree bytes), independent staged blobs left alone loudly, OUR files re-staged under the ownership guard, REPAIR UNAVAILABLE (honest refusal) when no parent exists, and the branch exits 1 either way - a rolled-back run is never a success. Evolution: gate_20261110-234628 caught the first cut leaving phantom index entries and a sibling-clobbering re-stage; gate_20261111-000733 caught the dead `fail` flag exiting 0 after a rollback (the first row text said 'fail stays true' - dead code, see EV-405). Honest boundary: the race window is milliseconds by construction - T5/T10 prove the repair on constructed bad commits; reachability is inspection-verified.",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T5 (5/5 post-fix)"
     },
     {
-      "id": "EV-386",
+      "id": "EV-405",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (integrity-branch exit code)",
@@ -6256,15 +6256,15 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py 7/7"
     },
     {
-      "id": "EV-387",
+      "id": "EV-406",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (shared-index refresh discriminator)",
-      "finding": "Docket round gate_20261111-000733 finding 2 (MEDIUM, CONFIRMED): the first EV-382 cut skipped ANY index blob differing from the committed one, which misclassifies the COMMON case - a tracked file edited in the worktree but never staged leaves the index at the base blob, so the refresh skipped it and left a staged REVERSAL of the just-landed commit that the next plain commit would silently replay. Fixed with repair_integrity's own three-way discriminator: index == HEAD blob -> nothing; index == base blob -> refresh to HEAD; index == neither -> genuine sibling staged intent, left alone loudly. RED-first: T7 (idx held the base blob pre-fix; consistent with HEAD post-fix); T2 (genuine sibling case) still passes.",
+      "finding": "Docket round gate_20261111-000733 finding 2 (MEDIUM, CONFIRMED): the first EV-401 cut skipped ANY index blob differing from the committed one, which misclassifies the COMMON case - a tracked file edited in the worktree but never staged leaves the index at the base blob, so the refresh skipped it and left a staged REVERSAL of the just-landed commit that the next plain commit would silently replay. Fixed with repair_integrity's own three-way discriminator: index == HEAD blob -> nothing; index == base blob -> refresh to HEAD; index == neither -> genuine sibling staged intent, left alone loudly. RED-first: T7 (idx held the base blob pre-fix; consistent with HEAD post-fix); T2 (genuine sibling case) still passes.",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T7 + T2 (7/7)"
     },
     {
-      "id": "EV-388",
+      "id": "EV-407",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (_actual_parent)",
@@ -6272,7 +6272,7 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T8 (12/12)"
     },
     {
-      "id": "EV-389",
+      "id": "EV-408",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (repair_integrity None-parent guard)",
@@ -6280,7 +6280,7 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T9 (12/12)"
     },
     {
-      "id": "EV-390",
+      "id": "EV-409",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (_stage_head_blob + repair refresh)",
@@ -6288,7 +6288,7 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T10 (12/12)"
     },
     {
-      "id": "EV-391",
+      "id": "EV-410",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (reconcile_shared_index on the success path)",
@@ -6296,15 +6296,15 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T11 (12/12)"
     },
     {
-      "id": "EV-392",
+      "id": "EV-411",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet _git_do.py (delegation seam --msg-file parity)",
-      "finding": "Round gate_20261111-002824 finding 5 (MEDIUM, CONFIRMED): the delegation seam ALWAYS passed --msg-file, but with GIT_DO_MSG_FILE unset the driver treats an explicit flag as authoritative (EV-383) - so the legacy fallback that succeeds on the direct path was a false rc=2 REFUSAL on the delegated path (same commit, two answers). Fixed: the seam forwards --msg-file only when the env var was set; the driver's default slot keeps the fallback. T12 (delegated commit succeeds with the default label).",
+      "finding": "Round gate_20261111-002824 finding 5 (MEDIUM, CONFIRMED): the delegation seam ALWAYS passed --msg-file, but with GIT_DO_MSG_FILE unset the driver treats an explicit flag as authoritative (EV-402) - so the legacy fallback that succeeds on the direct path was a false rc=2 REFUSAL on the delegated path (same commit, two answers). Fixed: the seam forwards --msg-file only when the env var was set; the driver's default slot keeps the fallback. T12 (delegated commit succeeds with the default label).",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T12 (12/12)"
     },
     {
-      "id": "EV-393",
+      "id": "EV-412",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (verify_and_repair - the captured-commit redesign)",
@@ -6312,7 +6312,7 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T13 (15/15)"
     },
     {
-      "id": "EV-394",
+      "id": "EV-413",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (reconcile_shared_index deletion branch)",
@@ -6320,7 +6320,7 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T14 (15/15)"
     },
     {
-      "id": "EV-395",
+      "id": "EV-414",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (repair_integrity deletion branch)",
@@ -6328,15 +6328,15 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T15 (15/15)"
     },
     {
-      "id": "EV-396",
+      "id": "EV-415",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (find_ours - tree+parent identity)",
-      "finding": "Round gate_20261111-020645 finding 1 (MEDIUM, CONFIRMED): `ours` was captured by a bare `rev-parse HEAD` right after commit - a sibling landing in that sub-millisecond window made `ours` THEIR sha, and the repair then reset to THEIR parent and deleted THEIR commit (the displaced log was empty too: `ours..HEAD` was empty when HEAD==ours). Fixed twice: first tree-match (the battery itself then caught the residual - an EMPTY sibling commit shares its parent's tree, so tree-only matching still grabbed the sibling); final form find_ours() matches tree AND parent (branch-unique: a parent has exactly one first child on the branch), with T16 pinning the tree-only ambiguity so the regression is measurable.",
+      "finding": "Round gate_20261111-020645 finding 1 (MEDIUM, CONFIRMED): `ours` was captured by a bare `rev-parse HEAD` right after commit - a sibling landing in that sub-millisecond window made `ours` THEIR sha, and the repair then reset to THEIR parent and deleted THEIR commit (the displaced log was empty too: `ours..HEAD` was empty when HEAD==ours). Fixed twice: first tree-match (the battery itself then caught the residual - an EMPTY sibling commit shares its parent's tree, so tree-only matching still grabbed the sibling); final form find_ours() matches tree AND parent [SUPERSEDED by EV-419/EV-426: branch-unique first-child does not imply the match is OURS - the predicate could only match an already-correct commit; the FINAL form is identity by MARKER], with T16 pinning the tree-only ambiguity so the regression is measurable.",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3) + an agent-caught catch (battery T16 first draft); battery junk/test_git_do_round_20261110.py T16 (17/17)"
     },
     {
-      "id": "EV-397",
+      "id": "EV-416",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (removal branch: update-index --force-remove)",
@@ -6344,20 +6344,116 @@
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T14 (17/17)"
     },
     {
-      "id": "EV-398",
+      "id": "EV-417",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (removal path literalism)",
-      "finding": "Round gate_20261111-020645 finding 3 (MEDIUM, path-dependent): `git rm --cached -- <f>` treats <f> as a GLOB pathspec, so a legal bracket-named file (data[1].py) would also remove a sibling's staged entry for data1.py - the literal-pathspec class EV-381 already killed on the staging side, alive again on the removal side. Fixed by the same change as EV-397: update-index takes LITERAL paths by contract.",
+      "finding": "Round gate_20261111-020645 finding 3 (MEDIUM, path-dependent): `git rm --cached -- <f>` treats <f> as a GLOB pathspec, so a legal bracket-named file (data[1].py) would also remove a sibling's staged entry for data1.py - the literal-pathspec class EV-400 already killed on the staging side, alive again on the removal side. Fixed by the same change as EV-416: update-index takes LITERAL paths by contract.",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (17/17)"
     },
     {
-      "id": "EV-399",
+      "id": "EV-418",
       "date": "2026-11-11",
       "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (repair re-stage absent-worktree guard)",
       "finding": "Round gate_20261111-020645 finding 4 (LOW, CONFIRMED): in repair_integrity's re-stage, a worktree-ABSENT named file made `want` None, which SKIPPED the ownership guard entirely - the blind `update-index --add --remove` then dropped a sibling's independently staged blob for that path. Fixed: the absent-worktree case now branches deliberately (stale base blob removed via --force-remove; an independent staged blob left alone loudly). T17 (sibling blob intact).",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T17 (17/17)"
+    },
+    {
+      "id": "EV-419",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (find_ours reachability redesign + root-commit plumbing)",
+      "finding": "Round gate_20261111-025355, three findings, ALL CONFIRMED: (1) MEDIUM - the tree+parent find_ours predicate could only match an ALREADY-CORRECT commit (the defective one's parent is the sibling, not now_head), so the repair was UNREACHABLE for its target race - T13 had missed this by calling repair_integrity directly; redesigned to the OLDEST tree-match in the window with T18 composing find_ours+verify_and_repair end to end [AMENDED by EV-426: 'oldest tree-match' proved NOT unambiguous - a byte-identical sibling coincides with our tree; the FINAL form is identity by MARKER]. (2) MEDIUM - a root commit (base None) was never identified (the range string was literally 'None..<sha>') and never notarized; T19 runs the driver end to end on a fresh repo. (3) LOW - hash-object without --path skips clean filters (autocrlf), misfiring the sibling-intent test on CRLF repos; --path=f form.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T16/T18/T19 (19/19)"
+    },
+    {
+      "id": "EV-420",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (rev-parse echo traps + unborn scratch read-tree) - AGENT-CAUGHT",
+      "finding": "Agent-caught while grounding T19 (the reviewer did not see these): `rev-parse HEAD` on an UNBORN repo exits 128 while ECHOING the argument 'HEAD' to stdout, and TWO sites took that echo as truthy via `stdout.strip() or None` - `base` (so the scratch ran `read-tree HEAD` and failed on EVERY first commit: 'scratch read-tree failed') and the round-5 `now_head` re-check (so the root path refused with 'HEAD MOVED (none -> HEAD)'). Fixed both by honoring the returncode; plus the unborn scratch read-tree itself is now SKIPPED (an empty temp index is the correct start for a root commit). Ground truth via a standalone repro script that printed the copied driver's own guard and the rev-parse rc.",
+      "source": "battery junk/test_git_do_round_20261110.py T19 + junk/t19_repro.py (19/19)"
+    },
+    {
+      "id": "EV-421",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "NONE YET - recorded limitation, not silently absorbed (EV-373 class)",
+      "finding": "KNOWN LIMITATION surfaced by T19 and left OPEN by design: the scratch index is built with `update-index --add` (plumbing - RAW worktree bytes) while `git add` applies clean filters (core.autocrlf/.gitattributes), so on a CRLF-converting repo the committed blob is byte-different from the porcelain-equivalent blob the shared index holds; the shared-index refresh then classifies a CONTENT-IDENTICAL entry as an 'independent staged blob' and leaves it (loud, harmless - the bytes are equivalent), but a normalization pass (hash-object --path + --cacheinfo at scratch-build time) is the proper fix. Queue: next helper tranche.",
+      "source": "battery junk/test_git_do_round_20261110.py T19 (19/19); the driver log line names the classification honestly"
+    },
+    {
+      "id": "EV-422",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (_stage_head_blob literal pathspec)",
+      "finding": "Round gate_20261111-040704 finding 1 (MEDIUM, CONFIRMED): `ls-tree HEAD -- <f>` takes GLOB pathspec magic - the bracket-named file would resolve to its TWIN and --cacheinfo would write the twin's blob under our path (the literal-pathspec class again, third site). Fixed: :(literal) prefix in _stage_head_blob. T20 (its own blob staged, not the twin's).",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T20 (21/21)"
+    },
+    {
+      "id": "EV-423",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (_stage_head_blob parse)",
+      "finding": "Round gate_20261111-040704 finding 2 (MEDIUM, CONFIRMED): a multi-line ls-tree listing raised ValueError (mode,_,sha = meta over 6 tokens) INSIDE the post-commit reconcile - the driver would die with a traceback AFTER the commit landed, leaving it unnotarized and the index half-reconciled. Fixed: first-line parse (a literal pathspec matches at most one record; the defensive parse keeps a malformed listing from crashing a landed commit).",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (21/21)"
+    },
+    {
+      "id": "EV-424",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (find_ours parent fallback)",
+      "finding": "Round gate_20261111-040704 finding 3 (MEDIUM conditional, CONFIRMED): if a hook chain modified the inherited index before the commit was written, OUR commit's tree differs from the reviewed tree and tree-matching could not identify it - the driver then claimed 'no commit landed - nothing to verify' for a commit that EXISTS (the opposite of the truth) and never repaired it. Fixed: a parent-fallback pass (our commit's parent is the pre-commit HEAD - unique on the branch); verify_and_repair then sees tree != expected and repairs. T21 (drifted-tree commit found, repaired, ours re-staged). [SUPERSEDED by EV-426: the parent-fallback is the exact mechanism EV-426 records as sibling-deleting under contention; the final architecture is identity by MARKER with a REPORT-ONLY defective path (round 11) - no auto-repair exists to reach.]",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T21 (21/21)"
+    },
+    {
+      "id": "EV-425",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (default label parity)",
+      "finding": "Round gate_20261111-040704 finding 4 (LOW, CONFIRMED): the driver's default fallback label was 'chore: scoped update' while _git_do's is 'chore: update' - the same unset-env commit carried a different label depending on which branch ran, contradicting the seam-parity claim. Fixed: the driver adopts the shared label. T12 updated.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T12 (21/21)"
+    },
+    {
+      "id": "EV-426",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (find_ours marker-identity redesign)",
+      "finding": "Round gate_20261111-042238 findings 1-2 (MEDIUM x2, CONFIRMED - the architectural verdict on rounds 5-8): every post-hoc identity forensic has a sibling-contention counter-scenario. The parent-fallback matched the SIBLING's commit (parent=base, oldest in window) and repair_integrity would then reset to base, deleting the sibling's landed work while logging REPAIRED; the oldest-tree-match bound the verdict to a byte-identical sibling while OUR (hook-drifted) commit stayed HEAD unnotarized under a success report. NINE ROUNDS of forensics are unsound by construction; replaced by IDENTITY BY MARKER: the driver mints fleet-capture-<uuid4> per run, embeds it as a Fleet-Run-Capture trailer in the commit message, and find_ours(repo, token) resolves it with `log --grep` - no sibling can carry it, any tree/parent state is identifiable, and the trailer doubles as run provenance. T16 (stacked + sibling-first composed), T22 (the same-tree killer: an empty sibling coincides with our tree and the marker still disambiguates).",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T16/T22 (22/22)"
+    },
+    {
+      "id": "EV-427",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (repair step-3 three-way discriminator)",
+      "finding": "Round gate_20261111-040704-era follow-up surfaced in the round-10 review (MEDIUM, CONFIRMED): the repair's re-stage compared the index blob against the WORKTREE hash, so the NORMAL unstaged-edit shape (index at the base blob, worktree at our new content) was misclassified as 'a sibling's staged intent' and skipped - the documented 'ours re-staged' never happened and the run said the index was reconciled when it was not. Fixed: the three-way discriminator against the BASE blob (mirroring reconcile_shared_index) - stale base blob re-stages, independent blob skips loudly. T23 (unstaged edit re-staged; T6 sibling case still passes).",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T23 (23/23)"
+    },
+    {
+      "id": "EV-428",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (write-tree rc + find_ours --all)",
+      "finding": "Round gate_20261111-042238 follow-up, two LOWs, both CONFIRMED: (a) `expected_tree` was taken from write-tree's stdout WITHOUT checking its rc - a failed write-tree left it empty and every good commit classified defective and reset away; now the rc is checked and the run refuses before committing. (b) find_ours grepped only HEAD's history - a commit-msg hook rewriting the trailer or refs moving left 'ours' None while the run printed 'no commit landed' for a commit that EXISTS; now greps --all and the None branch says the truth (inspect and notarize manually if it exists).",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (23/23)"
+    },
+    {
+      "id": "EV-430",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (stacked-success notary note)",
+      "finding": "Round gate_20261111-063408 finding 1 (MEDIUM, CONFIRMED modulo gate internals): on the stacked-success path (a lane built on top of our good commit) the driver ran `record` with no commit argument - the notary keys on HEAD, i.e. the SIBLING's commit, so OUR commit went unnotarized while the run exited 0 claiming success (the stated G39 invariant is per-commit notes). Fixed within the driver's bytes: the stacked-success line now says LOUDLY that ours is not notarized by this run and names the manual follow-up. The notary's keying itself is a Tools-side question, docketed here as the boundary.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (15/15 refit)"
+    },
+    {
+      "id": "EV-431",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (root-commit recovery recipe)",
+      "finding": "Round gate_20261111-063408 finding 2 (informational, CONFIRMED): the defective-commit recovery recipe printed `git revert <sha>` and `git reset --hard none` for a ROOT defective commit - neither is valid (revert cannot revert a root; none is not a revision). Fixed: the recipe branches on ours_parent_sha - root commits get `git update-ref -d HEAD`. Also fixed a mixed single-% formatting TypeError the battery caught in the same block (header and recovery formatted separately).",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (15/15 refit)"
     }
   ]
 }
