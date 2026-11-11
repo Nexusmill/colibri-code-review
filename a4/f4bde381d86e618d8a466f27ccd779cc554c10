@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "a4f4bde381d86e618d8a466f27ccd779cc554c10",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261111-000042",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "13e6e39d1d733ac0075dece0da93cc0f5ae327964e47954fd6570a4d719d48f9",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "WARN",
+   "when": "20261111-000030",
+   "artifact": ".adversary\\reviews\\gate_20261111-000030.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261111-000030.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1852, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\n- **LOW** \u2014 `docs/gate_evidence.json`, new row `EV-385` (`source` field): the row's own evidence claim and its artifact reference disagree. The finding states that the battery was strengthened with both T5 and T6 and that the result was `6/6 GREEN`, but the source line still points only at T5 and claims `5/5 post-fix`:\r\n  - `\"finding\": \"... battery strengthened to T5 (the REAL function, phantom-index choreography: parallel commit via scratch index, index-consistency asserted) + T6 (lane B's staged v1 on our file and an independent staged blob on their file both survive); 6/6 GREEN.\"`\r\n  - `\"source\": \"paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T5 (5/5 post-fix)\"`\r\n\r\n  **Trigger:** A reader or tooling that follows the `source` artifact reference for `EV-385` finds only T5 with a 5-test count, so the claimed T6 ownership-guard proof and its 6/6 result are not substantiated by the cited reference. **Impact:** The evidentiary docket contains an internally inconsistent record of the remediation evidence; the stale source line should name T5/T6 and the 6/6 result (or the finding should be corrected). This is documentation/evidence metadata only and does not itself change runtime behavior.\r\n\r\nVERDICT: WARN"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261110-234628.md",
+  "outcomes": {
+   "fixed": 5
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261111-000030.md": {
+   "embedded": "edba7b742e6d30442d5fb594dcc5b477e4a679f3e4bce53418fabe5ac3690838",
+   "disk": "edba7b742e6d30442d5fb594dcc5b477e4a679f3e4bce53418fabe5ac3690838"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "8ee51d52a805f34bbc22bb260c4e6b8cb46d09385cf6d6216b9370f0d2122d6a"
+}
