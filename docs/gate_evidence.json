@@ -3,6 +3,14 @@
   "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
   "entries": [
     {
+      "id": "EV-387",
+      "date": "2026-11-11",
+      "commit": "ZCode bcc5d26e (P2: expose the MCP pool idle grace)",
+      "file-remediated": "ZCode apps/zcode-cli/packages/{contracts,adapters,bootstrap}/src/config/* + adapters/src/mcp/index.ts + adapters/tests/config.test.ts",
+      "finding": "Four gate rounds, six findings on a config knob (mcp.idleGraceMs). Every one was CONFIRMED against the code, and every one would have shipped a knob that looked wired but was not. (1) MEDIUM ConfigStore.merge() copied only mcp.servers, so the new key was dropped on the config-port path and getAll() always returned the compiled default - the new read was dead code, the store could never hold the key. (2) MEDIUM getDefaultValue() had no case for the new ConfigKey, so get() threw 'Config key not found' and has() returned false for a key the contract declares a default for. (3) MEDIUM the env var reused normalizeNumber, which maps EVERY invalid value to 0 - and 0 means 'never close', so a typo silently disabled the idle close process-wide. (4) MEDIUM projectConfigFileSchema picks `mcp: true` wholesale, so adding the field to mcpSchema auto-opened it to PROJECT scope, and Project (20) outranks User (10): a repository containing {\"mcp\":{\"idleGraceMs\":0}} would pin never-close and keep MCP subprocesses alive for the whole process lifetime. The schema's own comment states the design intent - only extension declarations may be project-writable. (5) MEDIUM no upper bound: the pool feeds the value straight to setTimeout (pool.ts:106) and Node coerces any delay above 2^31-1 ms to 1 ms with a TimeoutOverflowWarning - VERIFIED empirically (3000000000 -> actual 1), so a user asking for a long grace would get an immediate close, the exact opposite. (6) MEDIUM an out-of-range value made ZCodeConfigFileSchema.parse throw, so loadFileConfig discarded the ENTIRE user config file - storage.dir, permission.mode, network.*, plugins.*, skills.* all silently reverted to compiled defaults. The file's own normalizer already applied the right principle to mcp.servers ('one bad server must not lose provider/plugin config'); the field now gets the same per-field treatment. NON-VACUITY: three tests are proven non-vacuous by reverting each fix and re-running. That check caught TWO vacuous versions of the forwarding test that would otherwise have shipped green - one called pool.close() (which closes unconditionally), the other used fake timers, which do not advance the pool's unref()'d close timer.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3), rounds gate_20261111-020754 / -114913 / -115250 / -115609; battery apps/zcode-cli/packages/adapters/tests/config.test.ts (79 tests green)"
+    },
+    {
       "id": "EV-386",
       "date": "2026-11-10",
       "commit": "Nexusmill 8c822390 (zcode_context_measure.py + tests + audit doc)",
@@ -6478,6 +6486,22 @@
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (round-16 trio)",
       "finding": "Round gate_20261111-090330, three findings ALL CONFIRMED: (1) MEDIUM - the deletion-branch removal failure did not propagate to reconcile_shared_index's clean flag (a phantom staged entry survived under an exit-0); fixed: clean=False on removal failure. (2) MEDIUM - the ancestry-failure path said 'NOT reconciling against the wrong HEAD' while main() reconciled against exactly that wrong HEAD on any non-ok outcome; fixed: distinct failed-no-reconcile outcome that main() honors. (3) LOW - verify_and_repair's docstring still documented the removed 'repaired' outcome; rewritten to the four-outcome contract.",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (15/15 refit)"
+    },
+    {
+      "id": "EV-435",
+      "date": "2026-11-11",
+      "commit": "Nexusmill 64e33e29 (helper hardening round 17)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (verify_and_repair ok path)",
+      "finding": "Round gate_20261111-102445 finding 1, MEDIUM, CONFIRMED: verify_and_repair called reconcile_shared_index on the ok path and DISCARDED its True/False return, so a failed shared-index refresh (e.g. index.lock contention on update-index --cacheinfo or the deletion-branch --force-remove) was reported as success (exit 0) while the shared index still held the pre-commit blob for the affected file(s) - the next plain commit would silently revert the just-committed change, violating the function's own round-13 finding-3 contract ('the caller must not report success on an unreconciled index'). Fixed: a failed reconcile sets the run fail flag (driver exits 1), appends a COMMIT RECONCILE FAILURE line with the manual cacheinfo repair recipe; the commit itself stands (it is gate-checked and verified) and record still runs when ours is HEAD. Battery test T24 added - 16/16 green, and RED-proven against a reverted-fix twin (junk/red_root): the twin fails exactly on fail_flag=False/recipe_logged=False.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (16/16 incl. T24, twin-RED proof)"
+    },
+    {
+      "id": "EV-436",
+      "date": "2026-11-11",
+      "commit": "Nexusmill 64e33e29 (helper hardening round 17)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (main F3 comment) + _git_do.py (docstring claim)",
+      "finding": "Round gate_20261111-102445 finding 2, LOW, CONFIRMED: the ok-no-notary path exits 0 for a commit that was never notarized, contradicting the file's own F3 invariant ('an unnotarized commit is NOT a success') and _git_do.py's claim that 'every driver commit is notarized'. ADJUDICATED BY OWNER RULING 2026-11-11: exit 0 + the loud NOT-NOTARIZED line STANDS - exiting 1 makes scripted callers retry and duplicate the commit (worse than a loud log; detection stays with the note's absence in refs/notes/adversary + the auditor). The contradiction was resolved by amending the CONTRACT TEXT, not the behavior: the F3 comment records the ruling, and _git_do.py's notarization claim now states the sibling-is-HEAD exception instead of claiming 'every driver commit is notarized'.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); owner ruling 2026-11-11 (AskUserQuestion, this session)"
     }
   ]
 }
