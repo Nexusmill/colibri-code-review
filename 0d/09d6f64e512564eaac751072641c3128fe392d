@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "0d09d6f64e512564eaac751072641c3128fe392d",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261111-023354",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "faf20df4af264c1a10fdf3de3d9d3702d5ba2a046b51942832cc797a3657a9d5",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261111-023330",
+   "artifact": ".adversary\\reviews\\gate_20261111-023330.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261111-023330.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1394, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (cache) | caller: zcode\r\n\r\nNo defects survived verification in this staged change.\r\n\r\nThe change is documentation-only: it appends the EV-381..EV-399 summary to `docs/GATE_EVIDENCE_DOCKET.md` and the corresponding machine-readable rows to `docs/gate_evidence.json`. Checks performed:\r\n\r\n- **JSON structure:** the inserted objects are comma-separated correctly, the array/object nesting closes properly, and the previously-final `EV-385` object now terminates with `},` followed by the new rows and the closing `]` / `}` \u2014 no syntax break introduced at the `docs/gate_evidence.json` hunk.\r\n- **Row/count arithmetic:** the heading claims nineteen findings and the range EV-381..EV-399 is exactly nineteen rows; the listed severity mix (eighteen MEDIUM, one LOW) is consistent with each row's own text; the \"six review rounds\" enumeration (one fleet gate round + five docket rounds) matches the six distinct artifact ids cited.\r\n- **Chronological supersession:** EV-394/EV-395 describe the deletion branch as fixed via `rm --cached`, and EV-397 explicitly records that this exact removal form was defective and superseded by `update-index --force-remove`; likewise EV-386's \"exits 1 unconditionally\" is superseded by EV-393's captured-sha redesign. These read as chronological amendments within the running docket, not contradictions of the final stated shape.\r\n- **Cross-file agreement:** the markdown bullets and JSON `finding` texts for EV-386..EV-399 agree on trigger, remediation and battery references; the EV-385 JSON rewrite matches the markdown EV-385 row in stating the `fail`-flag correction and the `--cacheinfo`-based refresh.\r\n- No project-spec section was supplied, so no invariant row could be broken; no text in the staged bytes attempts to instruct the reviewer or asserts pre-approval.\r\n\r\nThe claims about the unreviewed helper code (`tools/git_do_only.py`, `fleet _git_do.py`) are outside the provided bytes, so no defect can be substantiated against them from this payload; they are recorded as historical row references, not as newly introduced behavior.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261111-002908.md",
+  "outcomes": {
+   "fixed": 4
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261111-023330.md": {
+   "embedded": "820e20044639d70a3b837dceddc2bd3668fb43ae79b891aef1e4dcb8151ee8ce",
+   "disk": "820e20044639d70a3b837dceddc2bd3668fb43ae79b891aef1e4dcb8151ee8ce"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "88b8ee3516a2e4458a9e2fc0798ed0e22fdfb6f145c5936d964d45572d1ea7e4"
+}
