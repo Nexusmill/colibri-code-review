@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "86287c9f3b70342cfb3c27906d708c6307fcfd37",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261111-125612",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "122b6924a5ee27bb3d1c05e18ebc3a93b259a7bcb12b6f081bac31f9b5e9bbec",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261111-125607",
+   "artifact": ".adversary\\reviews\\gate_20261111-125607.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261111-125607.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 929, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\nNo substantiated defects found in the staged changes.\r\n\r\nThe additions to `docs/gate_evidence.json` are well-formed array entries following the established schema (`id`, `date`, `commit`, `file-remediated`, `finding`, `source`), and the appended entries are structurally consistent with the preceding `EV-436` record. The readable summary in `docs/GATE_EVIDENCE_DOCKET.md` adds the corresponding `EV-437` through `EV-444` rows, and each row's numbers, severity, commit identifiers, and remediation claims agree with the machine-readable twin in the same change set (including the refuted-row status of EV-441/EV-442 and the OPEN status of EV-443).\r\n\r\nThe stale headline count (`**95 evidence rows**`) and the `as of 2026-09-16` scoreboard date are pre-existing text that this change does not touch, and the appended note explicitly scopes the new rows as separate from the helper-tranche summary.\r\n\r\nNo reachable correctness, contract, data-loss, or evidence-integrity defect introduced or worsened by these staged bytes was substantiated.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261111-125408.md",
+  "outcomes": {
+   "fixed": 4
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261111-125607.md": {
+   "embedded": "3955e0b026fe275dd1f492d1151ee3300ee0e0f2531976e974b6530b16edd314",
+   "disk": "3955e0b026fe275dd1f492d1151ee3300ee0e0f2531976e974b6530b16edd314"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "d3e3aed0d9101345ed68c941c33905949191372fbf4f4b0fa7f381cb7764f745"
+}
