@@ -3,6 +3,14 @@
   "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
   "entries": [
     {
+      "id": "EV-386",
+      "date": "2026-11-10",
+      "commit": "Nexusmill 8c822390 (zcode_context_measure.py + tests + audit doc)",
+      "file-remediated": "Nexusmill/tools/zcode_context_measure.py (verify_flip, connect, payload_table) + tools/test_zcode_context_measure.py",
+      "finding": "Fifteen gate rounds, thirty-four findings on a 300-line read-only measurement tool. The three that mattered most, each CONFIRMED against the source: (1) MEDIUM - immutable=1 was tried FIRST in the WAL fallback. immutable=1 does not read the -wal at all, so the tool would have silently reported stale data as current and printed a false 'not confirmed' while the CLI was live. mode=ro now comes first; immutable=1 is a last resort that announces itself. (2) MEDIUM - sqlite3.connect() is LAZY: it opens a handle without reading, so the WAL fallback was unreachable and the tool tracebacked on the exact case it claimed to handle. Each attempt now executes a read inside its try. (3) MEDIUM - my own round-14 'fix' for a real gap (--toolsearch-mode is a per-invocation override that never writes setting.json, so deferred evidence can exist while the file says off) rewrote `configured` to 'auto', which both misreported the mode and turned exit 0 into a false success for a genuinely-off setting. Round 15 caught it; the tool now reports such evidence as INFORMATION and still exits 2. Also: a duplicate test function name silently shadowed a real test (18 collected from 19 definitions); the 'CONFIRMED' banner overclaimed what exit 0 proves; NULL started_at sorted first under ORDER BY ASC and was reported as the session's 'first request'. ONE FINDING WAS REFUTED, not fixed: round 11 claimed a configured 'native' could degrade to local and be misreported. exposure.ts:24-28 shows resolveToolSearchMode THROWS for an explicit native on a provider without protocol support - it cannot degrade. The tolerant 'fix' I wrote for that refuted finding then introduced the real contradiction round 12 caught (a local row confirming a native setting), so the strict mapping was restored.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3), rounds gate_20261110-231200 .. -235109; battery tools/test_zcode_context_measure.py (19 tests green)"
+    },
+    {
       "id": "EV-001-GATE-BIRTH",
       "date": "2026-08-30",
       "repo": "Tools",
@@ -1223,7 +1231,7 @@
       "caught": "A FALSE refusal, twice, recorded because it is evidence about the layer: the tranche moved `_bounded_gunzip` from runtime/http_routes.py to security.bounded_gunzip so import-scip could share the gzip-bomb guard. Round 1 kept the old name bound with `from ..security import bounded_gunzip as _bounded_gunzip`; round 2 with a module-level `_bounded_gunzip = bounded_gunzip` assignment. The pre-check compares DEFINITIONS (def/class) between the old and new bytes, saw the def gone with six unstaged references in tests/test_v1_108_95.py, and refused before any review - both times, while that test file passed on both trees. Only staging the caller re-pointed (the test now imports the helper from its new home) let the review run.",
       "severity": "NONE (false positive of the layer) - the code was correct on all three trees",
       "author_initially": "Believed an import alias was a binding the check would honour; then believed an assignment would be. Neither is: the check is definition-based by design - Tools de3f953 added it after Tools 8245433 shipped exactly the hole where a reviewer never sees unstaged callers (EV-060) - and an alias is exactly what a reviewer cannot verify without the callers staged.",
-      "resolution": "tests/test_v1_108_95.py re-pointed to `from jcodemunch_mcp.security import bounded_gunzip as _bounded_gunzip` (one import statement; six usages unchanged) and staged; http_routes.py keeps the assignment alias for any other caller. Landed as jcodemunch-mcp d9f2521 after round 4 CLEAR (gate_20260913-201642.md). Lesson for the layer: a definition-based removed-symbol check treats `import \u2026 as` and `name = other` rebindings as removals; whether that is the right conservatism (it forces callers into the reviewed set, which is the point) or a gap (a move-with-alias is a common, safe refactor) is a Tools decision - recorded here as data, not as a verdict.",
+      "resolution": "tests/test_v1_108_95.py re-pointed to `from jcodemunch_mcp.security import bounded_gunzip as _bounded_gunzip` (one import statement; six usages unchanged) and staged; http_routes.py keeps the assignment alias for any other caller. Landed as jcodemunch-mcp d9f2521 after round 4 CLEAR (gate_20260913-201642.md). Lesson for the layer: a definition-based removed-symbol check treats `import … as` and `name = other` rebindings as removals; whether that is the right conservatism (it forces callers into the reviewed set, which is the point) or a gap (a move-with-alias is a common, safe refactor) is a Tools decision - recorded here as data, not as a verdict.",
       "refs": [
         "jcodemunch-mcp .adversary/reviews/ (rounds 1-2 wrote NO artifact - a REFUSED pre-check exits before the review; the captures are the session scratchpad gate_scipcap_r1.txt / gate_scipcap_r2.txt)",
         "jcodemunch-mcp .adversary/reviews/gate_20260913-200639.md (round 3 BLOCK, first round the pre-check let through)",
@@ -6198,6 +6206,46 @@
       "file-remediated": "Tools/adversary-gate/adversary_gate.py (_audit_outcome + _unshippable_audits) + test_audit_outcome.py",
       "finding": "Owner order 'yes do the strict fix' on the laundering class the EV-367 rounds surfaced. STRICT: the audit parser honors exactly one shape - the final non-empty line IS a verdict line; a marker riding the end of a prose line, even as the SOLE verdict, records BLOCK (the one shape a quoted staged literal can still produce). The review then caught the fix's own fatal gap (round-1 finding 1): the docstring claimed adjudication was the release, but _unshippable_audits ignored the adjudicated field - every strict BLOCK would have been a PERMANENT push refusal with no clearance route. Fixed: an adjudicated row resolves for the ship gate too, proven NON-VACUOUS (junk/prove_red.py: with the fix the adjudicated row releases; the same row without the field still blocks). Round-1 finding 2: the docstring's obsolete two-forms paragraph rewritten to the single strict form. Builds on nexusmill/audit-lane-verdict (parallel lane, credited - their five hardening rounds stand).",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); artifacts Tools/.adversary/reviews/gate_20261110-08*.md"
+    },
+    {
+      "id": "EV-381",
+      "date": "2026-11-10",
+      "commit": "Nexusmill + fleet (helper transplant tranche; UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet _git_do.py (delegation seam) + tools/git_do_only.py (expand_paths)",
+      "finding": "Fleet round gate_20261110-232256 finding 1 (MEDIUM, CONFIRMED): the delegation branch passed rel_paths to the driver as plain pathspecs, stripping the :(literal) magic the direct path guarantees - a bracket-named file committed through delegation would glob-sweep its twin (the exact cross-lane class). Fixed: delegation sends :(literal)-prefixed specs; ls-files honors pathspec magic, update-index only sees discovered names. RED-first: T1 committed ['data1.py','data[1].py'] pre-fix, ['data[1].py'] alone post-fix.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T1 (5/5 post-fix)"
+    },
+    {
+      "id": "EV-382",
+      "date": "2026-11-10",
+      "commit": "Nexusmill + fleet (helper transplant tranche; UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (post-commit shared-index refresh)",
+      "finding": "Fleet round gate_20261110-232256 finding 2 (MEDIUM, CONFIRMED): the shared-index refresh rewrote each committed file's entry unconditionally - a sibling lane that staged v1 of X while we committed v2 lost their staged blob silently. Fixed: per-file ownership guard (rev-parse :f vs HEAD:f); a differing staged blob is SKIPPED with a loud line, never overwritten. RED-first: T2 index held the committed blob pre-fix, lane B's v1 post-fix.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T2 (5/5 post-fix)"
+    },
+    {
+      "id": "EV-383",
+      "date": "2026-11-10",
+      "commit": "Nexusmill + fleet (helper transplant tranche; UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (--msg-file handling)",
+      "finding": "Fleet round gate_20261110-232256 finding 3 (MEDIUM, CONFIRMED): an explicit --msg-file that was missing/unreadable/empty silently fell back to 'chore: scoped update' and committed - the misattribution class _git_do.py refuses on the direct path; the two drivers disagreed. Fixed: explicit file is authoritative (refuse exit 2, no commit); the default slot keeps the legacy fallback. RED-first: T3 rc=0 head moved pre-fix; rc=2 head unmoved post-fix.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T3 (5/5 post-fix)"
+    },
+    {
+      "id": "EV-384",
+      "date": "2026-11-10",
+      "commit": "Nexusmill + fleet (helper transplant tranche; UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet _git_do.py (run() + _finish stdout)",
+      "finding": "Fleet round gate_20261110-232256 finding 4 (MEDIUM, CONFIRMED), two layers: run() decoded git output with the strict locale codec (cp1252) so a non-ASCII filename crashed mid-run; and AFTER the encoding fix the battery caught the second layer on its own - _finish's print() of the log (which carries the non-ASCII name) crashed post-commit, exit code lying about a landed commit. Fixed both: utf-8+replace on run(), stdout/stderr reconfigure like the driver's round-2 hardening. RED-first: T4 rc=1 crash pre-fix; committed verbatim, rc=0 post-fix.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T4 (5/5 post-fix)"
+    },
+    {
+      "id": "EV-385",
+      "date": "2026-11-10",
+      "commit": "Nexusmill + fleet (helper transplant tranche; UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (integrity-failure branch)",
+      "finding": "Fleet round gate_20261110-232256 finding 5 (MEDIUM, CONFIRMED): a parent/tree integrity mismatch was REPORTED and exited 1 but never repaired - our tree-built-from-old-base commit silently reverts the parallel lane's landed content and the damage stays in HEAD with a log line. Fixed: the branch now REPAIRS - reset --soft to actual_parent (parallel commit becomes HEAD, worktree/index untouched), re-stage our named files from the worktree, loud REPAIR FAILED if the reset refuses; fail stays true. Honest boundary: the race window is milliseconds by construction, so T5 proves the repair SEQUENCE on a constructed bad commit (branch reachability is inspection-verified). AMENDED same session (docket round gate_20261110-234628, BLOCK finding 1 on the docket commit itself, CONFIRMED): the first cut of the repair was ITSELF defective - reset --soft alone left the shared index holding phantom/stale entries for the parallel commit's files (the driver commits via a scratch index, so the shared index never learned their files), and the blind re-stage could clobber a sibling's staged blob (the EV-382 class again) - a false remediation record, refused by the gate. REVISED: the repair is now repair_integrity() (testable function) - HEAD soft-reset, THEIR files refreshed to HEAD's blob unless the index holds an independent staged blob (left alone loudly), OUR files re-staged under the same ownership guard; battery strengthened to T5 (the REAL function, phantom-index choreography: parallel commit via scratch index, index-consistency asserted) + T6 (lane B's staged v1 on our file and an independent staged blob on their file both survive); 6/6 GREEN.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py T5 (5/5 post-fix)"
     }
   ]
 }
