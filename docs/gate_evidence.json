@@ -6454,6 +6454,30 @@
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (root-commit recovery recipe)",
       "finding": "Round gate_20261111-063408 finding 2 (informational, CONFIRMED): the defective-commit recovery recipe printed `git revert <sha>` and `git reset --hard none` for a ROOT defective commit - neither is valid (revert cannot revert a root; none is not a revision). Fixed: the recipe branches on ours_parent_sha - root commits get `git update-ref -d HEAD`. Also fixed a mixed single-% formatting TypeError the battery caught in the same block (header and recovery formatted separately).",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (15/15 refit)"
+    },
+    {
+      "id": "EV-432",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (reconcile on every exit + failures flip fail)",
+      "finding": "Round gate_20261111-074710 findings 2-3 (MEDIUM + LOW, CONFIRMED): reconcile_shared_index was only reachable from the ok branch - on every failed branch the shared index kept pre-commit blobs for files the scratch commit had landed, so the next plain commit silently REVERTED the lane's landed work (a regression: pre-change code refreshed unconditionally); and a FAILED refresh was only logged while the run exited 0. Fixed: reconcile runs on every exit, and its clean flag flips fail. REFINED in round 16: the ancestry-failure shape (failed-no-reconcile) deliberately skips reconciliation - reconciling against the wrong HEAD stages deletions.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (15/15 refit)"
+    },
+    {
+      "id": "EV-433",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (stacked-success record skip)",
+      "finding": "RECURRENCE of EV-430 (the round-12 fix was log-only and record still ran), surfaced by round gate_20261111-074710 finding 1 (MEDIUM, CONFIRMED): on the stacked-success path the driver still ran `record` with no commit argument - the notary keys on HEAD (the sibling's commit) so ours went unnotarized while the sibling got our audit note under an exit-0. FINAL fix: record is SKIPPED entirely on the stacked path (ok-no-notary outcome), the loud log line names the gap and the manual follow-up, and the round-15 review's exit-code contradiction (comment said success, fail=True forced exit 1) was resolved to exit 0 with the loud line.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3) + round-15 review gate_20261111-084012 exit-code finding; battery junk/test_git_do_round_20261110.py (15/15 refit)"
+    },
+    {
+      "id": "EV-434",
+      "date": "2026-11-11",
+      "commit": "Nexusmill (helper round, UNCOMMITTED at row time)",
+      "file-remediated": "Nexusmill/fleet tools/git_do_only.py (round-16 trio)",
+      "finding": "Round gate_20261111-090330, three findings ALL CONFIRMED: (1) MEDIUM - the deletion-branch removal failure did not propagate to reconcile_shared_index's clean flag (a phantom staged entry survived under an exit-0); fixed: clean=False on removal failure. (2) MEDIUM - the ancestry-failure path said 'NOT reconciling against the wrong HEAD' while main() reconciled against exactly that wrong HEAD on any non-ok outcome; fixed: distinct failed-no-reconcile outcome that main() honors. (3) LOW - verify_and_repair's docstring still documented the removed 'repaired' outcome; rewritten to the four-outcome contract.",
+      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (15/15 refit)"
     }
   ]
 }
