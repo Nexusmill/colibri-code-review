@@ -6502,6 +6502,70 @@
       "file-remediated": "Nexusmill/fleet tools/git_do_only.py (main F3 comment) + _git_do.py (docstring claim)",
       "finding": "Round gate_20261111-102445 finding 2, LOW, CONFIRMED: the ok-no-notary path exits 0 for a commit that was never notarized, contradicting the file's own F3 invariant ('an unnotarized commit is NOT a success') and _git_do.py's claim that 'every driver commit is notarized'. ADJUDICATED BY OWNER RULING 2026-11-11: exit 0 + the loud NOT-NOTARIZED line STANDS - exiting 1 makes scripted callers retry and duplicate the commit (worse than a loud log; detection stays with the note's absence in refs/notes/adversary + the auditor). The contradiction was resolved by amending the CONTRACT TEXT, not the behavior: the F3 comment records the ruling, and _git_do.py's notarization claim now states the sibling-is-HEAD exception instead of claiming 'every driver commit is notarized'.",
       "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); owner ruling 2026-11-11 (AskUserQuestion, this session)"
+    },
+    {
+      "id": "EV-437",
+      "date": "2026-11-11",
+      "commit": "Tools 545a09d",
+      "file-remediated": "Tools zcode/zcode_jcm_guard.ps1 (deployed twin health-service tools/zcode_jcm_guard.ps1)",
+      "finding": "gate_20261111-115447 MEDIUM re-anchored 120052 (health-service arming sync): the bare-directory target detection made a RESOLVING doc directory a target while an UNRESOLVED bare operand stayed invisible (if (-not $isPath) { continue }) - so a doc target alone exempted a whole search command whose other bare operand named a code directory reached via the command own cd (cd into subdir + search verb + docs + subdir-name). False-negative G6 bypass violating the guard own fail-closed law. Remediated: ambiguous bare operand now DENIES both exemptions (uniform with the two existing fail-closed sites), deliberately not a target. Verdict rows T1-T3 RED-first; twin suite 32/32.",
+      "source": "adversary gate tier-2 BLOCK artifacts gate_20261111-115447.md / gate_20261111-120052.md (health-service); G35 row Tools docs/remediation_manifest.json"
+    },
+    {
+      "id": "EV-438",
+      "date": "2026-11-11",
+      "commit": "Tools 545a09d",
+      "file-remediated": "Tools zcode/zcode_jcm_mark.ps1 (deployed twin health-service tools/zcode_jcm_mark.ps1)",
+      "finding": "gate_20261111-115447 LOW (round-1 finding 3): PowerShell string truthiness read error-flag values like \"false\"/\"none\" as TRUE ([bool]\"false\"), so a successful skill response carrying such a value skipped the release marker and the guard blocked the rest of the session. Remediated with strict typing across all THREE sibling flag fields (is_error/isError/error): booleans by value, strings only when not a known non-error literal. Verdict rows T4-T6 RED-first.",
+      "source": "adversary gate tier-2 BLOCK artifact gate_20261111-115447.md (health-service); G35 row Tools docs/remediation_manifest.json"
+    },
+    {
+      "id": "EV-439",
+      "date": "2026-11-11",
+      "commit": "Tools 94d69fb",
+      "file-remediated": "Tools zcode/zcode_heredoc_guard.ps1 (deployed twin health-service tools/zcode_heredoc_guard.ps1)",
+      "finding": "gate_20261111-122319 finding 2 LOW: the print-and-exit exemption required EVERY positional token to be a print flag, so the launcher version-SELECTOR form (py -3 --version / python -3 -V) fell into the REPL branch and a harmless version query denied. Remediated (ROUND 27): selector tokens neutral, at least one genuine print flag required, selector alone still denied (a selector alone opens a REPL). Battery 174/176 RED before, 176/176 after.",
+      "source": "adversary gate tier-2 BLOCK artifact gate_20261111-122319.md (health-service); G35 row Tools docs/remediation_manifest.json"
+    },
+    {
+      "id": "EV-440",
+      "date": "2026-11-11",
+      "commit": "adjudicated (no code change)",
+      "file-remediated": "Tools zcode/zcode_heredoc_guard.ps1 (c-cluster branch)",
+      "finding": "gate_20261111-122319 finding 1 MEDIUM: c-cluster association not gated on command position denies the grep-pattern-with-count-flag idiom. ADJUDICATED, not remediated: the pinned battery row accepted_fp_grep_python_c already declares that idiom an accepted false positive; gating the c-branch on command position would reopen the sudo-wrapped-interpreter must-deny class, and the file constitution (HONEST LIMIT: the two forms are structurally inseparable without a bash parser; wrapper enumeration is the unbounded trap) forbids the grammar. The adjudication comment now sits at the cMatch site (Tools 94d69fb) so future reviews see it in the reviewed bytes.",
+      "source": "adversary gate tier-2 BLOCK artifact gate_20261111-122319.md (health-service); battery row zcode_heredoc_guard_selftest.py:313"
+    },
+    {
+      "id": "EV-441",
+      "date": "2026-11-11",
+      "commit": "Tools 05e494c",
+      "file-remediated": "Tools tests/test_zcode_twin.py (detector row; no defect existed)",
+      "finding": "gate_20261111-123944 (single finding): claimed the EV-437 fix broke the -e search idiom (flag + separated pattern value + target). REFUTED BY EXECUTION against the deployed twin (five probe commands, all ALLOW, fresh session id, in-repo cwd): a bare -e does NOT match the attached-form branch the finding cited; it falls through to the value-flags block, expectValue consumes the pattern, the idiom keeps both exemptions. Pinned as machine detector test_e_flag_value_consumed_search_idiom_allows (G45: lessons enforced, not noted).",
+      "source": "probe junk/probe_e_flag.py results + adversary gate tier-2 BLOCK artifact gate_20261111-123944.md (health-service)"
+    },
+    {
+      "id": "EV-442",
+      "date": "2026-11-11",
+      "commit": "no defect (refuted)",
+      "file-remediated": "Tools zcode/zcode_heredoc_guard.ps1 (interpreter-name regex)",
+      "finding": "gate_20261111-124555 finding 2 LOW: claimed the interpreter-name regex matches pytest so plain pytest invocations deny. REFUTED BY EXECUTION (pytest -q / pytest / pytest -q tests all ALLOW on the deployed twin) and by the pinned battery row allow_pytest (selftest line 296, part of the 176/176 GREEN run). Mechanism mis-trace: the name alternative tops out at py plus ONE optional letter, the whitespace-or-end lookahead then fails on the remaining letters, and the preceding-character class excludes mid-token starts - pytest never matches.",
+      "source": "probe results + pinned row zcode_heredoc_guard_selftest.py:296 + artifact gate_20261111-124555.md (health-service)"
+    },
+    {
+      "id": "EV-443",
+      "date": "2026-11-11",
+      "commit": "OPEN - routed to Tools canonical owner",
+      "file-remediated": "Tools zcode/zcode_jcm_mark.ps1 (release path)",
+      "finding": "gate_20261111-124555 finding 3 + gate_20261111-124919 findings 1-2 (all one class): the mark hook release/error logic was built against ASSUMED tool_response shapes (object with flag fields; string carrying the frontmatter body), never against captured ZCode payloads - string responses skip error-flag checks entirely, array-shaped responses are never descended into, and (LIVE INCIDENT, same session) two Skill(jcodemunch) invocations wrote NO marker, leaving the G6 guard denying code reads for the whole session. Root cause undetermined between mid-session hook registration (config hooks register at session start) and response-shape mismatch. Needs payload capture (instrument the hook to dump shapes) before any fix - blind relaxation would reopen the four deliberate strict-signal rounds (20261107-023229/-044923/-044205/-061040). This class BLOCKed the health-service arming sync commit through six gate rounds.",
+      "source": "adversary gate tier-2 BLOCK artifacts gate_20261111-124555.md / gate_20261111-124919.md (health-service) + live session evidence (no jcmz_used flag despite two skill invocations)"
+    },
+    {
+      "id": "EV-444",
+      "date": "2026-11-11",
+      "commit": "Tools 545a09d + 94d69fb (messages misattributed; UNPUSHED)",
+      "file-remediated": "Tools _git_do.py (untracked old copy at repo root)",
+      "finding": "commit-message misattribution incident: the Tools repo root carries an UNTRACKED OLD _git_do.py (no GIT_DO_MSG_FILE support, no git_do_only delegation) which reads the shared legacy _commit_msg.txt slot; a parallel EV-367 lane had their message in that slot, so BOTH of this session's Tools commits (545a09d guard/mark fix tranche, 94d69fb heredoc tranche) landed carrying the OTHER lane's commit message. Contents and notarization are correct; only the subject lines misattribute. Both commits UNPUSHED (origin at 0511de1) - owner-side reword (amend/rebase) is trivial and agent-issued rewrites are denied by design. Third commit (05e494c) landed with the correct message via same-breath slot write. Root fix owed at Tools: sync the root helper to the modern per-lane-message version or delete the stale untracked copy.",
+      "source": "git show --stat of both commits (mine content, EV-367 titles) + probe of the untracked helper (no GIT_DO_MSG_FILE, no delegation)"
     }
   ]
 }
