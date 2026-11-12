@@ -6566,6 +6566,368 @@
       "file-remediated": "Tools _git_do.py (untracked old copy at repo root)",
       "finding": "commit-message misattribution incident: the Tools repo root carries an UNTRACKED OLD _git_do.py (no GIT_DO_MSG_FILE support, no git_do_only delegation) which reads the shared legacy _commit_msg.txt slot; a parallel EV-367 lane had their message in that slot, so BOTH of this session's Tools commits (545a09d guard/mark fix tranche, 94d69fb heredoc tranche) landed carrying the OTHER lane's commit message. Contents and notarization are correct; only the subject lines misattribute. Both commits UNPUSHED (origin at 0511de1) - owner-side reword (amend/rebase) is trivial and agent-issued rewrites are denied by design. Third commit (05e494c) landed with the correct message via same-breath slot write. Root fix owed at Tools: sync the root helper to the modern per-lane-message version or delete the stale untracked copy.",
       "source": "git show --stat of both commits (mine content, EV-367 titles) + probe of the untracked helper (no GIT_DO_MSG_FILE, no delegation)"
+    },
+    {
+     "id": "EV-445",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 18 (fleet gate_20261111-120921), 5 findings: 4 CONFIRMED + 1 REBUTTED. CONFIRMED on _git_do.py's direct path: (1) no HEAD-moved guard - a sibling landing via a shared-index-invisible path (plumbing / porcelain pathspec commit) during the gate window parents our commit onto theirs carrying the old tree, silently reverting their content at the tip, exit 0, notarized; (2) the post-commit verdict keyed on HEAD^{tree} - a sibling stacking on our GOOD commit produced a false exit-2 failure with the commit unnotarized; (3) record ran unconditionally - the notary keys on HEAD and would attach the note to the SIBLING's commit; (4) gated_tree was assigned after the add-failure/unexpected refusals, so the cleanup's ownership test was skipped on those paths and the restore could clobber a concurrent sibling. REBUTTED (finding 5): the driver's residual ms window between HEAD re-check and commit is the docketed report-only architecture (EV-430/EV-431/EV-434) - the post-commit parent check catches it with a recipe, no auto-mutation is deliberate. Fixes: driver's verdict architecture ported to the direct path (HEAD-moved guard, marker identity, notary skip, gated_tree reorder); T25/T26 added.",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "not recorded",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-446",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 18b (Nexusmill gate_20261111-124412), 1 MEDIUM CONFIRMED on the round-18 fix: base_head was captured AFTER git add, leaving the add-to-probe window unprotected - a plumbing sibling landing there reset the baseline and slipped past both the guard and parent_ok. Fixed: capture moved before snapshot #1 (before ANY staging).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "MEDIUM",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-447",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 19 (Nexusmill gate_20261111-125203), 2 findings: (1) MEDIUM CONFIRMED - a cherry-pick/rebase replay preserves the Fleet-Run-Capture trailer verbatim, so token uniqueness bounds the MESSAGE not the commit object; the first cut keyed the lookup on first-parent==base, which round-20's review then showed made parent_ok structurally dead; final form: OLDEST token match (the token is minted per run, ours predates every replay) + reflog tie-break. (2) the reviewer's premise that the pre-change refusal paths performed NO restore was refuted against the bytes (the ownership TEST was skipped, the snapshot-comparison restore ran unconditionally) - recorded as a premise correction, the underlying clobber hazard accepted.",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "MEDIUM",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-448",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 20 (Nexusmill gate_20261111-130421), 2 findings CONFIRMED: (1) the round-19 parent key made parent_ok structurally DEAD (find_ours only returned parent==base commits, so the mis-parent diagnosis and its recipe could never fire) and mislabeled mis-parented landings as 'could not be identified'; (2) the round-19 restore-skip on the pre-gate refusal paths broke the module's INDEX INVARIANT and left ungated content for the next plain commit to sweep. Fixed: parent_ok before rollback; invariant-restoring cleanup (the ~ms clobber residual docketed as the accepted floor).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "not recorded",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-449",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 21 (Nexusmill gate_20261111-131205), 2 findings CONFIRMED: (1) MEDIUM regression - the tree-mismatch rollback ran BEFORE parent_ok, so a mis-parented commit with a changed tree hit reset --soft base_head and dropped the SIBLING's commit off the tip; fixed by reorder (rollback only when ours's parent IS base_head). (2) LOW - HEAD moving OFF our commit (checkout/reset) was reported as the stacked-sibling success (exit 0, unnotarized, work stranded off-tip); fixed by porting the driver's ancestry refusal (T29 RED-proven). T29's debug also exposed the dangling-commit blind spot (log --all cannot see it) - reflog fallback added (T30).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "MEDIUM",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-450",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 22 (Nexusmill gate_20261111-132413), 3 findings CONFIRMED: rollback ordering (already fixed in the same pass), the committer-date tie (--reverse has one-second resolution; a same-second replay could tie and win) -> two-pass then round-25 oldest-match, and the gated_tree-None cleanup skip breaking the invariant -> restore without the ownership test, loudly (round-20 precedence).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "not recorded",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-451",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 23 (Nexusmill gate_20261111-133515), 2 LOWs CONFIRMED: the same-second same-base replay tie - git metadata cannot order two token carriers sharing parent, tree and committer second; the reflog tie-break added (round-24 keyed it wrong, see EV-452). T31 pins the tie.",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "not recorded",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-452",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 24 (Nexusmill gate_20261111-134133), 2 MEDIUMs CONFIRMED (one class, both files): the round-23 tie-break keyed each candidate's NEWEST reflog occurrence, so a checkout-to-the-replay-and-back made ours reappear at index 0 and max() picked the REPLAY. Fixed per the reviewer's own fix: overwrite on EVERY hit (oldest occurrence wins; ours' oldest entry predates the replay's creation). T32 pins the exact interleaving (also measured: update-ref HEAD does NOT append to HEAD's reflog - the choreography uses checkout).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "not recorded",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-453",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 25 (Nexusmill gate_20261111-135137), 4 LOWs CONFIRMED: (1+2) the reflog fallback's 'commit:' filter missed the ROOT-commit form ('commit (initial):', also '(merge)/(amend)') - startswith('commit') now; T33 pins the dangling root commit. (3+4) the round-22 parent-keyed pass SHADOWED the mis-parent diagnosis (a same-base replay satisfied the parent key; the real mis-parented commit went undiagnosed while the tip reverted a sibling) - the parent-keyed pass RETIRED for oldest-match + reflog tie-break; T34 pins the shadowing. T33's debug also found: a deleted ref takes its reflog with it (reflog HEAD fails outright) -> fsck --unreachable fallback; and fsck's 'dangling commit' lines are on STDOUT while stderr carries notices (both streams scanned).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "not recorded",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-454",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 26 (Nexusmill gate_20261111-140556), 1 MEDIUM + 1 LOW: (1) MEDIUM CONFIRMED - the round-26 fsck fallback appended to _git_do.py copied the DRIVER's run(repo, ...) shape; this module has no `repo` name (constant REPO, run(*a) takes only git args), so the dangling path raised NameError BEFORE landed_commit=True and the cleanup restored the named paths while the commit existed (silent revert by the next plain commit). The battery could not reach it (T33 exercises only the importable twin) - T35 pins the choreography; a SECOND run(repo, ...) in the same block was caught by the still-failing T35 after the first fix. (2) LOW recorded as an accepted residual: a same-second token tie with NO reflog evidence falls back to traversal order (fail-closed downstream).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "MEDIUM",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-455",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 27 (Nexusmill gate_20261111-141647), 2 LOWs CONFIRMED: (1) a reachable replay of a dangling ORIGINAL also carries the token and can be the only --all hit - the run keyed its verdict on the replay (false destructive recipe) while the reflog/fsck fallbacks existed for exactly that case; fixed: when the selected match's first parent differs from the run's base, the dangling scans run before any verdict and a non---all carrier wins (the original); the scan extracted as shared _scan_dangling. (2) docstrings still advertised the retired parent-keyed pass; rewritten.",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "not recorded",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-456",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 28 (Nexusmill gate_20261111-142902), 3 findings CONFIRMED: (1+2) _scan_dangling's docstring said oldest-first but the list was reflog-newest-first with unordered fsck appended, and the call sites took extra[0] (newest) / scan[-1] (arbitrary) - sort by committer date ascending, fallback takes scan[0]; (3) the round-28 manifest write CLOBBERED the pre-existing bug-mode row for _git_do.py (the canonical shape is one row per path with an ADDITIVE modes table) - restored additively (bug + process).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "not recorded",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-457",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 29 (Nexusmill gate_20261111-143627), 3 LOWs CONFIRMED: (1+2) record accuracy in the process-review artifact - scope extended through round 30 and the closed-loop actions state where each artifact actually lives (battery = gitignored junk/ on disk; docket rows = colibri-code-review; memory rules = harness store); (3) the same-second tie kept the reflog's newest-first insertion order (stable sort) - secondary sort key = reflog oldest-occurrence position; the only unresolvable residual is a tie where OURS carries no reflog evidence at all (fail-closed).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "not recorded",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-458",
+     "date": "2026-11-11",
+     "commit": "Nexusmill (rounds 18-30 landed as 4e1bac9e)",
+     "file-remediated": "Nexusmill/fleet _git_do.py + tools/git_do_only.py (helper hardening arc)",
+     "finding": "Round 30 (Nexusmill gate_20261111-144222), 2 LOWs CONFIRMED: (1) the manifest process row's sha field must be the REVIEWED source's sha (the filename embeds it too) and the twin tools/git_do_only.py needed its own row - both fixed; (2) the capture-token lookup still runs before landed_commit=True, so ANY exception escaping _find_ours after landing takes the restore branch and stages a deletion of just-committed files (the round-26 impact shape without the NameError; trigger probability unproven, the guard ordering is the fix) - accepted as a recorded residual for the next helper tranche with the guard ordering as the specified fix.",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
+     "repo": "Nexusmill/fleet",
+     "layer": "gate-review",
+     "severity": "not recorded",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
+     ]
+    },
+    {
+     "id": "EV-459",
+     "date": "2026-11-11",
+     "commit": "fleet transplant PARKED (Nexusmill 4e1bac9e carries the same shape)",
+     "file-remediated": "_git_do.py direct path (BOTH twins), pre-existing defect",
+     "finding": "Fleet round 1 (gate_20261111-151320), MEDIUM CONFIRMED, PRE-EXISTING (predates the round-18..30 arc): the 'files you did not name' guard evaluates a staged-path list captured BEFORE the gated write-tree, while the commit takes the index as of the LATER write-tree - a sibling's concurrent `git add foreign.txt` in that window lands the foreign blob inside gated_tree, the post-gate re-verify then matches it (no refuse), and `git commit` sweeps the foreign file under this lane's message - the exact incident class the helper exists to prevent. Fix specified by the reviewer and accepted: compute the scope check from the SAME observation committed - the staged paths of gated_tree via the existing _tree_paths helper (unexpected = [s for s in _tree_paths(gated_tree) if not _covered(s, rel_paths)]) - deterministic window-closer; the fleet transplant commit is PARKED and the item returned to building per the owner's 3-round escalation order (a new defect class after the process review).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); fleet battery 27/27 (the window is not deterministically hookable end-to-end - the fix is verifiable by construction + _tree_paths unit coverage)",
+     "repo": "_git_do.py",
+     "layer": "gate-review",
+     "severity": "MEDIUM",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); fleet battery 27/27 (the window is not deterministically hookable end-to-end - the fix is verifiable by construction + _tree_paths unit coverage)"
+     ]
+    },
+    {
+     "id": "EV-460",
+     "date": "2026-11-11",
+     "commit": "PARKED (worktree attempt uncommitted; landed base = 4a10a9dc)",
+     "file-remediated": "_git_do.py direct path, EV-459 guard (round-32 attempt)",
+     "finding": "Round 32 (Nexusmill gate_20261111-160437), MEDIUM CONFIRMED: the round-32 two-observation guard (pre_wt_staged UNION snapshot-to-gated delta) still leaves the pre_wt_staged-to-snapshot window - a foreign add staged between the second observation and snapshot #1 is inside BOTH snapshot and gated_tree and the delta misses it. The reviewer's regression claim is PARTIALLY refuted (the old code's `staged` list was captured at the same post-add point, so the same window existed); the structural point stands: any check-then-act observation carries a TOCTOU gap. WINDOW-FREE FIX DESIGNED (next tranche): compare gated_tree against HEAD's tree (`diff-tree HEAD^{tree} gated_tree`), not run-local snapshots - the committed delta vs HEAD is fully explained by the caller's named paths or it is foreign, REGARDLESS of when it was staged (the pre-run delegation check remains as the fast path; unborn-base runs check all gated paths covered). The round-32 attempt remains on disk as an improvement (two windows closed vs the old one) but is uncommitted by design at the 3-round limit.",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery 28/28 (T36 pins the gate-window half)",
+     "repo": "_git_do.py",
+     "layer": "gate-review",
+     "severity": "MEDIUM",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery 28/28 (T36 pins the gate-window half)"
+     ]
+    },
+    {
+     "id": "EV-461",
+     "date": "2026-11-11",
+     "commit": "PARKED (rounds 35-37 attempt uncommitted; landed base = 0703817a + 4a10a9dc/0b2cac68 state)",
+     "file-remediated": "_git_do.py direct path, pre-gate baseline check (round-35..37 attempt)",
+     "finding": "Round 38 (Nexusmill gate_20261111-172914), LOW CONFIRMED: the pre-gate stale-tree refuse is TOO BROAD - a genuine no-op run (unchanged named paths; a sibling commit lands during the run with its changes UNDER a named path/directory, so the delta is fully covered) false-refuses exit 2 where the old code fell through to the no-op exit 0 ('nothing to commit (named paths unchanged)'). Fail-closed, no data loss, no wrong commit; the re-run exits 0. The reviewer found NO other substantiated defect in the round-35..37 change (the add-failure ordering, the no-op cleanup skip, and the driver's ignored-path warning all verified consistent with the contracts). FIX DESIGN for the next tranche: extend the pre-gate no-op condition from 'trees identical' to 'delta(pre_head^{tree}, gated_tree) fully covered' -> exit 0 without committing (their content is already in HEAD; committing the stale tree would revert it), with the cleanup skipped and the named paths reconciled to HEAD's tree. The 3-round limit stopped the arc; the worktree holds rounds 35-37 (strictly better than the landed bytes: the pre-gate no-op exits, the add-failure ordering, and the invariant amendment).",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery 30/30 (T36-T38 pass; the covered-delta no-op shape is not deterministically hookable end-to-end)",
+     "repo": "_git_do.py",
+     "layer": "gate-review",
+     "severity": "LOW",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery 30/30 (T36-T38 pass; the covered-delta no-op shape is not deterministically hookable end-to-end)"
+     ]
+    },
+    {
+     "id": "EV-462",
+     "date": "2026-11-11",
+     "commit": "PARKED (rounds 42-43 worktree bytes uncommitted; landed base = 0703817a + d1827390 state)",
+     "file-remediated": "_git_do.py (rounds 42-43: pre-gate classification + absent-cases cleanup)",
+     "finding": "Round 42 (Nexusmill gate_20261111-220046), 2 findings CONFIRMED and FIXED: (1) MEDIUM - the round-40 never-observed cleanup guard skipped the restore of a named path with a STAGED DELETION (absent from index AND gated tree, present in the snapshot); the deletion stayed staged for the next plain commit to sweep the file from the repo; FIXED by disjoint enumeration (absent everywhere = never observed, left alone; in snapshot but absent from index+gated = this run's staged deletion, RESTORED). (2) LOW - the pre-gate covered-delta refuse was unconditional; the benign mid-run-sibling shape (sibling's landed changes do not touch the named paths; delta = exactly this run's own staged changes) false-refused. FIXED: refuse only on CONFLICT (the sibling's base-to-pre_head delta intersects this run's delta paths); the benign shape proceeds.",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py 32/32 (T39/T40 sidecar + exact-bytes choreographies)",
+     "repo": "_git_do.py",
+     "layer": "gate-review",
+     "severity": "MEDIUM",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py 32/32 (T39/T40 sidecar + exact-bytes choreographies)"
+     ]
+    },
+    {
+     "id": "EV-463",
+     "date": "2026-11-11",
+     "commit": "PARKED (rounds 42-43 worktree bytes uncommitted)",
+     "file-remediated": "_git_do.py (rounds 42-43 continued + the round-43 on-disk fix)",
+     "finding": "Rounds 42-43 (Nexusmill gate_20261111-223904 + gate_20261111-225229), 4 findings: (1) MEDIUM CONFIRMED AND FIXED - the round-40 restructure moved the was-comparison inside the ownership else-branch, so the gated_tree-is-None cleanup path STOPPED restoring while its loud line claimed a restore (the git-add result stayed staged for the next plain commit to sweep); fixed on disk (restore without ownership, skip only never-observed paths); (2) LOW - the sweep-shape no-op exit asserted the sibling's commit 'has its own gate clearance' without evidence and printed no notarization report; fixed: loud NOT-NOTARIZED line + the skipped-cleanup caveat named; (3) LOW - the round-41 benign-shape PROCEED was unreachable (the EV-460 foreign check diffed base_head so the sibling's committed X appeared foreign, and the post-gate guard compared base_head); fixed: the EV-460 baseline and the post-gate guard re-based to PRE_HEAD (the commit's actual parent) + the unborn-base conflict check uses pre_head's own paths; (4) LOW - the covered-delta not-staged fall-through did not reach the no-op branch (it hit the foreign check first) and the refusal message direction was wrong; PRE-EXISTING behavior, contract text now states it honestly. ARC STOPPED at round 4 of the owner's 3-round limit; the item carries a structural recommendation: _git_do.py has absorbed 20+ review rounds - patching converges no further; a colibri PROCESS review of the whole file (or a class-based rewrite delegating everything through the scratch-index driver) is the next move, owner decision.",
+     "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py 32/32 (T39/T40 sidecar + exact-bytes choreographies); battery T40 asserts restoration + no-revert + the accurate refusal",
+     "repo": "_git_do.py",
+     "layer": "gate-review",
+     "severity": "MEDIUM",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py 32/32 (T39/T40 sidecar + exact-bytes choreographies); battery T40 asserts restoration + no-revert + the accurate refusal"
+     ]
+    },
+    {
+     "id": "EV-464",
+     "date": "2026-11-12",
+     "commit": "PARKED (health-service round-2 gated commit in flight)",
+     "file-remediated": "health-service src/context.rs, src/main.rs, src/state.rs",
+     "finding": "Gate round 1 (gate_20261111-171259) BLOCK, 9 findings: 8 fixed (context.rs: placeholder Display false-success, empty battery healthy:true, unreadable battery early-return dropped the ledger section, staleness computed but never carried, corrupt ledger byte-identical to zero-work, stale_seconds from wall clock not the supplied now; main.rs redundant clap default_value on a SetTrue bool; state.rs re-mute rewrote the mute timestamp + unreachable already-muted branch, sibling unmute branch equally unreachable). Finding 6 (adversary_audit.py uncommitted-baseline->ROOT) REBUTTED: vendor sync of the canonical Tools auditor demanded by gate_20261107-080450; this repo's baseline is COMMITTED (ROOT), the flagged trigger cannot occur; reverting reopens the working-tree bypass. LATER ROUNDS (same arc): gate_20261112-000655 (5 findings: heredoc-guard backslash bypass in the RIDING apparatus file; mute/unmute/muted false-success exits; corrupt-mute-as-empty display; toggle_mute RMW race; read_battery absent-vs-unreadable collapse) - all fixed. ARC REACHED 3 BLOCK VERDICTS -> owner-order escalation: colibri process review landed as health-service 6dcf230 (docs/PROCESS_REVIEW_2026-11-12_F1T2_GATE_ARC.md; rules R1 one-commit-one-tranche / R2 non-regression-findings=shrink-surface / R3 writer-reader-parity-before-first-dispatch). Split landing followed: A0 docs CLEAR; commit A (feature files) drew gate_20261112-003202 (4 findings, ALL inside the newest fix's own lines - convergent: config-error exits + empty-id false 'already muted'), fixed; review bytes shrank 10538 -> 5553 -> 2536 -> 3343 across rounds. ARC OUTCOME: process review landed (6dcf230) + amendments P5/P6 (b293ab7) and P7 (8054ad5); commit A landed CLEAR as 5dab7bb after two more convergent rounds (003202 config-error exits + empty id; 004026 missing-ledger zero section + all-skipped battery; 004819 legacy array migration + text-renderer twin parity; 005927 cadence half-port) - tests 187 -> 202. Commit B (apparatus rider) drew VERDICT: WARN (gate_20261112-012009, 3 LOW findings: the finding-6 vendored-auditor class again, an uncertain/inert jcm_mark precondition, and RULE 2's documented name-obfuscation unsoundness) and the gate then EXITED 1 SILENTLY - no verdict line, no disposition, contradicting the documented WARN-EVIDENCE LAW ('a WARN clearance lands a commit'). GATE DEFECT for the Tools gate lane: cmd_run dies between the review-attempt stderr log and print(text) on the WARN path (suspects: _warn_proven_low or _staged_keys). B PARKED with its WARN verdict recorded; rider re-lands after the gate fixes WARN handling.",
+     "self_caught": "The round-2 hostile diff review found what the gate missed: state::save_muted wrote muted.json as a JSON ARRAY while the live daemon's reader (toast::load_muted, T1) parses a JSON OBJECT - every healthsvc mute was invisible to the daemon (fail-open empty set). Fixed to the daemon's {id: RFC3339} shape; pinned by a test calling the daemon's ACTUAL reader (RED on the old writer). Also is_muted was dead code claimed as a feature - now production-used by toggle_mute. Tests 187 -> 195 green.",
+     "status": "A landed CLEAR 5dab7bb; B parked on gate WARN-handling defect",
+     "repo": "health-service",
+     "layer": "gate-review",
+     "severity": "LOW",
+     "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
+     "refs": [
+      "health-service .adversary/reviews/gate_20261111-171259.md",
+      "health-service docs/PROCESS_REVIEW_2026-11-12_F1T2_GATE_ARC.md"
+     ]
+    },
+    {
+     "id": "EV-465",
+     "date": "2026-11-12",
+     "commit": "Nexusmill 1d1b7b0e",
+     "file-remediated": "Nexusmill _git_do.py (scratch-index rewrite, round 1)",
+     "finding": "Gate round 1 of the owner-approved rewrite (gate_20261112-000156, BLOCK, @preset/gate-minimax-m3-1-flash), 2 findings: (1) MEDIUM - deletions under a named DIRECTORY never reconciled: the reconcile set carried the raw directory string, which is not an index entry, so verify_and_repair's deletion branch never fired and the stale shared-index entry resurrected the deleted file on the next plain commit; the same raw string also fed _stage_head_blob a 040000 tree entry (cacheinfo failure, exit 1). (2) LOW - the scratch temp dir leaked on the enter_scratch/freeze_tree failure paths (outside the try/finally).",
+     "self_caught": "T49 written RED-first reproduced BOTH symptoms (rc=1, stale entry kept) before any fix. Fix: the reconcile set is the union of named-area FILES in the frozen tree AND the base tree (the base side carries deletions; ls-tree -r yields file paths only, so no 040000 shape reaches the engine); dispose() before both failure raises.",
+     "status": "remediated-cleared (round 3 CLEAR, adjudication fixed=5)",
+     "layer": "gate-review BLOCK",
+     "severity": "MEDIUM + LOW",
+     "author_initially": "not disputed - both findings CONFIRMED against the code (T49 written RED-first) before any fix",
+     "resolution": "remediated in Nexusmill 1d1b7b0e (gate round 3 CLEAR; adjudication fixed=5)",
+     "refs": [
+      "Nexusmill .adversary/reviews/gate_20261112-000156.md",
+      "Nexusmill .adversary/reviews/gate_20261112-002848.md (round-3 CLEAR; commit 1d1b7b0e notarized)",
+      "Nexusmill junk/test_git_do_round_20261110.py (T49)"
+     ]
+    },
+    {
+     "id": "EV-466",
+     "date": "2026-11-12",
+     "commit": "Nexusmill 1d1b7b0e",
+     "file-remediated": "Nexusmill _git_do.py (scratch-index rewrite, round 2)",
+     "finding": "Gate round 2 (gate_20261112-001837, WARN), 3 LOW: (1) the shared-index write-tree guard can refuse a run the scratch architecture makes safe, and the refusal message misattributed the cause (the frozen scratch index, the one that matters, had not changed); (2) the module docstring's shared-index byte-identical / never-writes-it invariant was overstated (git write-tree refreshes the index file's cache-tree bookkeeping); (3) the unborn-repo no-op skipped the exit-0 path and ended in a paid gate review plus a guaranteed-failing commit (exit 2).",
+     "self_caught": "All three addressed without weakening the pinned T36 contract: the guard is KEPT (owner-approved spec, advisory-strict) but the message now names the SHARED index and states the design; the invariant is reworded to entry level (no shared index ENTRY is ever created, modified, or removed by this run); the empty-ours-delta no-op now covers the unborn shape (exit 0 before any gate spend).",
+     "status": "remediated-cleared (round 3 CLEAR first try)",
+     "layer": "gate-review WARN",
+     "severity": "LOW x3",
+     "author_initially": "not disputed - all three confirmed; the advisory-strict guard was kept BY DESIGN (owner-approved spec) and its message corrected rather than the guard removed",
+     "resolution": "remediated in Nexusmill 1d1b7b0e (gate round 3 CLEAR first try)",
+     "refs": [
+      "Nexusmill .adversary/reviews/gate_20261112-001837.md",
+      "Nexusmill .adversary/reviews/gate_20261112-002848.md (round-3 CLEAR; commit 1d1b7b0e notarized)",
+      "Nexusmill docs/design/2026-11-11-git-do-rewrite-design.md"
+     ]
+    },
+    {
+     "id": "EV-467",
+     "date": "2026-11-12",
+     "commit": "Nexusmill fbe3e10b",
+     "file-remediated": "Nexusmill _git_do.py + tools/git_do_only.py (fleet-transplant fix tranche)",
+     "finding": "The fleet transplant's gate (fleet gate_20261112-004835 BLOCK) caught 3 findings in validation code carried verbatim from the pre-rewrite helper: (1) MEDIUM ls-files --error-unmatch glob-read the raw name, so a deleted tracked file with glob metacharacters false-refused 'not tracked'; (2) LOW claimed check-ignore globs its argument - REFUTED; (3) LOW an ignored file under a named DIRECTORY was silently skipped while a directly-named one is refused. The fix tranche then ran its own 3 rounds (010556 WARN: the warning mixed shared/scratch views; 011203 BLOCK: plain check-ignore consults the index so a force-added ignored file slipped - CONFIRMED; plus the pattern-claim again - REFUTED; 012023 WARN: the same pattern-claim re-raised with the reviewer requesting exact-shape re-verification). Fixing finding (1) also exposed a deeper root cause by measurement: rev-parse HEAD:<path> ECHOES the argument at rc=0 for missing bracket-named paths (EV-420 echo-trap, third form), poisoning the driver reconcile's in-HEAD test.",
+     "layer": "gate-review (fleet BLOCK + tranche WARN/BLOCK/WARN)",
+     "severity": "MEDIUM x2 + LOW x5 across the arc",
+     "author_initially": "fleet findings accepted on verification; the check-ignore pattern-claim disputed from round 2 and settled by EXECUTION, not prose",
+     "self_caught": "T53 executes the EXACT disputed invocation shape (ignored bracket-named file under a named dir, path from ls-files -o output, labeled via the warning) - the warning names it on unfixed bytes: the pattern-claim refuted by execution. T50/T52 RED->GREEN pin the confirmed fixes; the rev-parse echo-trap was probed empirically before the driver fix.",
+     "resolution": "remediated in Nexusmill fbe3e10b + 286686e4: literal ls-files guard; the ignored-set warning via the PATTERN-FREE set-difference construction (ls-files -o minus ls-files -o --exclude-standard in the scratch view - process-review rule 1: a diagnostic built on a semantically-disputed call burns rounds); driver _head_entry via ls-tree literal replaces every rev-parse <rev>:<path> existence test; a NON-ignored GIT_DO_MSG_FILE under a named path is refused loudly (T54 - the engine reserves its --msg-file, F5). The byte-identical valve commit was dedup-replayed by the gate (identical response sha), so the preferred construction shipped instead of the measured-correct-but-disputed bytes; the fleet-r2 tranche additionally reworded the refutation notes as neutral documentation (gate_20261112-015900, WARN on form).",
+     "refs": [
+      "fleet .adversary/reviews/gate_20261112-004835.md",
+      "Nexusmill .adversary/reviews/gate_20261112-010556.md",
+      "Nexusmill .adversary/reviews/gate_20261112-011203.md",
+      "Nexusmill .adversary/reviews/gate_20261112-012023.md",
+      "Nexusmill .colibri_reviews/_git_do__process__6ad53bff.md",
+      "Nexusmill junk/test_git_do_round_20261110.py (T50-T53)",
+      "Nexusmill .adversary/reviews/gate_20261112-013927.md (fbe3e10b CLEAR)",
+      "Nexusmill .adversary/reviews/gate_20261112-020438.md (286686e4 CLEAR)",
+      "Nexusmill .adversary/reviews/gate_20261112-015900.md (comment-form WARN)"
+     ],
+     "status": "remediated-cleared (fbe3e10b; colibri process review pass2)"
     }
   ]
 }
