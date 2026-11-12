@@ -7103,6 +7103,29 @@
    "refs": [
     "paid ladder (gate-minimax-m3-1-flash tier-2)"
    ]
+  },
+  {
+   "id": "EV-478",
+   "date": "2026-11-12",
+   "commit": "work e404bbb (park record); Tools tranche UNCOMMITTED (parked)",
+   "file-remediated": "Tools autoland/workitem.py + workitem_selftest.py (built this session; rounds 1-4 remediated RED-first, round 5 parked)",
+   "finding": "The 5-round arc on the new workitem module (item nexusmill/zcode-agentcomms-coordination): r1 4 findings (HIGH: verdict from the pre-publish snapshot - older-claims-later lost; TOCTOU; heartbeat erased repos; malformed-row DoS); r2 4 (unobserved-claim false-held; created_at unvalidated; trailing separators; PLUS the reviewer's oldest-kept premise REFUTED from the transport source - DESC LIMIT + reversed keeps the NEWEST - which exposed the real 200 clamp); r3 7 (in-live != is-holder: loser heartbeat backdoor, heartbeat_mine renewing lost claims, status_mine listing not-held; import crash on bad knobs; fake oldest-kept; inbox silent drop; truncated false-positive at exactly LIMIT); r4 5 (LIST_LIMIT>=200 blinds the +1 probe; aggregates drop truncated; heartbeat_mine masks degraded-local; CONFIG_ERROR or-drops); r5 3 UNFIXED-PARKED (not-holder return drops flags; manifest binds the process review to pre-fix sha; stale module docstring). Every round real; severity fell monotonically; the code was 58/58 green and live-verified while STILL collecting findings - the reviews audit stated contracts (comments/flags/aggregates), not just logic.",
+   "layer": "gate-review (5 rounds: 160306/160729/161409/161855/162515)",
+   "severity": "1 HIGH + 11 MEDIUM + 9 LOW across the arc",
+   "author_initially": "all findings accepted on verification; exactly one premise REFUTED by reading the transport source (newest-kept, not oldest-kept) - which still yielded a real defect (the clamp)",
+   "self_caught": "none pre-dispatch - the module was written test-first (58 rows) and the gate still found contract-surface defects the battery pinned only after each round; the arc IS the evidence that logic-tests do not cover stated-contract divergence",
+   "resolution": "rounds 1-4 remediated same-session RED-first (battery 13 -> 58); at round 4 the 3-round law fired and a colibri process review ran (Tools .colibri_reviews/autoland__workitem.py__process__24c3181a.md) whose sanctioned single re-attempt (r5) BLOCKed -> the Tools tranche PARKED on disk (work e404bbb records it; unblock options a/b/c for the owner). Process rules banked: PR-1 no comment asserting unshipped behavior; PR-2 a new honesty contract propagates to EVERY consumer of the changed producer in the same tranche; PR-3 knobs that blind a probe are refused at parse; PR-4 at the third BLOCK the fix tranche is not committed - the process review runs on the uncommitted bytes (this arc fired one round late; the recurrence screen should catch it).",
+   "refs": [
+    "Tools .adversary/reviews/gate_20261112-160306.md",
+    "Tools .adversary/reviews/gate_20261112-160729.md",
+    "Tools .adversary/reviews/gate_20261112-161409.md",
+    "Tools .adversary/reviews/gate_20261112-161855.md",
+    "Tools .adversary/reviews/gate_20261112-162515.md",
+    "Tools .colibri_reviews/autoland__workitem.py__process__24c3181a.md",
+    "work nexusmill/zcode-agentcomms-coordination/PARKED_TOOLS_TRANCHE.md (e404bbb)",
+    "work nexusmill/zcode-agentcomms-coordination/live_transcript_2026-11-12.md"
+   ],
+   "status": "parked-awaiting-owner (rounds 1-4 remediated; round 5 findings open on disk)"
   }
  ]
 }
