@@ -6795,7 +6795,7 @@
     {
      "id": "EV-460",
      "date": "2026-11-11",
-     "commit": "PARKED (worktree attempt uncommitted; landed base = 4a10a9dc)",
+     "commit": "Nexusmill 0703817a (window-free foreign check) - VERIFIED IN GIT",
      "file-remediated": "_git_do.py direct path, EV-459 guard (round-32 attempt)",
      "finding": "Round 32 (Nexusmill gate_20261111-160437), MEDIUM CONFIRMED: the round-32 two-observation guard (pre_wt_staged UNION snapshot-to-gated delta) still leaves the pre_wt_staged-to-snapshot window - a foreign add staged between the second observation and snapshot #1 is inside BOTH snapshot and gated_tree and the delta misses it. The reviewer's regression claim is PARTIALLY refuted (the old code's `staged` list was captured at the same post-add point, so the same window existed); the structural point stands: any check-then-act observation carries a TOCTOU gap. WINDOW-FREE FIX DESIGNED (next tranche): compare gated_tree against HEAD's tree (`diff-tree HEAD^{tree} gated_tree`), not run-local snapshots - the committed delta vs HEAD is fully explained by the caller's named paths or it is foreign, REGARDLESS of when it was staged (the pre-run delegation check remains as the fast path; unborn-base runs check all gated paths covered). The round-32 attempt remains on disk as an improvement (two windows closed vs the old one) but is uncommitted by design at the 3-round limit.",
      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery 28/28 (T36 pins the gate-window half)",
@@ -6805,12 +6805,14 @@
      "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
      "refs": [
       "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery 28/28 (T36 pins the gate-window half)"
-     ]
+     ],
+    "resolution": "LANDED as Nexusmill 0703817a, VERIFIED IN GIT 2026-11-12: that commit implements diff-tree HEAD^{tree} vs gated_tree - the delta against the object that will actually be committed, which IS the window-free design. Then SUPERSEDED by the scratch-index rewrite (1d1b7b0e), where the committed tree is a frozen object.",
+    "status": "landed 0703817a (verified in git), then superseded by 1d1b7b0e"
     },
     {
      "id": "EV-461",
      "date": "2026-11-11",
-     "commit": "PARKED (rounds 35-37 attempt uncommitted; landed base = 0703817a + 4a10a9dc/0b2cac68 state)",
+     "commit": "Nexusmill 0703817a (the window-free fix itself) + 1d1b7b0e (rewrite)",
      "file-remediated": "_git_do.py direct path, pre-gate baseline check (round-35..37 attempt)",
      "finding": "Round 38 (Nexusmill gate_20261111-172914), LOW CONFIRMED: the pre-gate stale-tree refuse is TOO BROAD - a genuine no-op run (unchanged named paths; a sibling commit lands during the run with its changes UNDER a named path/directory, so the delta is fully covered) false-refuses exit 2 where the old code fell through to the no-op exit 0 ('nothing to commit (named paths unchanged)'). Fail-closed, no data loss, no wrong commit; the re-run exits 0. The reviewer found NO other substantiated defect in the round-35..37 change (the add-failure ordering, the no-op cleanup skip, and the driver's ignored-path warning all verified consistent with the contracts). FIX DESIGN for the next tranche: extend the pre-gate no-op condition from 'trees identical' to 'delta(pre_head^{tree}, gated_tree) fully covered' -> exit 0 without committing (their content is already in HEAD; committing the stale tree would revert it), with the cleanup skipped and the named paths reconciled to HEAD's tree. The 3-round limit stopped the arc; the worktree holds rounds 35-37 (strictly better than the landed bytes: the pre-gate no-op exits, the add-failure ordering, and the invariant amendment).",
      "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery 30/30 (T36-T38 pass; the covered-delta no-op shape is not deterministically hookable end-to-end)",
@@ -6820,7 +6822,9 @@
      "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
      "refs": [
       "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery 30/30 (T36-T38 pass; the covered-delta no-op shape is not deterministically hookable end-to-end)"
-     ]
+     ],
+    "resolution": "CORRECTED 2026-11-12 from git: the earlier text said 'PARKED (rounds 35-37 attempt uncommitted; landed base = 0703817a)' - wrong on both counts. 0703817a IS the window-free fix, not merely a base; and the rounds 35-37 pre-gate baseline check is NOT in HEAD (0 occurrences) because the scratch-index rewrite (1d1b7b0e) replaced that architecture entirely.",
+    "status": "superseded by the rewrite (1d1b7b0e); 0703817a was the landed fix"
     },
     {
      "id": "EV-462",
