@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "e07a4f7a227e5f2103a576cde04f6b4934767783",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261112-141109",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "e3e0b95a148b606cadac05c3ce7d8b7ad213955ad1da24c340eb8702426d487f",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "WARN",
+   "when": "20261112-141106",
+   "artifact": ".adversary\\reviews\\gate_20261112-141106.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261112-141106.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 2499, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\n## Findings\r\n\r\n**1. LOW \u2014 `docs/GATE_EVIDENCE_DOCKET.md`, the new count note**\r\n> `> carries **463 entries** (EV-001..EV-471 plus named rows); the per-row list below is the`\r\n> `> 2026-09-16 snapshot (95 rows) and is NOT the current count.`\r\n\r\nTrigger: read the list the note describes. It is not a 95-row 2026-09-16 snapshot: the same file's per-row list continues past EV-095 with EV-096\u2013EV-120 (2026-10 dates) and with the later EV-152\u2026EV-468 sections, i.e. far more than 95 entries, and the section header it annotates is `## The scoreboard (as of 2026-09-16)` only nominally. Impact: the change introduces a second, dated, confident count claim (\"95 rows\") that is false against the bytes in the same file, so a reader auditing how many catches exist gets a wrong number from the \"readable summary\" even though the JSON is declared the row of record. Informational only (no code/data path), so LOW.\r\n\r\n**2. LOW \u2014 `docs/GATE_EVIDENCE_DOCKET.md`, EV-464 row**\r\n> `+   - **EV-464** (health-service lane, 2026-11-11/12) that lane's own round-1 row: 9 findings (8 fixed, 1 rebutted with vendor-sync evidence) plus a self-caught mute-file shape defect; status CLOSED - gate-warn fixed (Tools 9b70490 + NM 9232f02f), rider B LANDED f4bbfe8 (per the machine row, verified 2026-11-12)s own lane's commit, carried in this tranche because both parked together.`\r\n\r\nTrigger: read the sentence as written. The parenthesis `(per the machine row, verified 2026-11-12)` is closed, and the following text is the dangling fragment `s own lane's commit` \u2014 the attribution clause the old row had (`attributed to its own lane's commit`) has been broken, leaving `f4bbfe8` unattributed to any lane and a malformed `)s` fragment in the sentence. Impact: the row of record for EV-464 no longer states which lane's commit `f4bbfe8` is, in the same sentence that declares the row CLOSED; the prose is broken, but this is informational and does not affect the machine-readable docket.\r\n\r\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261112-141106.md": {
+   "embedded": "4772f2e3839ff21bf7c9b5ed2284f437f49037fd67af667dc31ed7b9f9ed7f17",
+   "disk": "4772f2e3839ff21bf7c9b5ed2284f437f49037fd67af667dc31ed7b9f9ed7f17"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "c83cf9fca5b44662b6b8d601921ebdb268b62dfdce3c1bb3fdcc70f579d78bd0"
+}
