@@ -6576,7 +6576,8 @@
    "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
    "repo": "Nexusmill/fleet",
    "layer": "gate-review",
-   "severity": "not recorded",
+   "severity": "MEDIUM",
+   "resolution": "severity derived 2026-11-12 from gate_20261111-120921.md (fleet) with the fixed _parse_findings (heading blocks, MAX DECLARED) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e (rounds 18-30 arc)",
    "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
    "refs": [
     "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -6621,7 +6622,8 @@
    "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
    "repo": "Nexusmill/fleet",
    "layer": "gate-review",
-   "severity": "not recorded",
+   "severity": "MEDIUM",
+   "resolution": "severity derived 2026-11-12 from gate_20261111-130421.md with the fixed _parse_findings (heading blocks, MAX DECLARED) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e (rounds 18-30 arc)",
    "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
    "refs": [
     "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -6651,7 +6653,8 @@
    "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
    "repo": "Nexusmill/fleet",
    "layer": "gate-review",
-   "severity": "not recorded",
+   "severity": "MEDIUM",
+   "resolution": "severity derived 2026-11-12 from gate_20261111-132413.md with the fixed _parse_findings (heading blocks, MAX DECLARED) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e (rounds 18-30 arc)",
    "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
    "refs": [
     "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -6666,7 +6669,8 @@
    "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
    "repo": "Nexusmill/fleet",
    "layer": "gate-review",
-   "severity": "not recorded",
+   "severity": "LOW",
+   "resolution": "severity derived 2026-11-12 from gate_20261111-133515.md after the named-bold finding form (`**Finding N — SEV — ...**`) was added to _parse_findings (Tools, 2026-11-12) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e",
    "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
    "refs": [
     "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -6681,7 +6685,8 @@
    "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
    "repo": "Nexusmill/fleet",
    "layer": "gate-review",
-   "severity": "not recorded",
+   "severity": "MEDIUM",
+   "resolution": "severity derived 2026-11-12 from gate_20261111-134133.md with the fixed _parse_findings (heading blocks, MAX DECLARED) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e (rounds 18-30 arc)",
    "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
    "refs": [
     "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -6696,7 +6701,8 @@
    "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
    "repo": "Nexusmill/fleet",
    "layer": "gate-review",
-   "severity": "not recorded",
+   "severity": "LOW",
+   "resolution": "severity derived 2026-11-12 from gate_20261111-135137.md with the fixed _parse_findings (heading blocks, MAX DECLARED) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e (rounds 18-30 arc)",
    "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
    "refs": [
     "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -6726,7 +6732,8 @@
    "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
    "repo": "Nexusmill/fleet",
    "layer": "gate-review",
-   "severity": "not recorded",
+   "severity": "LOW",
+   "resolution": "severity derived 2026-11-12 from gate_20261111-141647.md with the fixed _parse_findings (heading blocks, MAX DECLARED) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e (rounds 18-30 arc)",
    "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
    "refs": [
     "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -6741,7 +6748,8 @@
    "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
    "repo": "Nexusmill/fleet",
    "layer": "gate-review",
-   "severity": "not recorded",
+   "severity": "MEDIUM",
+   "resolution": "severity derived 2026-11-12 from gate_20261111-142902.md with the fixed _parse_findings (heading blocks, MAX DECLARED) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e (rounds 18-30 arc)",
    "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
    "refs": [
     "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -6756,7 +6764,8 @@
    "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
    "repo": "Nexusmill/fleet",
    "layer": "gate-review",
-   "severity": "not recorded",
+   "severity": "LOW",
+   "resolution": "severity derived 2026-11-12 from gate_20261111-143627.md with the fixed _parse_findings (heading blocks, MAX DECLARED) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e (rounds 18-30 arc)",
    "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
    "refs": [
     "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -6771,7 +6780,8 @@
    "source": "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)",
    "repo": "Nexusmill/fleet",
    "layer": "gate-review",
-   "severity": "not recorded",
+   "severity": "LOW",
+   "resolution": "severity derived 2026-11-12 from gate_20261111-144222.md with the fixed _parse_findings (heading blocks, MAX DECLARED) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e (rounds 18-30 arc)",
    "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
    "refs": [
     "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -6949,6 +6959,54 @@
     "work f252bc8 (the corrected registration, gate CLEAR + notarized)"
    ],
    "status": "remediated-cleared (f252bc8)"
+  },
+  {
+   "id": "EV-469",
+   "date": "2026-11-12",
+   "commit": "Tools tranche A' PARKED at round 3 (gate_20261112-140049; bytes on disk, battery 284/284; landing follows the process-review path)",
+   "file-remediated": "Tools adversary-gate/adversary_gate.py + gate_selftest.py (the parked twin-parity label fix, remediated on disk)",
+   "finding": "Round 1 (gate_20261112-132502), MEDIUM CONFIRMED: the parked File:/Lines-per-symbol continuation-label fix was FAIL-OPEN - an absorbed File paragraph that DECLARES its severity after the file cite (`File: `a.py:12` - HIGH: ...`) was silently downgraded to the heading's severity (_block_severity counts paragraph severities only at the lead, and the label strip leaves a backticked-path lead _SEV_LEAD_RE rejects); a reviewer-labeled HIGH was dropped from the severity set and the WARN was authorized. Fixed on disk with a file-anchored declaration site (_SEV_FILE_LEAD_RE): a file-like lead followed by one separator and the severity counts; prose never does.",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); battery 282/282 at the round-1 fix (file_label_paragraph_declared_high_* RED-proven first)",
+   "repo": "Tools",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "resolution": "remediated on disk (file-anchored declaration site + two selftest pins); tranche parked at the 3-round limit before landing",
+   "status": "fixed on disk, tranche PARKED at round 3 (3-round law); process review pending",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); battery 282/282 at the round-1 fix (file_label_paragraph_declared_high_* RED-proven first)"
+   ]
+  },
+  {
+   "id": "EV-470",
+   "date": "2026-11-12",
+   "commit": "Tools tranche A' PARKED at round 3 (gate_20261112-140049; bytes on disk, battery 284/284)",
+   "file-remediated": "Tools adversary-gate/gate_selftest.py (the parked twin-parity fixture)",
+   "finding": "Round 1 (gate_20261112-132502), LOW CONFIRMED: the parked fixture's File paragraph cited an UNSTAGED file (_git_do.py vs _vfiles=['a.py']) so pre-change the paragraph was dropped entirely and the two new tests could not fail - a vacuous regression fence. Fixed on disk: the paragraph re-cites the staged a.py:12; vacuity PROOF run against the pre-label parser (the parse yields a second non-LOW row, so the parked assertion fails pre-change).",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); vacuity proof in the session junk (pre-label parse shown failing)",
+   "repo": "Tools",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "resolution": "remediated on disk (staged-file re-cite + proven non-vacuous); tranche parked at the 3-round limit before landing",
+   "status": "fixed on disk, tranche PARKED at round 3 (3-round law); process review pending",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); vacuity proof in the session junk (pre-label parse shown failing)"
+   ]
+  },
+  {
+   "id": "EV-471",
+   "date": "2026-11-12",
+   "commit": "Tools tranche A' PARKED at round 3 (gate_20261112-140049; bytes on disk, battery 284/284)",
+   "file-remediated": "Tools adversary-gate/adversary_gate.py (_SEV_FILE_LEAD_RE, the round-1 fix's own regex)",
+   "finding": "Round 2 (gate_20261112-134626), MEDIUM CONFIRMED (the round-1 fix's own regex): _SEV_FILE_LEAD_RE accepted ANY bare word as the 'file' lead, so common prose shapes counted as declarations - `Impact: latency: HIGH under load.` stripped to `latency: HIGH ...` and matched token+separator+severity, falsely collapsing an all-LOW WARN to BLOCK; the round-1 control only covered a phrasing the regex happened to miss. Fixed on disk per the reviewer's prescription: the lead must be FILE-LIKE (a quoted path, a dotted path, or path:line); both prose counter-examples pinned (prose_subject_severity_lead_stays_low, prose_subject_dash_severity_lead_stays_low).",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); battery 284/284 (the two prose pins RED-proven against the round-1 regex)",
+   "repo": "Tools",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "resolution": "remediated on disk (file-like lead requirement: quoted path | dotted path | path:line)",
+   "status": "fixed on disk, tranche PARKED at round 3 (3-round law); process review pending",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); battery 284/284 (the two prose pins RED-proven against the round-1 regex)"
+   ]
   }
  ]
 }
