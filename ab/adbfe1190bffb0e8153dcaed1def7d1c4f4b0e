@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "abadbfe1190bffb0e8153dcaed1def7d1c4f4b0e",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261112-163041",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "fc7f2ed6eb0ed3ee77344a89332fea3c6128aa6b55ce730810fe33dbecdaaf06",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "WARN",
+   "when": "20261112-163036",
+   "artifact": ".adversary\\reviews\\gate_20261112-163036.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261112-163036.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1722, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\n**Finding 1 \u2014 LOW \u2014 `docs/gate_evidence.json` (EV-478 row, `\"severity\"` field) and `docs/GATE_EVIDENCE_DOCKET.md` (EV-478 bullet)**\r\n\r\nQuoted lines (JSON):\r\n\r\n`    \"severity\": \"1 HIGH + 11 MEDIUM + 9 LOW across the arc\",`\r\n\r\nand, from the same row's `\"finding\"` field:\r\n\r\n`\"The 5-round arc on the new workitem module (item nexusmill/zcode-agentcomms-coordination): r1 4 findings (HIGH: verdict from the pre-publish snapshot - older-claims-later lost; TOCTOU; heartbeat erased repos; malformed-row DoS); r2 4 (unobserved-claim false-held; created_at unvalidated; trailing separators; PLUS the reviewer's oldest-kept premise REFUTED from the transport source - DESC LIMIT + reversed keeps the NEWEST - which exposed the real 200 clamp); r3 7 (in-live != is-holder: loser heartbeat backdoor, heartbeat_mine renewing lost claims, status_mine listing not-held; import crash on bad knobs; fake oldest-kept; inbox silent drop; truncated false-positive at exactly LIMIT); r4 5 (LIST_LIMIT>=200 blinds the +1 probe; aggregates drop truncated; heartbeat_mine masks degraded-local; CONFIG_ERROR or-drops); r5 3 UNFIXED-PARKED (not-holder return drops flags; manifest binds the process review to pre-fix sha; stale module docstring). Every round real; severity fell monotonically; the code was 58/58 green and live-verified while STILL collecting findings - the reviews audit stated contracts (comments/flags/aggregates), not just logic.\"`\r\n\r\nQuoted lines (Markdown):\r\n\r\n`   - **EV-478** (1 HIGH + 11 MEDIUM + 9 LOW, 2026-11-12, 5-round workitem arc) the new cross-agent coordination module was 58/58 test-green and live-verified on Postgres while STILL collecting real findings every round - the reviews audit stated contracts (comments, honesty flags, aggregates), not just logic: verdict-from-pre-publish-snapshot, loser-heartbeat backdoor, aggregates dropping the truncated flag, a REFUTED oldest-kept premise that exposed the real 200 clamp, and finally the process artifact itself (manifest bound to pre-fix sha). Rounds 1-4 remediated RED-first; the 3-round law fired at 4, the process review's single sanctioned re-attempt BLOCKed at 5, and the Tools tranche PARKED on disk (work e404bbb) awaiting the owner. Rules PR-1..PR-4 banked.`\r\n\r\n**Trigger / impact:** the two staged rows disagree with themselves on the count of findings. The `\"severity\"` field totals 21 findings (1 HIGH + 11 MEDIUM + 9 LOW), while the row's own `\"finding\"` enumeration lists 4 + 4 + 7 + 5 + 3 = 23 per-round items (22 if the explicitly REFUTED r2 premise is not counted as a catch). Nothing in the row states which counting basis produces 21. Because this docket is the stated machine-readable record of \"everything the adversary catches\" \u2014 and this repository has repeatedly treated exactly this class as a defect (EV-017 \"stale count\" and EV-411 \"stale-count class\" are both recorded rows) \u2014 a consumer that reads the severity tally as the catch count under-reports the arc by at least one (possibly two) findings, while the accompanying Markdown repeats the same unverified total. The impact is informational/governance-data only (no runtime or money path), so this is LOW; if the intended total is 23 (or 22), the severity tally and both Markdown/JSON summaries need correcting before the row is treated as the record.\r\n\r\nVERDICT: WARN"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261112-163036.md",
+  "outcomes": {
+   "cleared-unedited": 5
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261112-163036.md": {
+   "embedded": "2a66b45784086f0d1e1ea360c1034bb961fb14d9526c8f0a549b2163ffeb14f1",
+   "disk": "2a66b45784086f0d1e1ea360c1034bb961fb14d9526c8f0a549b2163ffeb14f1"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "1d857aef3062131fba04d82b7d639edcd5149910ddc75f849e21f5e48bc35774"
+}
