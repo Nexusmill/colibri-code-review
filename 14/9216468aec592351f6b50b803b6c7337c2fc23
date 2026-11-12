@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "149216468aec592351f6b50b803b6c7337c2fc23",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261112-112806",
+ "files": {
+  ".mcp.json": {
+   "sha": "d8e397af03b5b032f21d0aa967086f0c78b33c87b76f2e9898ae0a144df7de02",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "WARN",
+   "when": "20261112-112802",
+   "artifact": ".adversary\\reviews\\gate_20261112-112802.md"
+  },
+  "docs/gate_evidence.json": {
+   "sha": "9e186faaac78ed0076c80c571e2db963c27c9f07098c08aaa2da50903bdb6778",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "WARN",
+   "when": "20261112-112802",
+   "artifact": ".adversary\\reviews\\gate_20261112-112802.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261112-112802.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 5805, 'cached_tokens': 0, 'cost': 0} | scrubbed: 2 | ladder=owner-picks sha=4a6ba453b726 | files: ['.mcp.json', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\n## Findings\r\n\r\n**LOW \u2014 `docs/gate_evidence.json`: the entire 6,937-line governance file is re-serialized as a whitespace-only change**\r\n- File: `docs/gate_evidence.json` (diff hunks `@@ -1,6937 +1,6937 @@`, every line replaced)\r\n- Offending lines (new bytes, verbatim):\r\n  - ` \"_doc\": \"GATE EVIDENCE DOCKET (machine-readable; human view GATE_EVIDENCE_DOCKET.md). Owner order 2026-08-31: keep a manifest of everything the adversary gate and its enforcement layers CATCH and force into remediation - the running evidentiary case for the mandatory adversarial commit gate and the layered structure (and for the harness-native version proposed in anthropics/claude-code#90887).\"`\r\n  - ` \"entries\": [`\r\n- Pre-image (old bytes, verbatim), showing the indentation convention changed:\r\n  - `  \"_doc\": \"GATE EVIDENCE DOCKET (machine-readable; human view GATE_EVIDENCE_DOCKET.md). Owner order 2026-08-31: keep a manifest of everything the adversary gate and its enforcement layers CATCH and force into remediation - the running evidentiary case for the mandatory adversarial commit gate and the layered structure (and for the harness-native version proposed in anthropics/claude-code#90887).\"`\r\n  - `  \"entries\": [`\r\n- Trigger/impact: the line counts are identical on both sides (6,937 \u2192 6,937) and the row set (EV-387 \u2026 EV-467), the `_doc`/`_covenant` text and every field are byte-identical in content \u2014 the only change is indentation (2 spaces \u2192 1 space). This looks like an incidental re-serialization (the daemon-churn class this file's own rows EV-135 / EV-158 record) rather than an intended edit, but it lands as the entire payload of the staged change set: the real semantic change is masked inside a 1 MB whitespace diff, any reviewer or harness diffing this file sees \"every line changed\", and if the new bytes also dropped the file's recorded CRLF convention (EV-135/EV-158 record the canonical shape as indent=1 **+ CRLF + no BOM**), the next convention-preserving append will churn the file again. Impact is review-noise / convention drift, not a wrong docket value; I could not verify the new bytes' line endings from the provided hunks, so the CRLF/BOM half of this is uncertain.\r\n\r\n**LOW \u2014 `.mcp.json`: the repository's only MCP server registration is removed with no replacement**\r\n- File: `.mcp.json` (whole file staged; 23 bytes)\r\n- Offending lines (new bytes, verbatim):\r\n  - `  \"mcpServers\": {}`\r\n- Trigger/impact: the pre-image registered `colibri_code_review-memory` (`repo_memory.server`, `REPO_MEMORY_DB=E:/repo-memory/colibri_code_review`, `PYTHONPATH=C:/Users/User/source/repos/repo-memory`); the new file registers no server at all, so in every session opened in this repository the memory-store MCP tools that this repo's own docket workflow depends on (\"every catch that forces a remediation gets a row IN THE SAME WORKING SESSION\") are no longer available. The removal is plausibly intentional cleanup of machine-bound absolute paths (the old entry pointed at a specific author's `C:/Users/User/...` checkout), and the store is also reachable via the `repo_memory.colibri` CLI, so I cannot confirm the record-writing path is broken \u2014 but as staged this is a functional removal of the repo's tool surface with no stated justification, and this repo's own EV-227 records that a memory-server removal needs cross-file justification a single-file diff cannot carry.\r\n\r\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261112-112802.md": {
+   "embedded": "3a635049a8534651034d555b0542d779f4b53fe9e4f976410e340857914128d1",
+   "disk": "3a635049a8534651034d555b0542d779f4b53fe9e4f976410e340857914128d1"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "174bfb2238683a858c1da77d1861a936cc841adbe8ee4d6fb05a29d9ab46840d"
+}
