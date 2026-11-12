@@ -6932,6 +6932,23 @@
     "Nexusmill .adversary/reviews/gate_20261112-015900.md (comment-form WARN)"
    ],
    "status": "remediated-cleared (fbe3e10b; colibri process review pass2)"
+  },
+  {
+   "id": "EV-468",
+   "date": "2026-11-12",
+   "commit": "work f252bc8",
+   "file-remediated": "work specs/zcode-agentcomms-coordination/spec.md + nexusmill/zcode-agentcomms-coordination/pbi.md (registration docs, remediated BEFORE landing)",
+   "finding": "The gate (work gate_20261112-135145, tier 2, BLOCK) caught a MEDIUM in the freshly written spec BEFORE the commit landed: B1 mandated participant ids of the form <kind>-<yyyyMMdd-HHmmss>-<disambiguator> (kind FIRST) while B3 arbitrates oldest-wins by lexicographic string-min. With the kind leading, string order sorts by KIND PREFIX before any timestamp is compared, so a younger local-20261112-090000-x participant would beat an older zcode-20261111-230000-99 session ('local' < 'zcode') - the arbitration law contradicted the owner directive it quotes ('oldest session id takes precedence') for exactly the cross-agent case the item exists to solve.",
+   "layer": "gate-review (pre-commit BLOCK on the registration tranche)",
+   "severity": "MEDIUM",
+   "author_initially": "the session authored the flawed shape itself (no prior art to inherit); the finding was accepted immediately - no rebuttal attempted, the arithmetic is checkable by inspection",
+   "self_caught": "not self-caught before dispatch - the session wrote the spec and the gate caught it in the same working session; the error class is 'invariant stated in prose without testing its own premise' (string order = chronological order only holds when the timestamp LEADS)",
+   "resolution": "remediated same session before landing: B1 rewritten to the canonical timestamp-leading form <yyyyMMdd-HHmmss>-<kind>-<disambiguator> with CLI normalization of known shapes (grounding front id zcode-<ts>-<PID> maps to <ts>-zcode-<PID>); B3 reworded to string-min over the canonical form with identical-second tiebreak and a dated note that the form is load-bearing; pbi.md acceptance criteria 2-3 and the Problem paragraph aligned. Re-commit landed gate CLEAR: work f252bc8.",
+   "refs": [
+    "work .adversary/reviews/gate_20261112-135145.md (BLOCK, the catch)",
+    "work f252bc8 (the corrected registration, gate CLEAR + notarized)"
+   ],
+   "status": "remediated-cleared (f252bc8)"
   }
  ]
 }
