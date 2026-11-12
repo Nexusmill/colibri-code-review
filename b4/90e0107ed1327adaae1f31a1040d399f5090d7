@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "b490e0107ed1327adaae1f31a1040d399f5090d7",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261112-065156",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "9077ebd0da3d58aaa1605159a7e5a04a8af5ceee00c739025152bef7134b27dd",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "WARN",
+   "when": "20261112-065151",
+   "artifact": ".adversary\\reviews\\gate_20261112-065151.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261112-065151.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 4341, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\n## Findings\r\n\r\n**1. LOW \u2014 `docs/gate_evidence.json`, new rows EV-445\u2026EV-467, field `severity`**\r\n\r\nSeveral newly added rows carry `\"severity\": \"not recorded\"` even though their own `finding` text assigns concrete severities, and EV-464 is filed as `\"severity\": \"LOW\"` although it records nine findings including a silent, verdict-less gate failure:\r\n\r\n- `+     \"severity\": \"not recorded\",` (EV-445, EV-448, EV-450, EV-451, EV-452, EV-453, EV-455, EV-456, EV-457, EV-458)\r\n- `+     \"finding\": \"Round 24 (Nexusmill gate_20261111-134133), 2 MEDIUMs CONFIRMED (one class, both files): ...\"` (EV-452 \u2014 the row states MEDIUM while the `severity` field says \"not recorded\")\r\n- `+     \"severity\": \"LOW\",` (EV-464, whose `finding` records \"9 findings\" and \"GATE DEFECT for the Tools gate lane: cmd_run dies between the review-attempt stderr log and print(text) on the WARN path ... no verdict line, no disposition\")\r\n\r\nTrigger: any consumer that filters or ranks docket rows by the `severity` field (the readable page's own \"Reading the rows\" section describes `layer`, `author_initially` and `resolution` as row fields, and the page's whole purpose is an evidence index) \u2014 MEDIUM-class catches become invisible/unranked, and the gate's silent-exit-1 defect is filed as LOW. Impact: the machine-readable twin no longer faithfully represents the severities asserted in its own prose, weakening the docket as an index of what was caught.\r\n\r\n**2. LOW \u2014 `docs/GATE_EVIDENCE_DOCKET.md`, trailing count note vs. the newly appended rows**\r\n\r\nThe note that scopes the summary count now sits directly under 23 additional evidence bullets (EV-445\u2026EV-467) that it does not mention:\r\n\r\n- `+   - **EV-467** (MEDIUM x2 + LOW x5, 2026-11-12, fleet transplant + fix tranche) ...`\r\n- `    (Note: the summary line above covers the original helper-tranche rows; the EV-437..EV-444 rows appended 2026-11-11 are the health-service arming session and are not counted in it.)`\r\n\r\nThe summary line it qualifies reads \"Forty-three findings across thirty-five rows - forty-two fixed test-first and reviewer-CONFIRMED plus EV-420's two agent-caught\" and is headed \"EV-400..434 commit-helper rounds\". Trigger: a reader (or a script) totalling the docket from this section \u2014 the rows immediately above the note (EV-445\u2026EV-467, 23 rows, several MEDIUM) are neither counted nor named as excluded, so the section's finding/row totals silently understate the helper-hardening arc by exactly the newly appended rows. Impact: stale/understated docket counts on the readable page, the class this docket repeatedly records (EV-017/EV-067/EV-058/EV-070) as a substantive honesty defect.\r\n\r\nVERDICT: WARN"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261111-150547.md",
+  "outcomes": {
+   "fixed": 2
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261112-065151.md": {
+   "embedded": "1dd17b7f5a1f10526ed76983accda4422a62cff527e6f1b79ae2222223aa151b",
+   "disk": "1dd17b7f5a1f10526ed76983accda4422a62cff527e6f1b79ae2222223aa151b"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "bfbac7dd39e755ade52d203108138c27039080f054279c186c578a02e8cf738f"
+}
