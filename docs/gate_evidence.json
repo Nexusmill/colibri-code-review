@@ -7007,6 +7007,102 @@
    "refs": [
     "paid ladder (gate-minimax-m3-1-flash tier-2); battery 284/284 (the two prose pins RED-proven against the round-1 regex)"
    ]
+  },
+  {
+   "id": "EV-472",
+   "date": "2026-11-12",
+   "commit": "Tools 0339906 (fresh arc round 2 CLEAR)",
+   "file-remediated": "Tools adversary-gate/finding_adjudicator.py (the adjudicator twin)",
+   "finding": "Discriminator fresh-arc round 1 (gate_20261112-152208), MEDIUM CONFIRMED: the citation-subset discriminator's files-aware split was applied to only ONE of the two R5-twin parsers - the adjudicator's own _finding_blocks(body) call omitted the staged file list, so the persisted adjudication_*.json under-counted the finding set for exactly the new cross-file shape (the verdict decision itself unaffected: the all-refuted check is monotone under merging). Fixed per the reviewer's prescription: files threaded into the twin's call + a cross-file parity pin (adjudicator_matches_parse_findings_cross_file, RED-proven 1-vs-2).",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); battery 288/288 (the parity pin RED-proven first)",
+   "repo": "Tools",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "resolution": "fixed in Tools 0339906 (fresh arc round 2 CLEAR first try): files threaded + cross-file parity pin",
+   "status": "remediated-cleared (0339906)",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); battery 288/288 (the parity pin RED-proven first)"
+   ]
+  },
+  {
+   "id": "EV-473",
+   "date": "2026-11-12",
+   "commit": "Nexusmill twins PARKED at fresh-arc round 3 (gate_20261112-160346; bytes on disk, battery 49/49)",
+   "file-remediated": "Nexusmill _git_do.py + tools/git_do_only.py (both twins, remediated on disk)",
+   "finding": "Twins fresh-arc round 1 (gate_20261112-154304), MEDIUM x2 CONFIRMED (same class, both files): the twin-parity arc's new post-record notary probe set fail=True when the note was missing on OUR commit - a landed-but-unnotarized commit exited 1, contradicting the owner ruling quoted in both drivers (ok-no-notary exits 0 loudly; a non-zero exit makes scripted callers retry and DUPLICATE the commit) and inconsistent with the sibling-before-spawn branch that already exits 0. Fixed on disk in BOTH twins: loud line only, no fail; the auditor stays the detection layer. T58 pins it RED-first (rc=1 pre-fix, rc=0 + loud line post-fix) via a stub-gate choreography built OUTSIDE Temp (a TEMP scratch is an EV-045 fixture whose probe is skipped by design).",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); battery 49/49 (T58 RED-proven first)",
+   "repo": "_git_do.py",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "resolution": "remediated on disk (loud line only in both twins + T58 pin); tranche parked at the fresh arc's round 3",
+   "status": "fixed on disk, tranche PARKED at round 3 (3-round law)",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); battery 49/49 (T58 RED-proven first)"
+   ]
+  },
+  {
+   "id": "EV-474",
+   "date": "2026-11-12",
+   "commit": "Nexusmill twins PARKED at fresh-arc round 3 (gate_20261112-160346; bytes on disk, battery 49/49)",
+   "file-remediated": "Nexusmill _git_do.py + tools/git_do_only.py (comments, both twins)",
+   "finding": "Twins fresh-arc round 2 (gate_20261112-155641), LOW CONFIRMED: the parked arc's own comment asserted the missing-note branch 'KEEPS fail=True' - stale the moment the round-1 remediation removed it (the exact staleness class the review contract hunts); the twin's F3 docstring carried the same stale claim. Fixed on disk: both comments corrected to the remediated contract. The round-2 WARN additionally collapsed to BLOCK on the reviewer's comparison-connector paragraph ('versus the branch it describes (`file`):') parsing as an empty-severity cited row - that shape's trigger is the comment-vs-code contradiction the remediation removes; the parser gap itself is recorded for the R6 parser backlog rather than patched mid-arc.",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); battery 49/49",
+   "repo": "_git_do.py",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "resolution": "remediated on disk (both comments corrected); the comparison-connector parser gap recorded for the R6 backlog",
+   "status": "fixed on disk, tranche PARKED at round 3 (3-round law)",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); battery 49/49"
+   ]
+  },
+  {
+   "id": "EV-475",
+   "date": "2026-11-12",
+   "commit": "Nexusmill twins PARKED at fresh-arc round 3 (gate_20261112-160346; bytes on disk, battery 49/49)",
+   "file-remediated": "Nexusmill tools/git_do_only.py reconcile_shared_index (refresh + deletion paths)",
+   "finding": "Twins fresh-arc round 3 (gate_20261112-160346), MEDIUM CONFIRMED: the parked arc's TOCTOU re-check - the fix FOR the fleet round-4 reconcile race - is itself not atomic with the write it guards: the re-check reads rev-parse :f, then _stage_head_blob spawns another git process (ls-tree HEAD) before the update-index write, so a sibling's git add landing in that window is silently replaced by the HEAD blob ('no compare-and-swap, only a widened observation gap'); the comment's claim that a sibling's staged intent outranks the refresh is therefore false. Reachable in-process from _git_do.py too. The real fix is a compare-and-swap shape (acquire index.lock, re-read INSIDE the lock, decide, write, release) - a design question, not a fourth patch.",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); the white-box tests fake the read so the interleaving cannot occur in-fixture",
+   "repo": "_git_do.py",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "resolution": "PARKED - the compare-and-swap redesign is the owner decision (the same patching-stops-converging pattern that motivated the scratch-index rewrite)",
+   "status": "PARKED at round 3 (3-round law); owner design decision pending",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); the white-box tests fake the read so the interleaving cannot occur in-fixture"
+   ]
+  },
+  {
+   "id": "EV-476",
+   "date": "2026-11-12",
+   "commit": "Nexusmill twins PARKED at fresh-arc round 3 (gate_20261112-160346; bytes on disk, battery 49/49)",
+   "file-remediated": "Nexusmill tools/git_do_only.py reconcile_shared_index (deletion path)",
+   "finding": "Twins fresh-arc round 3 (gate_20261112-160346), MEDIUM CONFIRMED: the same non-atomic decision/write window in the DELETION path - our commit deleted f, the shared index holds the stale base blob, a sibling re-stages f after the re-check read but before update-index --force-remove runs, and our removal deletes the sibling's freshly staged entry (a phantom deletion in the shared index). Same compare-and-swap redesign as EV-475.",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2)",
+   "repo": "_git_do.py",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "resolution": "PARKED - same compare-and-swap redesign as EV-475",
+   "status": "PARKED at round 3 (3-round law); owner design decision pending",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2)"
+   ]
+  },
+  {
+   "id": "EV-477",
+   "date": "2026-11-12",
+   "commit": "Nexusmill twins PARKED at fresh-arc round 3 (gate_20261112-160346; bytes on disk, battery 49/49)",
+   "file-remediated": "Nexusmill _git_do.py (legacy-slot refusal, ~line 400)",
+   "finding": "Twins fresh-arc round 3 (gate_20261112-160346), LOW CONFIRMED: the parked arc's widened self-authoring refusal also blocks a LEGITIMATE deletion commit of the tracked legacy slot - _commit_msg.txt tracked in HEAD and removed from the worktree, caller runs _git_do.py _commit_msg.txt: the existence guard correctly treats it as a deletion, but the refusal fires although a deletion authors no content, and the message is misleading in that case.",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2)",
+   "repo": "_git_do.py",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "resolution": "PARKED - queued with the next helper tranche (a deletion-shaped path should bypass the self-authoring refusal)",
+   "status": "PARKED at round 3 (3-round law); queued for the next helper tranche",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2)"
+   ]
   }
  ]
 }

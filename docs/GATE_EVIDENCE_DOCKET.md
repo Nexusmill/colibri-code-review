@@ -12,7 +12,7 @@
 ## The scoreboard (as of 2026-09-16)
 
 > **2026-11-12 count note:** the machine twin (`gate_evidence.json`) is the row of record and now
-> carries **463 entries** (EV-001..EV-471 plus named rows); the per-row list below is the
+> carries **469 entries** (EV-001..EV-477 plus named rows); the per-row list below is the
 > 2026-09-16 snapshot (95 rows) and is NOT the current count.
 
 - **95 evidence rows**, one line each (the running summary from EV-020; the full rows, including
