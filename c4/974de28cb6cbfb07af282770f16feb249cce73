@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "c4974de28cb6cbfb07af282770f16feb249cce73",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261112-093031",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "6f94cf21d04ed4fdd3d988fa57c291f0b699723995669ae11b25565bd38bb08c",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261112-093027",
+   "artifact": ".adversary\\reviews\\gate_20261112-093027.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261112-093027.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1077, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\nNo substantiated defects found in the staged changes to `docs/gate_evidence.json`. The added `resolution` and `status` fields are syntactically valid JSON members within their respective evidence objects, and the historical inconsistencies in the `finding`/`commit` text are explicitly corrected and contextualized by the new resolution fields rather than left as conflicting live claims.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261112-065638.md",
+  "outcomes": {
+   "fixed": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261112-093027.md": {
+   "embedded": "a2e2d9b976f3d1072d7531f4eb2a69bb3ae7d1f84d938d56b7d1735b68cee27c",
+   "disk": "a2e2d9b976f3d1072d7531f4eb2a69bb3ae7d1f84d938d56b7d1735b68cee27c"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "a41110b33200b40efa96418b73361b1612c7942f2a2c3887c322c081daf672ca"
+}
