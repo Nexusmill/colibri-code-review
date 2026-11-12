@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "eaa695f46506c38daf41199b192dfb268dead0b1",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261112-160635",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "b3b2b42ee55ea6a9cccf3519505fb83e44851cf3784317c0a18d2ffa53e89060",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "WARN",
+   "when": "20261112-160631",
+   "artifact": ".adversary\\reviews\\gate_20261112-160631.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261112-160631.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1184, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\n**LOW \u2014 `docs/gate_evidence.json` \u2014 new rows EV-473..EV-477, `repo` field**\r\n\r\nQuoted lines (all five added rows carry the same wrong value):\r\n\r\n- `\"repo\": \"_git_do.py\",` (EV-473, EV-474, EV-475, EV-476, EV-477)\r\n\r\nTrigger: each of these rows' own `commit` and `file-remediated` fields identify the repository as Nexusmill (`\"commit\": \"Nexusmill twins PARKED at fresh-arc round 3 (gate_20261112-160346; bytes on disk, battery 49/49)\"`, `\"file-remediated\": \"Nexusmill tools/git_do_only.py reconcile_shared_index (refresh + deletion paths)\"`), and the sibling row added in the same diff uses the canonical repo value (`\"repo\": \"Tools\",` for EV-472), as does the pre-existing row immediately above the hunk (`\"repo\": \"Tools\",`). A filename is stored in a repo-valued field.\r\n\r\nImpact: the machine-readable twin's per-repo grouping/filtering over these five catches will not file them under Nexusmill (and two of them are additionally mis-filed away from the file they actually remediate: EV-475's `file-remediated` names `tools/git_do_only.py` while `repo` names `_git_do.py`). The readable docket asserts the JSON is \"the row of record\", so consumers reading `repo` will misroute these records. Correctness of the underlying findings/severities is unaffected; this is a data-field mislabel, hence LOW.\r\n\r\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261112-160631.md": {
+   "embedded": "80ca84ff6205316dc3a444c365eb43124547fff432d95720a359e968a2e45d5f",
+   "disk": "80ca84ff6205316dc3a444c365eb43124547fff432d95720a359e968a2e45d5f"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "546468474574fe56d92f1fcdc0e7e92e501ff7e68c565367390ca12a51baaa5a"
+}
