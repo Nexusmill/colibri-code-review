@@ -7130,6 +7130,70 @@
     "work nexusmill/zcode-agentcomms-coordination/live_transcript_2026-11-12.md"
    ],
    "status": "parked-awaiting-owner (rounds 1-8 remediated; round-9 findings open on disk; declaration honored - no round 10)"
+  },
+  {
+   "id": "EV-482",
+   "date": "2026-11-12",
+   "commit": "Nexusmill 85f824a8 (CAS arc round 4 CLEAR)",
+   "file-remediated": "Nexusmill tools/git_do_only.py (_cas_index_write, the new CAS helper)",
+   "finding": "CAS arc round 1 (gate_20261112-162846), MEDIUM CONFIRMED: the new compare-and-swap crashed with an uncaught FileNotFoundError when the shared index file does not exist - a FIRST commit through the scratch paths never creates .git/index, so shutil.copyfile(idx, scratch) raised after the commit had landed and been verified (a traceback + non-zero exit, the retry-duplication hazard). Fixed: the copyfile falls back to a fresh scratch and the os.replace creates the shared index (the same end state the old update-index-on-the-real-index path produced); pinned by test_cas_root_commit_without_shared_index, RED-proven with the exact FileNotFoundError.",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); pytest tests/test_git_do_only.py (the pin RED-proven first)",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "resolution": "fixed in 85f824a8: FileNotFoundError fallback + the root-commit pin",
+   "status": "remediated-cleared (85f824a8)",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); pytest tests/test_git_do_only.py (the pin RED-proven first)"
+   ]
+  },
+  {
+   "id": "EV-483",
+   "date": "2026-11-12",
+   "commit": "Nexusmill 85f824a8 (CAS arc round 4 CLEAR)",
+   "file-remediated": "Nexusmill tests/test_git_do_only.py (ReconcileTocTouTests, the parked arc's own white-box tests)",
+   "finding": "CAS arc round 1 (gate_20261112-162846), MEDIUM CONFIRMED: the parked arc's own white-box unittests failed against the code they exercise - their run() stubs starve _index_lock_path (every non-rev-parse call returns rc=0 with empty stdout, so the CAS took the unresolvable-path route) and they assert retired message strings ('removal SKIPPED' is never emitted by the CAS). The suite was red as staged, and the two tests - the stated evidence that the sibling-intent window is safe - never reached the CAS at all. Fixed: re-seamed to the CAS contract (a --git-path stub, the in-lock compare, the SKIPPED+sibling assertion); pytest 14/14.",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); pytest tests/test_git_do_only.py 14/14",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "resolution": "fixed in 85f824a8: both tests re-seamed to the CAS contract",
+   "status": "remediated-cleared (85f824a8)",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); pytest tests/test_git_do_only.py 14/14"
+   ]
+  },
+  {
+   "id": "EV-484",
+   "date": "2026-11-12",
+   "commit": "Nexusmill 85f824a8 (CAS arc round 4 CLEAR)",
+   "file-remediated": "Nexusmill tools/git_do_only.py (_cas_index_write contention routes)",
+   "finding": "CAS arc round 2 (gate_20261112-164252), MEDIUM x2 CONFIRMED (one class, both reconcile branches): the CAS treated every CONTENTION route as informational ('skipped' -> clean stays True), but a contention skip means the write never happened - the shared index stays stale for that path, so the next plain commit by any lane reverts the just-landed content (refresh branch) or resurrects a deleted file (removal branch). The parked code's round-16 contract (clean=False + exit 1) was correct and the CAS had regressed it. Fixed: ONLY the in-lock sibling-intent route stays 'skipped' (their blob IS the index entry - nothing stale remains); the three contention routes (unresolvable index path, lock held by another git process, replace stayed busy) return 'failed' so clean drops and the run exits 1 loudly. T59/T61 amended to the corrected contract and RED-verified (clean=True pre-fix).",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); battery 53/53 (T59/T61 RED-proven against the regression)",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "resolution": "fixed in 85f824a8: contention routes return 'failed'; only in-lock sibling intent is informational",
+   "status": "remediated-cleared (85f824a8)",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); battery 53/53 (T59/T61 RED-proven against the regression)"
+   ]
+  },
+  {
+   "id": "EV-485",
+   "date": "2026-11-12",
+   "commit": "Nexusmill 85f824a8 (CAS arc round 4 CLEAR)",
+   "file-remediated": "Nexusmill _git_do.py (legacy-slot self-authoring refusal)",
+   "finding": "CAS arc round 3 (gate_20261112-165727), WARN + 1 LOW CONFIRMED (the reviewer cleared the CAS itself: lock held across compare/copy/update/replace, root-commit case handled, fixture exemptions equivalent, notary window correct, tests consistent): the legacy-slot self-authoring refusal fired on a TRACKED-AND-DELETED _commit_msg.txt, refusing a legitimate deletion commit although an absent file cannot author anything. This is the EV-477 residual, fixed here. Fixed: the refusal now requires the message file to be PRESENT in the worktree; T62 pins it RED-first (rc=2 refused pre-fix, rc=0 committed post-fix).",
+   "source": "paid ladder (gate-minimax-m3-1-flash tier-2); battery 53/53 (T62 RED-proven first)",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "resolution": "fixed in 85f824a8: the refusal requires the message file to be present (EV-477 closed)",
+   "status": "remediated-cleared (85f824a8)",
+   "refs": [
+    "paid ladder (gate-minimax-m3-1-flash tier-2); battery 53/53 (T62 RED-proven first)"
+   ]
   }
  ]
 }
