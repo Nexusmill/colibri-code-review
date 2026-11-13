@@ -7571,6 +7571,22 @@
     "gate_20261113-151533",
     "WL-1 T3 dashboard, 2026-11-13"
    ]
+  },
+{
+   "id": "EV-511",
+   "date": "2026-11-13",
+   "commit": "db7df341",
+   "repo": "Tools/zcode/zcode_guard_merge.ps1 (WL-2 F5 guard merge)",
+   "layer": "gate-review",
+   "severity": "MEDIUM x1 + LOW x2",
+   "finding": "(1) MEDIUM - the driver located each arm's param block with the regex `^param\\s*\\([^)]*\\)\\s*$` before injecting the $PSScriptRoot/$PSCommandPath prelude. That regex breaks on every legal shape that is not `param(...)` alone on a line: a nested paren in a default expression, a [Parameter()] attribute, a trailing comment on the closing line, leading indentation, or a preceding [CmdletBinding()]. Each break prepended the prelude BEFORE param(), which makes `param` an unrecognized command - and because Invoke-Arm treats a throwing arm as allow, the arm was silently DISABLED rather than loudly refused. (2) LOW - the config's _comment claimed relative arm paths resolve against the driver's directory while the code resolves them against the CONFIG's directory. (3) LOW - a negative armTimeoutMs made WaitOne throw ArgumentOutOfRangeException, which the arm catch turned into allow, silently disabling EVERY arm.",
+   "resolution": "all three fixed, RED-first. (1) the param block is now located by the PowerShell PARSER (ParamBlock.Extent.EndOffset), which is exact for every legal shape, and a source that does not parse is refused outright instead of half-run. RED proof: against the regex form, 5 of 7 pinned shapes silently disabled the arm (nested_paren_default, parameter_attribute, trailing_comment, indented, no_param_block); all 7 pass under the parser. (2) the comment now matches the code. (3) armTimeoutMs is validated with TryParse and clamped to >= 1; pinned by test_bad_arm_timeout_does_not_disable_arms (RED under the old code). Battery 29 -> 32 passed + 7 subtests; the existing jcm battery unchanged at 65/65; live proof with the exact configured argv 4/4.",
+   "status": "remediated-cleared (db7df341, 3af45c20)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), WL-2 F5 round 1",
+   "refs": [
+    "gate_20261113-153741",
+    "WL-2 F5 guard merge, 2026-11-13"
+   ]
   }
  ]
 }
