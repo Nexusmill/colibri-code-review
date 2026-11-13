@@ -7405,6 +7405,156 @@
    "refs": [
     "fleet transplant review; gate_20261113-062209"
    ]
+  },
+
+   {
+    "id": "EV-500",
+    "date": "2026-11-13",
+    "repo": "Nexusmill",
+    "layer": "notary",
+    "caught": "SIBLING-LANDING-DURING-RECORD race: the RSI docs commit a3980d8c passed its pre-commit gate but the post-commit notary attached the CLEAR note to a sibling lane concurrently landing - OUR commit is left unnotarized; manual record cannot bind (the clearance was consumed by the raced first record; fail-closed by design)",
+    "refs": [
+     "Nexusmill a3980d8c",
+     "exec_d0134dc1 notary output"
+    ],
+    "severity": "low",
+    "author_initially": "n/a (process race, not a code catch)",
+    "resolution": "commit is genuinely gate-cleared (landed through the gated flow); the layer-3 auditor will flag it as unnotarized - a documented false positive. Structural fix owed: the record step must pin the commit sha it notarizes (commit-then-note under one lock), not re-read HEAD"
+   },
+  {
+   "id": "EV-501",
+   "date": "2026-11-13",
+   "commit": "753bc7da",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (fleet transplant review)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "fleet gate_20261113-070002 f1: the EV-477 self-authoring guard keyed on plain check-ignore, which consults the shared index - with the index ABSENT (routine after a scratch-path run) an ignore-ruled message file TRACKED IN HEAD slipped past, then read-tree made it a tracked entry and the scratch git add staged it anyway (T57 doctrine)",
+   "resolution": "rule-based --no-index judgement + ls-tree HEAD tracked-ness as the discriminator; T71 RED-first",
+   "status": "remediated-cleared (753bc7da)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), fleet-transplant follow-on arc",
+   "refs": [
+    "fleet transplant round 1; T71"
+   ]
+  },
+  {
+   "id": "EV-502",
+   "date": "2026-11-13",
+   "commit": "753bc7da",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (fleet transplant review)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "fleet 070002 f2: _git_do.py never reserved its own log - naming _git_out.txt committed the PREVIOUS run's log bytes (possibly another lane's)",
+   "resolution": "the driver log is a refused reserved path (F5 parity); T72 RED-first",
+   "status": "remediated-cleared (753bc7da)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), fleet-transplant follow-on arc",
+   "refs": [
+    "fleet transplant round 1; T72"
+   ]
+  },
+  {
+   "id": "EV-503",
+   "date": "2026-11-13",
+   "commit": "753bc7da",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (fleet transplant review)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "fleet 070002 f3: tools/git_do_only.py run() had no OSError guard - a spawn failure during POST-COMMIT verify killed the process mid-traceback (no finish, no log, no reconcile)",
+   "resolution": "the twin's OSError guard shape ported (exit 2 with the error line); T73 RED-first",
+   "status": "remediated-cleared (753bc7da)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), fleet-transplant follow-on arc",
+   "refs": [
+    "fleet transplant round 1; T73"
+   ]
+  },
+  {
+   "id": "EV-504",
+   "date": "2026-11-13",
+   "commit": "753bc7da",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (fleet transplant review)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "gate_20261113-071703 f1: the round-1 reserved-log guard was case-SENSITIVE - the exact T70 hole repeated by the fix itself",
+   "resolution": "reserved compares case-insensitively; T74 pins both logs incl. the variant spelling",
+   "status": "remediated-cleared (753bc7da)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), fleet-transplant follow-on arc",
+   "refs": [
+    "fleet round 2; T74"
+   ]
+  },
+  {
+   "id": "EV-505",
+   "date": "2026-11-13",
+   "commit": "753bc7da",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (fleet transplant review)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "071703 f2: the engine run()'s OSError SystemExit exits through the ENGINE's finish(), stranding the DRIVER's log when driven in-process",
+   "resolution": "verify() nets both engine calls and finishes through the driver; T75 structural anchor",
+   "status": "remediated-cleared (753bc7da)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), fleet-transplant follow-on arc",
+   "refs": [
+    "fleet round 2; T75"
+   ]
+  },
+  {
+   "id": "EV-506",
+   "date": "2026-11-13",
+   "commit": "753bc7da",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (fleet transplant review)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "071703 f3: the reserved-log class was closed for one of the two logs and the parity claim overclaimed",
+   "resolution": "both logs reserved in BOTH files (refusal in _git_do.py, filter in git_do_only.py); F5 contract text updated to three paths",
+   "status": "remediated-cleared (753bc7da)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), fleet-transplant follow-on arc",
+   "refs": [
+    "fleet round 2"
+   ]
+  },
+  {
+   "id": "EV-507",
+   "date": "2026-11-13",
+   "commit": "753bc7da",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (fleet transplant review)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "gate_20261113-073221 f1: the round-2 comment asserted 'the driver writes canonically' - FALSE on Windows, where open(..., w) writes INTO a pre-existing case-variant file and keeps its spelling, so the exact-match reserved set missed a variant-log commit (the cross-lane class the change claims to close)",
+   "resolution": "EVERY reserved-name compare lowercases both sides (both filter sites); T76 pins the variant-log shape; process law: comments are claims (G2)",
+   "status": "remediated-cleared (753bc7da)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), fleet-transplant follow-on arc",
+   "refs": [
+    "fleet round 3 (the 3-round stop); T76"
+   ]
+  },
+  {
+   "id": "EV-508",
+   "date": "2026-11-13",
+   "commit": "753bc7da",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (fleet transplant review)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "gate_20261113-102838 (valve round 1): the tracked-in-HEAD probe itself was case-sensitive (git tree pathspec matching is), so a case-variant GIT_DO_MSG_FILE spelling missed the HEAD entry and the self-authoring hazard reopened - the case-insensitivity class's FOURTH surface in this family",
+   "resolution": "case-insensitive membership test against the tree listing; T77 RED-first; recurrence-screen lesson candidate: every path-equality compare in the commit family lowercases both sides by default",
+   "status": "remediated-cleared (753bc7da)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), fleet-transplant follow-on arc",
+   "refs": [
+    "valve round 1; T77"
+   ]
+  },
+  {
+   "id": "EV-509",
+   "date": "2026-11-13",
+   "commit": "753bc7da",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (fleet transplant review)",
+   "layer": "gate-review",
+   "severity": "PROCESS",
+   "finding": "valve mechanics: the release valve binds the process artifact to the arc by EXACT unit stem - an artifact named with an extra segment (_git_do__fleetr2__process__...) did NOT bind and the valve stayed shut (the refusal fired no paid review and counted no round, as designed)",
+   "resolution": "artifact renamed to the exact-stem convention (_git_do__process__...); recorded in the arc's process artifact",
+   "status": "remediated-cleared (753bc7da)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), fleet-transplant follow-on arc",
+   "refs": [
+    "valve mechanics, 2026-11-13"
+   ]
   }
  ]
 }
