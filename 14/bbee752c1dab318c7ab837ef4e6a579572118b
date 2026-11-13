@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "14bbee752c1dab318c7ab837ef4e6a579572118b",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=438b14859115",
+ "when": "20261113-111406",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "08ca9b0b665e5d157e7ccb6da54f2def09fc286c60adab7e86e7e83bbd0d2c17",
+   "model": "@preset/gate-mimo-v2-6-pro",
+   "verdict": "WARN",
+   "when": "20261113-111401",
+   "artifact": ".adversary\\reviews\\gate_20261113-111401.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261113-111401.md": "model: @preset/gate-mimo-v2-6-pro | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 22771, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=438b14859115 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\n## Findings\r\n\r\n**1. LOW \u2014 `docs/gate_evidence.json`, new `EV-500` entry \u2014 schema divergence from every sibling row in the same array (uncertain consumer impact).**\r\nThe new row is the only entry in the visible array that does not carry the sibling schema:\r\n- `\"caught\": \"SIBLING-LANDING-DURING-RECORD race: the RSI docs commit a3980d8c passed its pre-commit gate but the post-commit notary attached the CLEAR note to a sibling lane concurrently landing - OUR commit is left unnotarized; manual record cannot bind (the clearance was consumed by the raced first record; fail-closed by design)\",`\r\n- `\"severity\": \"low\",`\r\n- and it has **no `\"status\"` and no `\"finding\"` key at all**, while its immediate neighbours use `\"finding\": \"fleet gate_20261113-062209 round 1 ...\"` + `\"status\": \"remediated-cleared (33de163c)\",` (EV-499) and `\"finding\": \"fleet gate_20261113-070002 f1: ...\"` + `\"status\": \"remediated-cleared (753bc7da)\",` (EV-501).\r\n\r\nTrigger: any machine reader of the record-of-truth twin that iterates `entry[\"finding\"]` or filters/lists on `entry[\"status\"]` (the fields all ten sibling rows in this diff supply) hits `KeyError` or silently drops EV-500.\r\nImpact: EV-500 is precisely the row with an **open obligation** (\"Structural fix owed: the record step must pin the commit sha it notarizes (commit-then-note under one lock), not re-read HEAD\") \u2014 a row that a status-filtering consumer cannot see is an owed fix that never surfaces. I grade this LOW, not MEDIUM, because no consumer of these fields appears in the reviewed bytes; if one exists (the file's own EV-253 row records exactly this class as \"a docket consumer reading or filtering on entry['status'] would skip or KeyError ... the covenant fields are not optional garnish\"), the severity rises. The JSON itself is syntactically valid \u2014 this is a record-shape defect, not a parse failure.\r\n\r\n**2. LOW \u2014 `docs/gate_evidence.json`, new `EV-509` entry (and its `.md` twin) \u2014 `severity` carries a non-severity value.**\r\n- `\"severity\": \"PROCESS\",` (JSON) / `- **EV-509** (PROCESS, 2026-11-13, fleet-transplant follow-on arc) valve mechanics.` (`.md`)\r\n\r\nEvery other row in the diff uses the file's severity vocabulary (`\"LOW\"`, `\"MEDIUM\"`); \"PROCESS\" is a record/layer category (compare the pre-existing wording `PROCESS record: Nexusmill .colibri_reviews/_git_do__process__1220fb29.md`), not a severity. Trigger: any consumer that buckets or triages by `severity` puts EV-509 outside all severity buckets, and the row's own content is a process event rather than a defect. Impact: severity-derived reports mis-count this arc's severity profile (the arc's MEDIUM count drops silently). Possibly an intentional \"not a defect\" marker \u2014 if so it belongs outside the severity field; flagged as uncertain.\r\n\r\n**3. LOW \u2014 `docs/GATE_EVIDENCE_DOCKET.md`, scoreboard count note \u2014 this change makes the file's stated machine-twin count stale (worsened, and the note's own enumeration now excludes the rows it adds).**\r\n- `> **2026-11-12 count note:** the machine twin (`gate_evidence.json`) is the row of record and now`\r\n- `> carries **474 entries** (EV-001..EV-485 plus named rows); the per-row list below is the`\r\n\r\nThis change appends ten entries to `gate_evidence.json` (`\"id\": \"EV-500\"` \u2026 `\"id\": \"EV-509\"`), all outside the note's stated `EV-001..EV-485` range. Trigger: a reader of the committed page seeks the current machine-twin count (the note's whole purpose is to steer readers past the stale 95-row list to the real count) and is handed a figure that excludes at least the ten rows this commit adds. Impact: informational \u2014 the count note misinforms exactly as the stale-count class the docket itself logs (EV-017, EV-067, EV-496) \u2014 though the note is explicitly dated 2026-11-12 and can be read as a dated snapshot; the change neither updates it nor flags it as superseded.\r\n\r\nNo other defect survived checking: the JSON is structurally valid (the preserved tail braces close EV-509; no duplicate ids visible in the window), the ten new ids appear in both twins with matching content and no contradiction between the `.md` rows and their JSON rows, no rows are deleted (covenant intact), and the \"FOURTH surface\" claim in EV-508 reconciles with EV-499/EV-504/EV-507. No reviewer-directed influence text is present in the added content.\r\n\r\nVERDICT: WARN"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261113-111401.md",
+  "outcomes": {
+   "cleared-unedited": 5
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261113-111401.md": {
+   "embedded": "eae2be02980fbf536f244e2829a223c4fdf5857136ff6dfeb7739aa9f08da82a",
+   "disk": "eae2be02980fbf536f244e2829a223c4fdf5857136ff6dfeb7739aa9f08da82a"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "21de6f1c83958185c7627b0e1698998e5fabf5fe9ca5d44040c5095f053e4397"
+}
