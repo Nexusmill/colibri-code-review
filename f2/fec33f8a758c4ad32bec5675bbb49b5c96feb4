@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "f2fec33f8a758c4ad32bec5675bbb49b5c96feb4",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=438b14859115",
+ "when": "20261113-061459",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "0bd6492596dd3277443ba0b2b9698ad0075102001aabc0b8532fbd685bfeb1e2",
+   "model": "@preset/gate-mimo-v2-6-pro",
+   "verdict": "WARN",
+   "when": "20261113-061455",
+   "artifact": ".adversary\\reviews\\gate_20261113-061455.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261113-061455.md": "model: @preset/gate-mimo-v2-6-pro | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 33585, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=438b14859115 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\n## Findings\r\n\r\n**1. LOW \u2014 `docs/gate_evidence.json` (EOF, final `}` line) \u2014 trailing newline removed, re-introducing the exact governance-JSON defect EV-135 records as caught and fixed**\r\n\r\nQuoted diff bytes at the end of the staged change:\r\n\r\n```\r\n-}\r\n+}\r\n\\ No newline at end of file\r\n```\r\n\r\nTrigger: this commit lands; the machine-readable twin of the docket now ends without a newline, where the pre-change bytes ended `}\\n`. Impact: this file's own EV-135 row states \"CONFIRMED and fixed: the docket JSON was rewritten with a BOM it never had plus **LF/no-trailing-newline** on a CRLF file (**per-file governance-JSON conventions, the round-55 lesson**)\" \u2014 i.e. the no-trailing-newline state of *this same file* is a documented, remediated defect class. The change reinstates half of it byte-visibly, in the file the header calls \"the row of record\". JSON still parses (no corruption), so this is hygiene/record-convention only \u2014 LOW. (If the file is CRLF as EV-135 records, the added lines' EOLs should be checked by the author too; line endings are not determinable from the diff rendering supplied.)\r\n\r\n**2. LOW \u2014 `docs/GATE_EVIDENCE_DOCKET.md` (scoreboard, 2026-11-12 count note) \u2014 the change makes the file's only count statement false**\r\n\r\nQuoted line (unchanged context that this change invalidates):\r\n\r\n```\r\n> carries **474 entries** (EV-001..EV-485 plus named rows); the per-row list below is the\r\n```\r\n\r\nwith the appended rows:\r\n\r\n```\r\n+   - **EV-486** (HIGH, 2026-11-13, data-loss arc round 1) T63: ...\r\n...\r\n+   - **EV-498** (LOW, round 10) ...\r\n```\r\n\r\nTrigger: the commit lands with 13 new rows (EV-486..EV-498); the twin then carries 487 entries with ids through EV-498, while the note asserts \"now carries **474 entries** (EV-001..EV-485...)\". Impact: the file misstates the contents of the record it points at \u2014 the stale-count class this docket has itself caught three times (EV-017, EV-067, EV-411: \"the section heading said EV-400..404/Five MEDIUMs while holding seven rows ... stale-count class, EV-017/EV-067's own family\"). The note carries a date prefix, so it can be read as a dated snapshot; if that is the intent it should say so explicitly (\"as of 2026-11-12\") rather than \"now carries\". LOW either way.\r\n\r\n**3. LOW (uncertain reading) \u2014 `docs/gate_evidence.json` (rows EV-488, EV-491, EV-495 `refs`) \u2014 review rounds claimed with no capture named, the EV-058 class**\r\n\r\nQuoted ref strings from the appended rows:\r\n\r\n```\r\n    \"MiMo round 1 (twin gap); battery T64\"\r\n```\r\n```\r\n    \"MiMo thinking-on round 4; battery T66\"\r\n```\r\n```\r\n    \"round 9; battery 60/60\"\r\n```\r\n\r\nTrigger: a reader or auditor tries to reconcile these rows against review artifacts. Every other row of the same batch points at a capture (`\"gate_20261112-223315 f1; battery T63\"`, `\"gate_20261113-014534 f1+f2\"`, `\"gate_20261113-015847 (kimi) + execution\"`, `\"gate_20261113-033134 f1\"`, `\"gate_20261113-034836 f1\"`, `\"gate_20261113-040413 f1\"`, `\"gate_20261113-055221 f1/f2/f3\"`); rounds 4 and 9 are named with **no artifact referenced anywhere in either staged file**, and EV-488 cites only \"MiMo round 1\" although that round's artifact (`gate_20261112-223315`) is named by its sibling rows. Impact: these three rows are unverifiable from the record alone \u2014 the class this file's own EV-058 row names verbatim (\"rounds claimed without artifacts ... every ref re-read from the review directories\") and EV-084 reinforces (\"every claim pointed at its capture\"). Uncertain because the rows do identify the round and the battery, and the artifact may be recoverable from the review directories; if so, naming it costs one word.\r\n\r\nVERDICT: WARN"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261113-061455.md",
+  "outcomes": {
+   "cleared-unedited": 6
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261113-061455.md": {
+   "embedded": "620f7a6eeab093febfbac39f33614eef3200002a81b64310436464e2cff8dbb9",
+   "disk": "620f7a6eeab093febfbac39f33614eef3200002a81b64310436464e2cff8dbb9"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "ad9f8fb0fdd95bbe80b8b076707f5c175bfed067fa19cb6689991c286eca4532"
+}
