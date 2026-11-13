@@ -1,0 +1,765 @@
+{
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\p2_llm.py": {
+    "rel": "colibri_bounty\\p2_llm.py",
+    "modes": {
+      "bug": {
+        "sha": "6f60a9008a041932a5be56405d4f61fd306e19b6654fcefb1e84c55d0fca0863",
+        "output": ".colibri_reviews\\colibri_bounty__p2_llm.py__6ec7bdcbb7cec4f0__bug__6f60a900__attempt_d50c01bd8c9b465a946c7c16533fdb91.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 11019,
+        "tokens_out": 735,
+        "cost": 0.00097713
+      }
+    },
+    "attempts": [
+      {
+        "sha": "ab6213524d4e26956741216ab47dde324998e07a7550df2577555c75a8cf250d",
+        "output": ".colibri_reviews/colibri_bounty__p2_llm.py__bug__ab621352.md",
+        "reviewed_at": "2026-10-23 10:16",
+        "cost": 0,
+        "pass2": {
+          "model": "qwen/qwen3.8-27b",
+          "reviewed_at": "2026-10-24 17:57",
+          "output": ".colibri_reviews/colibri_bounty__p2_llm.py__bug__6f60a900.md",
+          "new": 0,
+          "sha": "6f60a9008a041932a5be56405d4f61fd306e19b6654fcefb1e84c55d0fca0863",
+          "cost": 0.0598
+        }
+      },
+      {
+        "sha": "6f60a9008a041932a5be56405d4f61fd306e19b6654fcefb1e84c55d0fca0863",
+        "output": ".colibri_reviews\\colibri_bounty__p2_llm.py__6ec7bdcbb7cec4f0__bug__6f60a900__attempt_52e82b7e53d1493090f57d28bbfe6af3.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:40",
+        "tokens_in": 9624,
+        "tokens_out": 42745,
+        "cost": 0.01930026
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\truth.py": {
+    "rel": "colibri_bounty\\truth.py",
+    "modes": {
+      "bug": {
+        "sha": "584f2e620be4ebfd137599c072a84f054950ca346f9b5028a6890784722df3a2",
+        "output": ".colibri_reviews\\colibri_bounty__truth.py__063ce50690ac583b__bug__584f2e62__attempt_eec90510c2d64341a69e92f139ae1ff8.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:49",
+        "tokens_in": 7974,
+        "tokens_out": 727,
+        "cost": 0.00076174
+      }
+    },
+    "attempts": [
+      {
+        "sha": "e5ac18aed50ce3b346641c8d22823799a2da328a4c2f680225bf051822f78455",
+        "output": ".colibri_reviews/colibri_bounty__truth.py__bug__e5ac18ae.md",
+        "reviewed_at": "2026-10-24 14:59",
+        "cost": 0,
+        "pass2": {
+          "model": "qwen/qwen3.8-27b",
+          "reviewed_at": "2026-10-24 17:59",
+          "output": ".colibri_reviews/colibri_bounty__truth.py__bug__584f2e62.md",
+          "new": 0,
+          "sha": "584f2e620be4ebfd137599c072a84f054950ca346f9b5028a6890784722df3a2",
+          "cost": 0.0659
+        }
+      },
+      {
+        "sha": "584f2e620be4ebfd137599c072a84f054950ca346f9b5028a6890784722df3a2",
+        "output": ".colibri_reviews\\colibri_bounty__truth.py__063ce50690ac583b__bug__584f2e62__attempt_08ab2eb0967c4eec9d1bc45c440b005a.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:43",
+        "tokens_in": 6941,
+        "tokens_out": 39090,
+        "cost": 0.024168923
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\match.py": {
+    "rel": "colibri_bounty\\match.py",
+    "modes": {
+      "bug": {
+        "sha": "2836d25155bd240957903ea25b320f7e8f46d493bfbd321f2103b3db8ec4119d",
+        "output": ".colibri_reviews\\colibri_bounty__match.py__fac70e33e4873f8c__bug__2836d251__attempt_e67ab399707a4a12bd23b33d36cc9835.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:47",
+        "tokens_in": 13415,
+        "tokens_out": 777,
+        "cost": 0.00115661
+      }
+    },
+    "attempts": [
+      {
+        "sha": "2836d25155bd240957903ea25b320f7e8f46d493bfbd321f2103b3db8ec4119d",
+        "output": ".colibri_reviews/colibri_bounty__match.py__bug__2836d251.md",
+        "reviewed_at": "2026-10-24 17:57",
+        "cost": 0.0868
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\p2_static.py": {
+    "rel": "colibri_bounty\\p2_static.py",
+    "modes": {
+      "bug": {
+        "sha": "b65d6014263b3a20cff3fa87029ab2de41b7708dee4ce4cab437029b7b14e1e9",
+        "output": ".colibri_reviews\\colibri_bounty__p2_static.py__c289b76c65173cf0__bug__b65d6014__attempt_f40dc52406704965928645ea9f5dcbea.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 13075,
+        "tokens_out": 914,
+        "cost": 0.00117117
+      }
+    },
+    "attempts": [
+      {
+        "sha": "b65d6014263b3a20cff3fa87029ab2de41b7708dee4ce4cab437029b7b14e1e9",
+        "output": ".colibri_reviews/colibri_bounty__p2_static.py__bug__b65d6014.md",
+        "reviewed_at": "2026-10-24 17:57",
+        "cost": 0.0904
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\portfolio.py": {
+    "rel": "colibri_bounty\\portfolio.py",
+    "modes": {
+      "bug": {
+        "sha": "e5e1386e761e043550e06e114c2b0b2bb1df490036d99c9882e6c7a0ad2d8373",
+        "output": ".colibri_reviews\\colibri_bounty__portfolio.py__a608b302c7f49775__bug__e5e1386e__attempt_35bd86de7d784a04bee49ca7eb73979f.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 12227,
+        "tokens_out": 1027,
+        "cost": 0.00114345
+      }
+    },
+    "attempts": [
+      {
+        "sha": "e5e1386e761e043550e06e114c2b0b2bb1df490036d99c9882e6c7a0ad2d8373",
+        "output": ".colibri_reviews/colibri_bounty__portfolio.py__bug__e5e1386e.md",
+        "reviewed_at": "2026-10-24 17:58",
+        "cost": 0.0714
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\p2_scanner.py": {
+    "rel": "colibri_bounty\\p2_scanner.py",
+    "modes": {
+      "bug": {
+        "sha": "35eeed2d8ea56a47655428ee4ca147ac9291fa8ba0437d3146b180fcbe53e053",
+        "output": ".colibri_reviews\\colibri_bounty__p2_scanner.py__cb0c4fbbb42b3891__bug__35eeed2d__attempt_f2ae9eabcd3d48c78297b229a4ff3e26.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 10385,
+        "tokens_out": 797,
+        "cost": 0.00095011
+      }
+    },
+    "attempts": [
+      {
+        "sha": "35eeed2d8ea56a47655428ee4ca147ac9291fa8ba0437d3146b180fcbe53e053",
+        "output": ".colibri_reviews/colibri_bounty__p2_scanner.py__bug__35eeed2d.md",
+        "reviewed_at": "2026-10-24 17:59",
+        "cost": 0.0959
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\s5.py": {
+    "rel": "colibri_bounty\\s5.py",
+    "modes": {
+      "bug": {
+        "sha": "071944c9c424bc698a352222399c0218385780a83d489e25c95876533cbdef55",
+        "output": ".colibri_reviews\\colibri_bounty__s5.py__f3cf740eb0af6d13__bug__071944c9__attempt_18f6c23d3e2c494b9c89d13b8cee6d96.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:49",
+        "tokens_in": 10821,
+        "tokens_out": 1460,
+        "cost": 0.00116627
+      }
+    },
+    "attempts": [
+      {
+        "sha": "071944c9c424bc698a352222399c0218385780a83d489e25c95876533cbdef55",
+        "output": ".colibri_reviews/colibri_bounty__s5.py__bug__071944c9.md",
+        "reviewed_at": "2026-10-24 17:58",
+        "cost": 0.0435
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\solodit.py": {
+    "rel": "colibri_bounty/solodit.py",
+    "modes": {
+      "bug": {
+        "sha": "fddfe9e9397e1112bfb9a08e2d32c507e400ad52e13e79bf18cb9b3122feb0dd",
+        "output": ".colibri_reviews/colibri_bounty__solodit.py__bug__fddfe9e9.md",
+        "reviewed_at": "2026-10-24 17:56",
+        "cost": 0.0245
+      }
+    },
+    "attempts": []
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\p2_context.py": {
+    "rel": "colibri_bounty\\p2_context.py",
+    "modes": {
+      "bug": {
+        "sha": "55e6f4f06c0792a0f09a30272d1af177384cebc28e3a6784fb05ad560bcda531",
+        "output": ".colibri_reviews\\colibri_bounty__p2_context.py__26c76907deda9a39__bug__55e6f4f0__attempt_14628abc5bc642f8b31e872fb63d5c67.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 8177,
+        "tokens_out": 845,
+        "cost": 0.00080899
+      }
+    },
+    "attempts": [
+      {
+        "sha": "55e6f4f06c0792a0f09a30272d1af177384cebc28e3a6784fb05ad560bcda531",
+        "output": ".colibri_reviews/colibri_bounty__p2_context.py__bug__55e6f4f0.md",
+        "reviewed_at": "2026-10-24 17:57",
+        "cost": 0.0508
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\github_corpora.py": {
+    "rel": "colibri_bounty\\github_corpora.py",
+    "modes": {
+      "bug": {
+        "sha": "f629c3cea6f27f946851a03389d2844848c153b7442470b2f973ae291abff4bf",
+        "output": ".colibri_reviews\\colibri_bounty__github_corpora.py__688a55e34cc2dd8a__bug__f629c3ce__attempt_19ba97f584794ee0b91ab7b772e5fadc.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:47",
+        "tokens_in": 7643,
+        "tokens_out": 709,
+        "cost": 0.00073353
+      }
+    },
+    "attempts": [
+      {
+        "sha": "f629c3cea6f27f946851a03389d2844848c153b7442470b2f973ae291abff4bf",
+        "output": ".colibri_reviews/colibri_bounty__github_corpora.py__bug__f629c3ce.md",
+        "reviewed_at": "2026-10-24 18:00",
+        "cost": 0.1448
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\__init__.py": {
+    "rel": "colibri_bounty\\__init__.py",
+    "modes": {
+      "bug": {
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": ".colibri_reviews\\colibri_bounty____init__.py__6560a48a3bf93710__bug__e3b0c442__attempt_8cc81bdeba624b36b1d279dcc08ddeea.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:47",
+        "tokens_in": 407,
+        "tokens_out": 133,
+        "cost": 6.573e-05
+      }
+    },
+    "attempts": [
+      {
+        "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output": ".colibri_reviews\\colibri_bounty____init__.py__6560a48a3bf93710__bug__e3b0c442__attempt_4041de3179754ad38ce60d6797e610ea.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:30",
+        "tokens_in": 434,
+        "tokens_out": 1705,
+        "cost": 0.001067702
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\config.py": {
+    "rel": "colibri_bounty\\config.py",
+    "modes": {
+      "bug": {
+        "sha": "da70cb0cdde7cd9b13441070e772b8d1d9131da40d9afa05e621c6da5a65a4ea",
+        "output": ".colibri_reviews\\colibri_bounty__config.py__602db045672213d7__bug__da70cb0c__attempt_c70bf939deab4ffbaeede2fa9b9c14db.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:47",
+        "tokens_in": 3334,
+        "tokens_out": 769,
+        "cost": 0.0004487
+      }
+    },
+    "attempts": [
+      {
+        "sha": "da70cb0cdde7cd9b13441070e772b8d1d9131da40d9afa05e621c6da5a65a4ea",
+        "output": ".colibri_reviews\\colibri_bounty__config.py__602db045672213d7__bug__da70cb0c__attempt_ffa11b31dd1c4bac88542193cbfeeb5d.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:31",
+        "tokens_in": 2981,
+        "tokens_out": 11186,
+        "cost": 0.007018643
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\known_issues.py": {
+    "rel": "colibri_bounty\\known_issues.py",
+    "modes": {
+      "bug": {
+        "sha": "c07c2b334f3afe9ede7f046993dc6f1d5916aa6ebd8f32a8b16575f189350783",
+        "output": ".colibri_reviews\\colibri_bounty__known_issues.py__c8ea4d9c5555acf5__bug__c07c2b33__attempt_ea930ac698844e02bafe6a6b1dd78076.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:47",
+        "tokens_in": 4751,
+        "tokens_out": 738,
+        "cost": 0.00053921
+      }
+    },
+    "attempts": [
+      {
+        "sha": "c07c2b334f3afe9ede7f046993dc6f1d5916aa6ebd8f32a8b16575f189350783",
+        "output": ".colibri_reviews\\colibri_bounty__known_issues.py__c8ea4d9c5555acf5__bug__c07c2b33__attempt_516a67fb8bbe446bb55feae8d636c764.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:32",
+        "tokens_in": 4209,
+        "tokens_out": 15021,
+        "cost": 0.009446127
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\cli.py": {
+    "rel": "colibri_bounty\\cli.py",
+    "modes": {
+      "bug": {
+        "sha": "07cfdaf084c0afaaa2b0a0d2ed912f3877ebdc6e1a9c01345da05ec39d2bc3c5",
+        "output": ".colibri_reviews\\colibri_bounty__cli.py__1003f0a77216fd7b__bug__07cfdaf0__attempt_dd2adda0761a4123bdaaef7590bd2275.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:47",
+        "tokens_in": 5935,
+        "tokens_out": 671,
+        "cost": 0.00060333
+      }
+    },
+    "attempts": [
+      {
+        "sha": "07cfdaf084c0afaaa2b0a0d2ed912f3877ebdc6e1a9c01345da05ec39d2bc3c5",
+        "output": ".colibri_reviews\\colibri_bounty__cli.py__1003f0a77216fd7b__bug__07cfdaf0__attempt_48a7c34b03c342fe8439ad5372be23e9.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:33",
+        "tokens_in": 5365,
+        "tokens_out": 24888,
+        "cost": 0.015485395
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\match_llm.py": {
+    "rel": "colibri_bounty\\match_llm.py",
+    "modes": {
+      "bug": {
+        "sha": "fa936b464da4c28f675a1f4ad041eef5fd5cb9ea9487c23f9b9cde95a9c621cb",
+        "output": ".colibri_reviews\\colibri_bounty__match_llm.py__e333f868f0ad79f8__bug__fa936b46__attempt_30f0ba1ff40b40b6b4230ee087ae7911.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:47",
+        "tokens_in": 5729,
+        "tokens_out": 687,
+        "cost": 0.00059339
+      }
+    },
+    "attempts": [
+      {
+        "sha": "fa936b464da4c28f675a1f4ad041eef5fd5cb9ea9487c23f9b9cde95a9c621cb",
+        "output": ".colibri_reviews\\colibri_bounty__match_llm.py__e333f868f0ad79f8__bug__fa936b46__attempt_744502d55dd245af9fa61f325ee7fb46.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:33",
+        "tokens_in": 5127,
+        "tokens_out": 7629,
+        "cost": 0.005105481
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\db.py": {
+    "rel": "colibri_bounty\\db.py",
+    "modes": {
+      "bug": {
+        "sha": "72ab73ed4462b7d22a05ca00cc941a5957a805fd511b2451fbcf0deff80e7ae9",
+        "output": ".colibri_reviews\\colibri_bounty__db.py__c02415f9e96973f0__bug__72ab73ed__attempt_2c53a2defecf45ff9beb4e06103803c9.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:47",
+        "tokens_in": 4764,
+        "tokens_out": 668,
+        "cost": 0.00052052
+      }
+    },
+    "attempts": [
+      {
+        "sha": "72ab73ed4462b7d22a05ca00cc941a5957a805fd511b2451fbcf0deff80e7ae9",
+        "output": ".colibri_reviews\\colibri_bounty__db.py__c02415f9e96973f0__bug__72ab73ed__attempt_feab1c0aa6cf43d1bda8c4e8e8c17ab3.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:34",
+        "tokens_in": 4273,
+        "tokens_out": 39098,
+        "cost": 0.023898919
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\live.py": {
+    "rel": "colibri_bounty\\live.py",
+    "modes": {
+      "bug": {
+        "sha": "7e0133a2dbcc7ea0206bf5d23988ebaf7749ad2a477388eafeca43f80a2780d2",
+        "output": ".colibri_reviews\\colibri_bounty__live.py__6ba402619791b546__bug__7e0133a2__attempt_f5aac658ea0e4859b135b62a99bb8ab1.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:47",
+        "tokens_in": 4389,
+        "tokens_out": 627,
+        "cost": 0.00048279
+      }
+    },
+    "attempts": [
+      {
+        "sha": "7e0133a2dbcc7ea0206bf5d23988ebaf7749ad2a477388eafeca43f80a2780d2",
+        "output": ".colibri_reviews\\colibri_bounty__live.py__6ba402619791b546__bug__7e0133a2__attempt_1663c20724294396895c711cddcbed9a.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:34",
+        "tokens_in": 3971,
+        "tokens_out": 30494,
+        "cost": 0.018705413
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\metrics.py": {
+    "rel": "colibri_bounty\\metrics.py",
+    "modes": {
+      "bug": {
+        "sha": "b219554e79f81ac69a99048e523654fb31eef20a9e8c4487c10ade88338dd994",
+        "output": ".colibri_reviews\\colibri_bounty__metrics.py__aebe3d1d62f1616e__bug__b219554e__attempt_cb21c16372fb435aa841a60a6c98cc8f.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:47",
+        "tokens_in": 2614,
+        "tokens_out": 720,
+        "cost": 0.00038458
+      }
+    },
+    "attempts": [
+      {
+        "sha": "b219554e79f81ac69a99048e523654fb31eef20a9e8c4487c10ade88338dd994",
+        "output": ".colibri_reviews\\colibri_bounty__metrics.py__aebe3d1d62f1616e__bug__b219554e__attempt_ac4180e517204163b9d4d93321c57f78.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:34",
+        "tokens_in": 2436,
+        "tokens_out": 20886,
+        "cost": 0.012782508
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\p2_inv.py": {
+    "rel": "colibri_bounty\\p2_inv.py",
+    "modes": {
+      "bug": {
+        "sha": "6b0bd771ac52a53cf20425406db340e8e8499fecc012b532c3d95a9c7802753f",
+        "output": ".colibri_reviews\\colibri_bounty__p2_inv.py__b6b5f2dcc27a97d2__bug__6b0bd771__attempt_c87a246093ff4479878882b8fdf482ec.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 5427,
+        "tokens_out": 728,
+        "cost": 0.00058373
+      }
+    },
+    "attempts": [
+      {
+        "sha": "6b0bd771ac52a53cf20425406db340e8e8499fecc012b532c3d95a9c7802753f",
+        "output": ".colibri_reviews\\colibri_bounty__p2_inv.py__b6b5f2dcc27a97d2__bug__6b0bd771__attempt_535449d026d64b4984c5dd83c7200338.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:36",
+        "tokens_in": 4858,
+        "tokens_out": 13255,
+        "cost": 0.00624722
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\p2_poc.py": {
+    "rel": "colibri_bounty\\p2_poc.py",
+    "modes": {
+      "bug": {
+        "sha": "e135d7a495059a12b76f140f29e9075b7d0940cdd587f952c68a227e17d207d4",
+        "output": ".colibri_reviews\\colibri_bounty__p2_poc.py__10492765637291c3__bug__e135d7a4__attempt_3e54007dd8154c9fa0db0339ff91e530.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 6858,
+        "tokens_out": 793,
+        "cost": 0.0007021
+      }
+    },
+    "attempts": [
+      {
+        "sha": "e135d7a495059a12b76f140f29e9075b7d0940cdd587f952c68a227e17d207d4",
+        "output": ".colibri_reviews\\colibri_bounty__p2_poc.py__10492765637291c3__bug__e135d7a4__attempt_d1a8b209fb8b47abb55134d5516fa33e.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:36",
+        "tokens_in": 5986,
+        "tokens_out": 16615,
+        "cost": 0.010585558
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\mirrors.py": {
+    "rel": "colibri_bounty\\mirrors.py",
+    "modes": {
+      "bug": {
+        "sha": "87e921963c9b6f8e299e2e263fe13d59273a511c21accea40a96248db6904965",
+        "output": ".colibri_reviews\\colibri_bounty__mirrors.py__c93024a9e57606da__bug__87e92196__attempt_abd57c02ae8441adacb592031b581008.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 5189,
+        "tokens_out": 690,
+        "cost": 0.00055643
+      }
+    },
+    "attempts": [
+      {
+        "sha": "87e921963c9b6f8e299e2e263fe13d59273a511c21accea40a96248db6904965",
+        "output": ".colibri_reviews\\colibri_bounty__mirrors.py__c93024a9e57606da__bug__87e92196__attempt_0774bbf7eb494336bd65ea3ef01cbfb9.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:36",
+        "tokens_in": 4612,
+        "tokens_out": 36934,
+        "cost": 0.022635436
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\priors.py": {
+    "rel": "colibri_bounty\\priors.py",
+    "modes": {
+      "bug": {
+        "sha": "bea587c3abf8913e65efd42812f1f5575da46d5d9fad7daeb25a930341abbc19",
+        "output": ".colibri_reviews\\colibri_bounty__priors.py__8b6d0735d5d77e10__bug__bea587c3__attempt_ab3a3327d0fe4d9fa6b63cebebda9656.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 6147,
+        "tokens_out": 559,
+        "cost": 0.00058681
+      }
+    },
+    "attempts": [
+      {
+        "sha": "bea587c3abf8913e65efd42812f1f5575da46d5d9fad7daeb25a930341abbc19",
+        "output": ".colibri_reviews\\colibri_bounty__priors.py__8b6d0735d5d77e10__bug__bea587c3__attempt_59949a7b0d9340b58f7234e33395d353.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:38",
+        "tokens_in": 5360,
+        "tokens_out": 14270,
+        "cost": 0.00911408
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\p2_units.py": {
+    "rel": "colibri_bounty\\p2_units.py",
+    "modes": {
+      "bug": {
+        "sha": "570fb3d613d4b2aeb00d9757d44ec0646de1d5ae621f6c8d582510a8a6b71cdc",
+        "output": ".colibri_reviews\\colibri_bounty__p2_units.py__e85b7046f5e90cac__bug__570fb3d6__attempt_bf568367861647a9935e3ce9b41cc089.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 6982,
+        "tokens_out": 594,
+        "cost": 0.00065506
+      }
+    },
+    "attempts": [
+      {
+        "sha": "570fb3d613d4b2aeb00d9757d44ec0646de1d5ae621f6c8d582510a8a6b71cdc",
+        "output": ".colibri_reviews\\colibri_bounty__p2_units.py__e85b7046f5e90cac__bug__570fb3d6__attempt_479cd6efeaef4d079b29a25e9b534f54.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:38",
+        "tokens_in": 6175,
+        "tokens_out": 20880,
+        "cost": 0.013164025
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\s2.py": {
+    "rel": "colibri_bounty\\s2.py",
+    "modes": {
+      "bug": {
+        "sha": "67d400f981c8bd4d2f6c41bbcb0c29ac4ad96a81068feac01a2e53620d816164",
+        "output": ".colibri_reviews\\colibri_bounty__s2.py__b1ea67862ee7e9b9__bug__67d400f9__attempt_9e1e714ac62449f9abdb698d3041a799.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 2127,
+        "tokens_out": 661,
+        "cost": 0.00033397
+      }
+    },
+    "attempts": [
+      {
+        "sha": "67d400f981c8bd4d2f6c41bbcb0c29ac4ad96a81068feac01a2e53620d816164",
+        "output": ".colibri_reviews\\colibri_bounty__s2.py__b1ea67862ee7e9b9__bug__67d400f9__attempt_2e3b000f5a094483baee5e4a108b2145.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:39",
+        "tokens_in": 1984,
+        "tokens_out": 8348,
+        "cost": 0.005213152
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\scanner.py": {
+    "rel": "colibri_bounty\\scanner.py",
+    "modes": {
+      "bug": {
+        "sha": "8b88518369e1d984a7b49b0de6ba5f2394a4f0d4b1e20f442f4a1056fd19afd8",
+        "output": ".colibri_reviews\\colibri_bounty__scanner.py__fdde0df740a4a05f__bug__8b885183__attempt_520aa2c3828c493197fe4b4776c0c57a.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:49",
+        "tokens_in": 1380,
+        "tokens_out": 645,
+        "cost": 0.0002772
+      }
+    },
+    "attempts": [
+      {
+        "sha": "8b88518369e1d984a7b49b0de6ba5f2394a4f0d4b1e20f442f4a1056fd19afd8",
+        "output": ".colibri_reviews\\colibri_bounty__scanner.py__fdde0df740a4a05f__bug__8b885183__attempt_3633104941f447f489b5954b945cb424.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:39",
+        "tokens_in": 1297,
+        "tokens_out": 4916,
+        "cost": 0.0022463
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\replay_runner.py": {
+    "rel": "colibri_bounty\\replay_runner.py",
+    "modes": {
+      "bug": {
+        "sha": "50e62e2491ac1c1206d8a671a5534854a76abd2a5639e83bd2eeb3ce5e21ebf3",
+        "output": ".colibri_reviews\\colibri_bounty__replay_runner.py__a17b1eababad0411__bug__50e62e24__attempt_f2102c8bb4c642a38101f994afe640f1.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:48",
+        "tokens_in": 7431,
+        "tokens_out": 742,
+        "cost": 0.00072793
+      }
+    },
+    "attempts": [
+      {
+        "sha": "50e62e2491ac1c1206d8a671a5534854a76abd2a5639e83bd2eeb3ce5e21ebf3",
+        "output": ".colibri_reviews\\colibri_bounty__replay_runner.py__a17b1eababad0411__bug__50e62e24__attempt_94aaa5ab51204f45bf2a40e23b003648.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:39",
+        "tokens_in": 6663,
+        "tokens_out": 30125,
+        "cost": 0.018761289
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\status.py": {
+    "rel": "colibri_bounty\\status.py",
+    "modes": {
+      "bug": {
+        "sha": "e78e5d58922e91084ea330c4f009779b7f0d5b425ea2ad52eb643ef68f33525a",
+        "output": ".colibri_reviews\\colibri_bounty__status.py__491865bf7ef30d96__bug__e78e5d58__attempt_9da736641ed846c7bd49e6ef1427d929.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:49",
+        "tokens_in": 4099,
+        "tokens_out": 637,
+        "cost": 0.00046529
+      }
+    },
+    "attempts": [
+      {
+        "sha": "e78e5d58922e91084ea330c4f009779b7f0d5b425ea2ad52eb643ef68f33525a",
+        "output": ".colibri_reviews\\colibri_bounty__status.py__491865bf7ef30d96__bug__e78e5d58__attempt_d699a16d505942de975d75705f302f37.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:39",
+        "tokens_in": 3713,
+        "tokens_out": 6203,
+        "cost": 0.004104239
+      }
+    ]
+  },
+  "c:\\users\\user\\source\\repos\\colibri-bounty\\colibri_bounty\\w6.py": {
+    "rel": "colibri_bounty\\w6.py",
+    "modes": {
+      "bug": {
+        "sha": "156e007034348824e51a894e7fa88458cf026dcbc8f671bc131f5d3f5a3a854a",
+        "output": ".colibri_reviews\\colibri_bounty__w6.py__8e8d5221938ce068__bug__156e0070__attempt_1932bfc351704ff1bf5e68c0a75edf72.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:49",
+        "tokens_in": 6083,
+        "tokens_out": 550,
+        "cost": 0.00057981
+      }
+    },
+    "attempts": [
+      {
+        "sha": "156e007034348824e51a894e7fa88458cf026dcbc8f671bc131f5d3f5a3a854a",
+        "output": ".colibri_reviews\\colibri_bounty__w6.py__8e8d5221938ce068__bug__156e0070__attempt_f5690b9fe60f44fe969ed36a4d9bf245.md",
+        "complete": true,
+        "mode": "bug",
+        "reviewed_at": "2026-10-26 22:41",
+        "tokens_in": 5329,
+        "tokens_out": 10929,
+        "cost": 0.007106287
+      }
+    ]
+  },
+  "C:\\Users\\User\\source\\repos\\colibri-bounty\\docs\\plans\\2026-10-30-revert-v4lend-policy.md": {
+    "rel": "docs/plans/2026-10-30-revert-v4lend-policy.md",
+    "modes": {
+      "spec": {
+        "sha": "f0bf10b4ba3c2e0cddd5c630659e0fd8aaa40bb1be55d48782d7aa3a581ce05d",
+        "output": ".colibri_reviews/docs__plans__2026-10-30-revert-v4lend-policy__spec__f0bf10b4__consistency.md",
+        "reviewed_at": "2026-10-30 01:50",
+        "cost": 0
+      }
+    }
+  },
+  "C:\\Users\\User\\source\\repos\\colibri-bounty\\colibri_bounty\\runops\\collector.py": {
+    "rel": "colibri_bounty/runops/collector.py",
+    "modes": {
+      "bug": {
+        "sha": "83291f00fde5c1f5b7ec69be14bc00e16b7b3db0791c1a9dd79fd3553d9a2f0d",
+        "output": ".colibri_reviews/colibri_bounty__runops__collector.py__bug__83291f00.md",
+        "reviewed_at": "2026-10-30 23:00",
+        "cost": 0
+      }
+    }
+  }
+}

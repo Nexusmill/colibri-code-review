@@ -1,0 +1,305 @@
+{
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\__init__.py": {
+  "rel": "crucible\\__init__.py",
+  "modes": {
+   "bug": {
+    "sha": "dc5110c9660db7c845df3f58b1f5f2660f8bdf88ddea86b0f3b93661e27e60d1",
+    "output": ".colibri_reviews\\crucible____init__.py__3aca4efd8b0951f4__bug__dc5110c9__attempt_f57f6f87bd7847acb09e5fbc719619c3.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:32",
+    "tokens_in": 466,
+    "tokens_out": 207,
+    "cost": 9.058e-05
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\harness.py": {
+  "rel": "crucible\\harness.py",
+  "modes": {
+   "bug": {
+    "sha": "e491315f855b436c1b3f12f61e0ae434f05105d3a2dea0c9271c2b904bc4ff10",
+    "output": ".colibri_reviews\\crucible__harness.py__877849588af905f7__bug__e491315f__attempt_60bcdb9881c048e1950bcbabc57ca083.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:32",
+    "tokens_in": 3507,
+    "tokens_out": 456,
+    "cost": 0.00037317
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\llm.py": {
+  "rel": "crucible\\llm.py",
+  "modes": {
+   "bug": {
+    "sha": "b2131ffa0d364991ecb129307d29b936be357c7c1c6f9887bfc5c9a586a9e1ec",
+    "output": ".colibri_reviews\\crucible__llm.py__0b36d11fb1647de1__bug__b2131ffa__attempt_109bff153264495fb4b79a26eac99a26.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:32",
+    "tokens_in": 7324,
+    "tokens_out": 580,
+    "cost": 0.00067508
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\cli.py": {
+  "rel": "crucible\\cli.py",
+  "modes": {
+   "bug": {
+    "sha": "c6c95c87c738c249515fb63f853075e0649fd4c0fbd273e0cf607fec019fbc16",
+    "output": ".colibri_reviews\\crucible__cli.py__20d0d881ee954647__bug__c6c95c87__attempt_c959585c82a3469e922443042b1b9f5c.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:32",
+    "tokens_in": 1733,
+    "tokens_out": 628,
+    "cost": 0.00029715
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\match_llm.py": {
+  "rel": "crucible\\match_llm.py",
+  "modes": {
+   "bug": {
+    "sha": "655cfd290427ba5e9974ace95e797e8e23908e3adbc17996fe3eb690e630a433",
+    "output": ".colibri_reviews\\crucible__match_llm.py__94f92a42638786ad__bug__655cfd29__attempt_c69380bcbea54a9ba0ec922fb7028599.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:33",
+    "tokens_in": 5741,
+    "tokens_out": 629,
+    "cost": 0.00057799
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\oracle_miner.py": {
+  "rel": "crucible\\oracle_miner.py",
+  "modes": {
+   "bug": {
+    "sha": "e233c1f7086a1e01bbd27353fbf3a81a1af3aa03c6065bc7a3d90b5416eaf822",
+    "output": ".colibri_reviews\\crucible__oracle_miner.py__93b61bf22c55f395__bug__e233c1f7__attempt_495c1961a8af4f8688491bccc223cd42.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:33",
+    "tokens_in": 5342,
+    "tokens_out": 654,
+    "cost": 0.00055706
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\targets\\__init__.py": {
+  "rel": "crucible\\targets\\__init__.py",
+  "modes": {
+   "bug": {
+    "sha": "817ae54b1c77b2860177748c14de2a494d094bac8724872f3819b7436280f202",
+    "output": ".colibri_reviews\\crucible__targets____init__.py__20ab85c914d09fd3__bug__817ae54b__attempt_43b1d8ba71a44b93aadb8109cc6e4d66.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:33",
+    "tokens_in": 513,
+    "tokens_out": 304,
+    "cost": 0.00012103
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\patch_util.py": {
+  "rel": "crucible\\patch_util.py",
+  "modes": {
+   "bug": {
+    "sha": "a34df98b2a431ed1cfb0223fa6753231873fe8553356695fe417abe1b6799999",
+    "output": ".colibri_reviews\\crucible__patch_util.py__721dfdbf166e0e8a__bug__a34df98b__attempt_0e16dfeda1b0482292fcfae0e8ef40a8.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 2313,
+    "tokens_out": 750,
+    "cost": 0.00037191
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\run.py": {
+  "rel": "crucible\\run.py",
+  "modes": {
+   "bug": {
+    "sha": "313d6690db0e0b14fe96ae1f15485f419dd659d7b8dae4befd10383f13869864",
+    "output": ".colibri_reviews\\crucible__run.py__514474b3cceae84f__bug__313d6690__attempt_bf93b04787514f38b732c780388d913b.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 5894,
+    "tokens_out": 739,
+    "cost": 0.0006195
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\targets\\llama_cpp.py": {
+  "rel": "crucible\\targets\\llama_cpp.py",
+  "modes": {
+   "bug": {
+    "sha": "b0b1d0458a9f37d53e3404a8311aae16fd56f7c048fc2013ff7ce1b7bb64b5e7",
+    "output": ".colibri_reviews\\crucible__targets__llama_cpp.py__b06d3c0963cbd4a4__bug__b0b1d045__attempt_a426889999104cfcb417295562746409.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 1001,
+    "tokens_out": 256,
+    "cost": 0.00014175
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\targets\\watcher.py": {
+  "rel": "crucible\\targets\\watcher.py",
+  "modes": {
+   "bug": {
+    "sha": "7e1bfcbaea606efc40f3ffce91a622d9ec6795570d8dc6e3ff235c611c1464d0",
+    "output": ".colibri_reviews\\crucible__targets__watcher.py__907d5e99656f64c3__bug__7e1bfcba__attempt_29c695435f8541fa839c686264498322.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 1001,
+    "tokens_out": 229,
+    "cost": 0.00013419
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\tiers\\__init__.py": {
+  "rel": "crucible\\tiers\\__init__.py",
+  "modes": {
+   "bug": {
+    "sha": "3a8bbd56809ada2a8859753b102748259d1c217b932e709e88435c223457437a",
+    "output": ".colibri_reviews\\crucible__tiers____init__.py__33a803bb13294ccf__bug__3a8bbd56__attempt_f9084ad99a294bd690e83c9ad161f239.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 501,
+    "tokens_out": 178,
+    "cost": 8.491e-05
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\tiers\\bench.py": {
+  "rel": "crucible\\tiers\\bench.py",
+  "modes": {
+   "bug": {
+    "sha": "d99bed4a926c5c56eca521c644db15476d9134678efd0bd56f92d14e5eb78c62",
+    "output": ".colibri_reviews\\crucible__tiers__bench.py__e6d09947e49cacbc__bug__d99bed4a__attempt_b98c854a261646f7af60a033c5258b7a.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 3038,
+    "tokens_out": 637,
+    "cost": 0.00039102
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\tiers\\propose.py": {
+  "rel": "crucible\\tiers\\propose.py",
+  "modes": {
+   "bug": {
+    "sha": "5877c144a79e28ec58e0596f48aa82426a4fea4298c36fb29e6e0c14b60301a0",
+    "output": ".colibri_reviews\\crucible__tiers__propose.py__77afb8c20dbd797e__bug__5877c144__attempt_ba95494878ac4634b1defca42c1eb58a.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 3065,
+    "tokens_out": 662,
+    "cost": 0.00039991
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\tiers\\hotpath.py": {
+  "rel": "crucible\\tiers\\hotpath.py",
+  "modes": {
+   "bug": {
+    "sha": "daf17334e7c304702ffa9858af19f7511e6975d26aa3f89c31f908e58869413f",
+    "output": ".colibri_reviews\\crucible__tiers__hotpath.py__ecb9ee5daa2a4fba__bug__daf17334__attempt_24e2781d08f64fdebae3ae71bceb4728.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:35",
+    "tokens_in": 3561,
+    "tokens_out": 737,
+    "cost": 0.00045563
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\tiers\\verify_diff.py": {
+  "rel": "crucible\\tiers\\verify_diff.py",
+  "modes": {
+   "bug": {
+    "sha": "3dc087583db56423ccd874f3b8c6627325f32b5bd09152ddf8f823bcd442f4f7",
+    "output": ".colibri_reviews\\crucible__tiers__verify_diff.py__662239280a95665e__bug__3dc08758__attempt_5a339a343b38479dbc574616e7a2a73e.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:35",
+    "tokens_in": 4320,
+    "tokens_out": 812,
+    "cost": 0.00052976
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\tiers\\verify_formal.py": {
+  "rel": "crucible\\tiers\\verify_formal.py",
+  "modes": {
+   "bug": {
+    "sha": "3cf164998c0333930e305d932065b1d85ac15cb161fedb8b623a8a06e45de743",
+    "output": ".colibri_reviews\\crucible__tiers__verify_formal.py__ca36fcd93e48fdaa__bug__3cf16499__attempt_c585046424da4a12a7e344c824e5562c.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:35",
+    "tokens_in": 726,
+    "tokens_out": 372,
+    "cost": 0.00015498
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\truth.py": {
+  "rel": "crucible\\truth.py",
+  "modes": {
+   "bug": {
+    "sha": "7699fbca84efe80604e43c6f637101a002b03b8a7daf53f3733973acbe7ead96",
+    "output": ".colibri_reviews\\crucible__truth.py__d311c7897e01ef88__bug__7699fbca__attempt_6dc37c57931340629618814cc4e65338.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:35",
+    "tokens_in": 3862,
+    "tokens_out": 702,
+    "cost": 0.0004669
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\crucible\\crucible\\types.py": {
+  "rel": "crucible\\types.py",
+  "modes": {
+   "bug": {
+    "sha": "263b4fafe0a3465e969f74bde83e1b2c3e79cbad3e7de587dc21af5617220426",
+    "output": ".colibri_reviews\\crucible__types.py__db4efa846a2a3286__bug__263b4faf__attempt_f63c7df2475a45f1b8db51c14810fa8f.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:35",
+    "tokens_in": 1460,
+    "tokens_out": 723,
+    "cost": 0.00030464
+   }
+  }
+ }
+}

@@ -1,0 +1,481 @@
+{
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\cards.py": {
+  "rel": "analysis\\cards.py",
+  "modes": {
+   "bug": {
+    "sha": "e393bc26436ce10c9baafce3851312a8b8777e11ac3a8cd2e3d8651a85de3bac",
+    "output": ".colibri_reviews\\analysis__cards.py__c901e7e6f18ae9e5__bug__e393bc26__attempt_6354d22abd0f4699a4d879f43662da34.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 2201,
+    "tokens_out": 693,
+    "cost": 0.00034811
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\coverage_index.py": {
+  "rel": "analysis\\coverage_index.py",
+  "modes": {
+   "bug": {
+    "sha": "ea94ef7ccbc6d16d6929dd0f0a0f01f6de0ead74bae5b1f6b7de22f23f11ce59",
+    "output": ".colibri_reviews\\analysis__coverage_index.py__a21ae8f2cdd5d670__bug__ea94ef7c__attempt_fba19878b7e04eb1b7d4f15170e16fb3.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 4134,
+    "tokens_out": 721,
+    "cost": 0.00049126
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\context_utils.py": {
+  "rel": "analysis\\context_utils.py",
+  "modes": {
+   "bug": {
+    "sha": "2a6996b7c78ffca6120d44aa495476722db308d1e6cbda3b9929dcca78bbb8ba",
+    "output": ".colibri_reviews\\analysis__context_utils.py__94e23e66c45bfef5__bug__2a6996b7__attempt_241a8d6f3e0541199abd370b2080d415.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 4998,
+    "tokens_out": 738,
+    "cost": 0.0005565
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\concurrent_knowledge.py": {
+  "rel": "analysis\\concurrent_knowledge.py",
+  "modes": {
+   "bug": {
+    "sha": "2df473af23040a7518b3094dd8be1cf766db05625b6c5b787f3a354180ae95ce",
+    "output": ".colibri_reviews\\analysis__concurrent_knowledge.py__c3e0cf1dbb4f2c3c__bug__2df473af__attempt_7900704fbc884c0aab90988ba755a541.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:34",
+    "tokens_in": 6978,
+    "tokens_out": 733,
+    "cost": 0.0006937
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\parsing.py": {
+  "rel": "analysis\\parsing.py",
+  "modes": {
+   "bug": {
+    "sha": "cff0ff822202a138ff0066aeaa541dd12e3d63a5b515f70281b80002ef96c575",
+    "output": ".colibri_reviews\\analysis__parsing.py__c39e8213349e06fb__bug__cff0ff82__attempt_c65be52f327144bd93d00803fab47c10.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:35",
+    "tokens_in": 760,
+    "tokens_out": 536,
+    "cost": 0.00020328
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\hypothesis_dedup.py": {
+  "rel": "analysis\\hypothesis_dedup.py",
+  "modes": {
+   "bug": {
+    "sha": "cac19b037476dc436f67ebaad7213a070b7e6a1f94ca896e20cec31a7fe19c70",
+    "output": ".colibri_reviews\\analysis__hypothesis_dedup.py__2e20f237bb6e8ba1__bug__cac19b03__attempt_2cc2bf4aeb4f4cb2a58fd9e6aea88b9c.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:35",
+    "tokens_in": 4251,
+    "tokens_out": 683,
+    "cost": 0.00048881
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\debug_logger.py": {
+  "rel": "analysis\\debug_logger.py",
+  "modes": {
+   "bug": {
+    "sha": "7f861e4731a8ed3edb4f2cb8fa072c60560a182071f5aeb1248e839b55ccaf94",
+    "output": ".colibri_reviews\\analysis__debug_logger.py__89739e911ec0b684__bug__7f861e47__attempt_7c65a95b4ed440c5b5fdd9c018e6ac77.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:35",
+    "tokens_in": 4662,
+    "tokens_out": 700,
+    "cost": 0.00052234
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\graph_builder.py": {
+  "rel": "analysis\\graph_builder.py",
+  "modes": {
+   "bug": {
+    "sha": "57a1fea3ff70db543ff92c65d18a9815f0b7d68e0c49910e4619abde647661c5",
+    "output": ".colibri_reviews\\analysis__graph_builder.py__55b5f7e1fe805b51__bug__57a1fea3__attempt_aaa83597ec634f4fba6ba858601ff05f.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:35",
+    "tokens_in": 24432,
+    "tokens_out": 873,
+    "cost": 0.00195468
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\path_utils.py": {
+  "rel": "analysis\\path_utils.py",
+  "modes": {
+   "bug": {
+    "sha": "120e0a50758e045a9f64975da3822c082e93c66e1e93b5ea3c87ad1607896979",
+    "output": ".colibri_reviews\\analysis__path_utils.py__e4e7f80b90b62acc__bug__120e0a50__attempt_20fcc715019f4e9d9955bf3e5de9395c.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:36",
+    "tokens_in": 2839,
+    "tokens_out": 663,
+    "cost": 0.00038437
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\plan_ledger.py": {
+  "rel": "analysis\\plan_ledger.py",
+  "modes": {
+   "bug": {
+    "sha": "e062f721ad6ba63c03e5e9474830f7f8f71ee13c315b76315d7a473e6fc3fc69",
+    "output": ".colibri_reviews\\analysis__plan_ledger.py__fa9bcfa5c8be3879__bug__e062f721__attempt_77cb542031b14ba389da6f2b2f61f912.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:36",
+    "tokens_in": 2183,
+    "tokens_out": 665,
+    "cost": 0.00033901
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\plan_store.py": {
+  "rel": "analysis\\plan_store.py",
+  "modes": {
+   "bug": {
+    "sha": "6b1fdb8ddd3d98a18193d27b54c3c2cbdaf4be865059c9bde1ec85e5f2a2bb93",
+    "output": ".colibri_reviews\\analysis__plan_store.py__d192a500820eb6a5__bug__6b1fdb8d__attempt_d0280bc4c79b4133894283e89df0d7e8.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:36",
+    "tokens_in": 2277,
+    "tokens_out": 790,
+    "cost": 0.00038059
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\scout.py": {
+  "rel": "analysis\\scout.py",
+  "modes": {
+   "bug": {
+    "sha": "3b2bd326c4f2540882eea9daaa3d33e7bc73f2289794a694115aeff0e3d8a23b",
+    "output": ".colibri_reviews\\analysis__scout.py__5ab422a07d33ccfb__bug__3b2bd326__attempt_181ffa050b3a4147a3e8cd5834295eb2.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:36",
+    "tokens_in": 502,
+    "tokens_out": 331,
+    "cost": 0.00012782
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\run_tracker.py": {
+  "rel": "analysis\\run_tracker.py",
+  "modes": {
+   "bug": {
+    "sha": "9cb651cdaee4b4e076c4b13e671b16cf9afec2dce41f5e726e66056b339453da",
+    "output": ".colibri_reviews\\analysis__run_tracker.py__967660380701895a__bug__9cb651cd__attempt_432d798e8ec74682b10bc628f68640c2.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:36",
+    "tokens_in": 1915,
+    "tokens_out": 740,
+    "cost": 0.00034125
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\session_manager.py": {
+  "rel": "analysis\\session_manager.py",
+  "modes": {
+   "bug": {
+    "sha": "28f040784738e9381f2532fc4329993f98e117dc6d9a0338791fb98c7d122be1",
+    "output": ".colibri_reviews\\analysis__session_manager.py__b187cb3910940196__bug__28f04078__attempt_8a8f6ef363b740d389bf9c4a7bb22cdd.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:36",
+    "tokens_in": 913,
+    "tokens_out": 519,
+    "cost": 0.00020923
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\session_tracker.py": {
+  "rel": "analysis\\session_tracker.py",
+  "modes": {
+   "bug": {
+    "sha": "fd5adba3136620b5f5dc65e7ac211402b0f662bf67c546d4ae0af7a3258d19f0",
+    "output": ".colibri_reviews\\analysis__session_tracker.py__083cbcd2d8e0d312__bug__fd5adba3__attempt_541591c009224255b2ca137a10e09218.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:36",
+    "tokens_in": 6316,
+    "tokens_out": 692,
+    "cost": 0.00063588
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\base_provider.py": {
+  "rel": "llm\\base_provider.py",
+  "modes": {
+   "bug": {
+    "sha": "30291f7d2f3c6434ea1c734e9cb38e70f274f17b3cb3b453d1d9c7cd191d6b31",
+    "output": ".colibri_reviews\\llm__base_provider.py__11155cb43e1f3a80__bug__30291f7d__attempt_c154e3a851864815b3d5d383231616ee.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:37",
+    "tokens_in": 1113,
+    "tokens_out": 494,
+    "cost": 0.00021623
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\client.py": {
+  "rel": "llm\\client.py",
+  "modes": {
+   "bug": {
+    "sha": "5f502d5504d3de591d91078c841eae027d7af155c590f63806b6d5ab91663759",
+    "output": ".colibri_reviews\\llm__client.py__8b571d79e803e649__bug__5f502d55__attempt_5e5be7edaf3840e59b1721ee2a6140d3.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:37",
+    "tokens_in": 620,
+    "tokens_out": 378,
+    "cost": 0.00014924
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\anthropic_provider.py": {
+  "rel": "llm\\anthropic_provider.py",
+  "modes": {
+   "bug": {
+    "sha": "3f2391eecc8935b7cb2fd05a170e51f4ba6550d5b0c940fa2e3884967904587c",
+    "output": ".colibri_reviews\\llm__anthropic_provider.py__bdf884f962121da1__bug__3f2391ee__attempt_4861be70aa644e40af068d2f173cc188.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:37",
+    "tokens_in": 5012,
+    "tokens_out": 972,
+    "cost": 0.000623
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\analysis\\strategist.py": {
+  "rel": "analysis\\strategist.py",
+  "modes": {
+   "bug": {
+    "sha": "85c679390013763e7ac260c25d39e9a93bccc958cf7175887cf90c697850fcf1",
+    "output": ".colibri_reviews\\analysis__strategist.py__b302592d782d2d95__bug__85c67939__attempt_e10edde3b92f48c2a4453fcd736f6a32.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:37",
+    "tokens_in": 16570,
+    "tokens_out": 1168,
+    "cost": 0.00148694
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\deepseek_provider.py": {
+  "rel": "llm\\deepseek_provider.py",
+  "modes": {
+   "bug": {
+    "sha": "a39a7a48771c63093937abd36428eed539cc54f8f29ede16281200c7b6c96700",
+    "output": ".colibri_reviews\\llm__deepseek_provider.py__425bbfa531c2c8bd__bug__a39a7a48__attempt_310104302ae049f7abd47c13baa4cc69.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:37",
+    "tokens_in": 4542,
+    "tokens_out": 535,
+    "cost": 0.00046774
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\mock_provider.py": {
+  "rel": "llm\\mock_provider.py",
+  "modes": {
+   "bug": {
+    "sha": "9d936b1f112b39882b327704bf92b29880789fdedd266438f9667520ea19c123",
+    "output": ".colibri_reviews\\llm__mock_provider.py__59b438a70ce67217__bug__9d936b1f__attempt_0638a4ebb4e34cbe840b6df23cf41b1d.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:37",
+    "tokens_in": 2462,
+    "tokens_out": 562,
+    "cost": 0.0003297
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\litellm_provider.py": {
+  "rel": "llm\\litellm_provider.py",
+  "modes": {
+   "bug": {
+    "sha": "091c5e8a3b2b79805c94db012920223c2ecf05fbcf68d14b3bb2451ed08419dd",
+    "output": ".colibri_reviews\\llm__litellm_provider.py__1cd1c02bd0d430e0__bug__091c5e8a__attempt_b1c0013c8c6b4ae2ad4a14bd8485305f.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:37",
+    "tokens_in": 4784,
+    "tokens_out": 640,
+    "cost": 0.00051408
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\gemini_provider.py": {
+  "rel": "llm\\gemini_provider.py",
+  "modes": {
+   "bug": {
+    "sha": "c3290ad42fb5aa6682a6bbc5b529e3bddd4d2c67062027c2a7af6723071a030f",
+    "output": ".colibri_reviews\\llm__gemini_provider.py__8c980e3a4fa7bfbd__bug__c3290ad4__attempt_8b54a6985ccb47779c0598a746518921.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:37",
+    "tokens_in": 10076,
+    "tokens_out": 749,
+    "cost": 0.00091504
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\openai_provider.py": {
+  "rel": "llm\\openai_provider.py",
+  "modes": {
+   "bug": {
+    "sha": "28d5a42d8c0e173ff885d5d592fc21b4ae79a47af0515b792b2d34dd57a9eecd",
+    "output": ".colibri_reviews\\llm__openai_provider.py__44850e300d0dc8de__bug__28d5a42d__attempt_e41a5d36ebe04f12808932238045fc66.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:38",
+    "tokens_in": 6732,
+    "tokens_out": 802,
+    "cost": 0.0006958
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\token_tracker.py": {
+  "rel": "llm\\token_tracker.py",
+  "modes": {
+   "bug": {
+    "sha": "bfe98b343d3c6669dc9698bbcecb29d90cdaa187f8d64194fb9cfe4de6e380f9",
+    "output": ".colibri_reviews\\llm__token_tracker.py__42839ad17baeae28__bug__bfe98b34__attempt_62ffe7326ecf447c893ad161a609a422.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:38",
+    "tokens_in": 2096,
+    "tokens_out": 611,
+    "cost": 0.0003178
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\schema_definitions.py": {
+  "rel": "llm\\schema_definitions.py",
+  "modes": {
+   "bug": {
+    "sha": "4380136f846a38c06688318508db942f22917a13a504d846a9576fd293f5c1d9",
+    "output": ".colibri_reviews\\llm__schema_definitions.py__12da7e951a775faf__bug__4380136f__attempt_ec320959827e4403b791481eeef4948a.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:38",
+    "tokens_in": 2469,
+    "tokens_out": 717,
+    "cost": 0.00037359
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\schemas.py": {
+  "rel": "llm\\schemas.py",
+  "modes": {
+   "bug": {
+    "sha": "4b68cd3653ae35a3d66ced57c328cf8b50d1f78713ff4b80b98f6c5628b12171",
+    "output": ".colibri_reviews\\llm__schemas.py__4974b61e8a5954a0__bug__4b68cd36__attempt_628f7f533f174eebaf1920123306f180.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:38",
+    "tokens_in": 2037,
+    "tokens_out": 776,
+    "cost": 0.00035987
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\tokenization.py": {
+  "rel": "llm\\tokenization.py",
+  "modes": {
+   "bug": {
+    "sha": "129c9e3dc4c2cda4206fc3a15e4ae25a12b7ff37cf558462a8b7a0d45cde84f5",
+    "output": ".colibri_reviews\\llm__tokenization.py__d422b70ad724f7cc__bug__129c9e3d__attempt_dc9b0699e4344f55a9852d2d84ca0b7c.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:38",
+    "tokens_in": 3031,
+    "tokens_out": 603,
+    "cost": 0.00038101
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\unified_client.py": {
+  "rel": "llm\\unified_client.py",
+  "modes": {
+   "bug": {
+    "sha": "9709c3473734a16ea24798f30c9560873701ed598fdd29fd84b5a0f8a26756c2",
+    "output": ".colibri_reviews\\llm__unified_client.py__981f1736241ec051__bug__9709c347__attempt_588eb68b5b254482bc6ac46f8f6965ff.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:39",
+    "tokens_in": 4556,
+    "tokens_out": 627,
+    "cost": 0.00049448
+   }
+  },
+  "attempts": []
+ },
+ "c:\\users\\user\\source\\repos\\hound\\llm\\xai_provider.py": {
+  "rel": "llm\\xai_provider.py",
+  "modes": {
+   "bug": {
+    "sha": "1d27f1c3fa19c14e8854a7f68837c104d04c05e2b135f01e78abe98b4d8928aa",
+    "output": ".colibri_reviews\\llm__xai_provider.py__464afbe570919561__bug__1d27f1c3__attempt_f6a3685e367948daa8b88d08b6f8051d.md",
+    "complete": true,
+    "mode": "bug",
+    "reviewed_at": "2026-10-27 00:39",
+    "tokens_in": 4100,
+    "tokens_out": 629,
+    "cost": 0.00046312
+   }
+  }
+ }
+}

@@ -3255,5 +3255,16 @@
     "finding": "MERGE-BUDGET-OVERFLOW: the autoland T1.2/T2.2 front/board notes appended after the snapshot slice rode outside the 10k payload budget; 7 FrontRegistryWiringTests rows red (10040..10547 vs 10000). Fixed by building the notes before the budget (snapshot absorbs), then CLOSED against the gate round-1 MEDIUM: the 200-char slice floor still ignored $cap (safe only while ctx < ~9.66k) - the notes are now clamped to the remaining budget, the take floor yields to cap, and the marker is conditional; total <= 9998 in every branch (9994 marked / 9998 unmarked; gate round 2 WARN corrected this bound). Suite 90/90 green; the gate round-1 LOW (board fail-open row hermeticity) fixed in the same commit."
    }
   }
+ },
+ "C:\\Users\\User\\source\\repos\\Nexusmill\\blender_dev\\addons\\PatternSkin\\__init__.py": {
+  "rel": "blender_dev/addons/PatternSkin/__init__.py",
+  "modes": {
+   "debug": {
+    "sha": "05a5ff8f8a0bcbe4e9e79756f418a92f6e62bb9899b302f2c498b968f20c929a",
+    "output": ".colibri_reviews/blender_dev__addons__PatternSkin____init__.py__debug__05a5ff8f.md",
+    "reviewed_at": "2026-10-25 17:35",
+    "cost": 0
+   }
+  }
  }
 }

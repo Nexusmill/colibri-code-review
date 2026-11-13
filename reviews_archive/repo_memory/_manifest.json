@@ -1,0 +1,60 @@
+{
+  "C:\\Users\\User\\source\\repos\\repo-memory\\repo_memory\\colibri.py": {
+    "rel": "repo_memory/colibri.py",
+    "modes": {
+      "bug": {
+        "sha": "a4a2c1cfe0436a672ba61510f72162c0ee42a027c161bacda25a05cdd8db9548",
+        "output": ".colibri_reviews/repo_memory__colibri.py__bug__a4a2c1cf.md",
+        "reviewed_at": "2026-09-02",
+        "cost": 0.0
+      }
+    }
+  },
+  "C:\\Users\\User\\source\\repos\\repo-memory\\repo_memory\\store.py": {
+    "rel": "repo_memory/store.py",
+    "modes": {
+      "bug": {
+        "sha": "7eb2e22cc3457c32b52fc226e3828c20af4df3de85374fbc29d9d580bda0af54",
+        "output": ".colibri_reviews/repo_memory__store.py__bug__7eb2e22c.md",
+        "reviewed_at": "2026-09-02",
+        "cost": 0.0
+      }
+    }
+  },
+  "C:\\Users\\User\\source\\repos\\repo-memory\\repo_memory\\autoindex.py": {
+    "rel": "repo_memory/autoindex.py",
+    "modes": {
+      "bug": {
+        "sha": "ea43d12d9723a16344e8ff3246967ccf42ce97fcece8a65c96a9e1e3d314a742",
+        "output": ".colibri_reviews/repo_memory__autoindex.py__bug__ea43d12d.md",
+        "reviewed_at": "2026-09-05",
+        "model": "claude-fable-5-1 (Phase-3 gate over z-ai/glm-5.3-flash)",
+        "cost": 0.0
+      }
+    }
+  },
+  "C:\\Users\\User\\source\\repos\\repo-memory\\repo_memory\\indexer.py": {
+    "rel": "repo_memory/indexer.py",
+    "modes": {
+      "bug": {
+        "sha": "9f38b265e4d6c1a0c04c0450e739438a85ea5c93d1580d41e7c2fa21fa2dd589",
+        "output": ".colibri_reviews/repo_memory__indexer.py__bug__9f38b265.md",
+        "reviewed_at": "2026-09-05",
+        "model": "claude-fable-5-1 (Phase-3 gate over z-ai/glm-5.3-flash)",
+        "cost": 0.0
+      }
+    }
+  },
+  "C:\\Users\\User\\source\\repos\\repo-memory\\repo_memory\\server.py": {
+    "rel": "repo_memory/server.py",
+    "modes": {
+      "bug": {
+        "sha": "4f33ecc8c3581ffa550dfc5e26a47e627209ec0b0b18ac854e6a381ec9d9b930",
+        "output": ".colibri_reviews/repo_memory__server.py__bug__4f33ecc8.md",
+        "reviewed_at": "2026-09-05",
+        "model": "claude-fable-5-1 (Phase-3 gate over z-ai/glm-5.3-flash)",
+        "cost": 0.0
+      }
+    }
+  }
+}

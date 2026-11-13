@@ -2491,5 +2491,77 @@
         "cost": 0
       }
     }
+  },
+  "E:\\AI\\Caliper\\src/api/ws.test.ts": {
+    "rel": "src/api/ws.test.ts",
+    "modes": {
+      "bug": {
+        "sha": "bc1112fa70cf8e8101aa881c06f42e84c94a455324c6879696b4afa8ca31be19",
+        "output": ".colibri_reviews/src__api__ws.test.ts__bug__bc1112fa.md",
+        "reviewed_at": "2026-10-24 14:09",
+        "cost": 0,
+        "model": "in-session colibri standing reviewer"
+      }
+    }
+  },
+  "E:\\AI\\Caliper\\src/bundles/schema.test.ts": {
+    "rel": "src/bundles/schema.test.ts",
+    "modes": {
+      "bug": {
+        "sha": "9c5634de5c975a600291f6c99a1d00435fa203c3501bfbbf943a93291bd5aa8d",
+        "output": ".colibri_reviews/src__bundles__schema.test.ts__bug__9c5634de.md",
+        "reviewed_at": "2026-10-24 14:09",
+        "cost": 0,
+        "model": "in-session colibri standing reviewer"
+      }
+    }
+  },
+  "E:\\AI\\Caliper\\src/api/film.test.ts": {
+    "rel": "src/api/film.test.ts",
+    "modes": {
+      "bug": {
+        "sha": "b9dc657ae99bc6ada10a5a5b80529a97bc422f5699e604da3ef08c3afae73fd7",
+        "output": ".colibri_reviews/src__api__film.test.ts__bug__b9dc657a.md",
+        "reviewed_at": "2026-10-24 14:09",
+        "cost": 0,
+        "model": "in-session colibri standing reviewer"
+      }
+    }
+  },
+  "E:\\AI\\Caliper\\src/api/client.test.ts": {
+    "rel": "src/api/client.test.ts",
+    "modes": {
+      "bug": {
+        "sha": "c8881bdd4342fd0fbf27817bb17be504ee80e974a800662c70e288e70734833f",
+        "output": ".colibri_reviews/src__api__client.test.ts__bug__c8881bdd.md",
+        "reviewed_at": "2026-10-24 14:09",
+        "cost": 0,
+        "model": "in-session colibri standing reviewer"
+      }
+    }
+  },
+  "E:\\AI\\Caliper\\src/stores/screenStore.test.ts": {
+    "rel": "src/stores/screenStore.test.ts",
+    "modes": {
+      "bug": {
+        "sha": "c7be94c89809e6f419499d3a157902dd4d5ca7a51e4c8e4f9df2cf05389985be",
+        "output": ".colibri_reviews/src__stores__screenStore.test.ts__bug__c7be94c8.md",
+        "reviewed_at": "2026-10-24 14:09",
+        "cost": 0,
+        "model": "in-session colibri standing reviewer"
+      }
+    }
+  },
+  "E:\\AI\\Caliper\\src/App.test.tsx": {
+    "rel": "src/App.test.tsx",
+    "modes": {
+      "bug": {
+        "sha": "d7ae3dec3da12bb97e00bff16029697156fd727432dc0ab7fd15d00f8aab8bae",
+        "output": ".colibri_reviews/src__App.test.tsx__bug__d7ae3dec.md",
+        "reviewed_at": "2026-10-24 14:09",
+        "cost": 0,
+        "model": "in-session colibri standing reviewer"
+      }
+    }
   }
 }
