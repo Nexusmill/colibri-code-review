@@ -7555,6 +7555,22 @@
    "refs": [
     "valve mechanics, 2026-11-13"
    ]
+  },
+  {
+   "id": "EV-510",
+   "date": "2026-11-13",
+   "commit": "b604d60d",
+   "repo": "health-service src/serve.rs (WL-1 T3 dashboard)",
+   "layer": "gate-review",
+   "severity": "LOW x2",
+   "finding": "(1) the page's heal() set the #err banner and then called refresh(), which unconditionally rewrote #err from the state errors - the heal exit code was erased before the owner could read it. (2) POST /api/mute and /api/heal accepted cross-origin 'simple' requests: the loopback bind stops the NETWORK, not the BROWSER, so any page the owner visited could POST text/plain to [IP_ADDRESS]:8790 with no CORS preflight and mute a check or fire a safe-listed heal.",
+   "resolution": "both fixed with verdict-named tests. (1) the outcome is reported AFTER refresh() owns the state banner (the_heal_failure_banner_is_set_after_refresh_not_before asserts the ordering on the page source). (2) mutating routes now require Content-Type: application/json (forces a preflight this server never answers) plus loopback Origin and Host checks - the Host check closes DNS rebinding. Live-verified: 415 simple POST, 403 foreign Origin, 200 the page's own shape. Battery 215 -> 221 passed / 0 failed.",
+   "status": "remediated-cleared (b604d60d)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), WL-1 T3 arc round 1",
+   "refs": [
+    "gate_20261113-151533",
+    "WL-1 T3 dashboard, 2026-11-13"
+   ]
   }
  ]
 }

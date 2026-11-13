@@ -9,6 +9,14 @@ providers.env
 
 # Colibri run outputs / caches
 .colibri_reviews/
+# ...EXCEPT the process-review artifacts: the adversary gate's escalation
+# valve requires one STAGED (.colibri_reviews/<unit>__process__<sha8>.md),
+# so ignoring the whole directory made the gate's own printed remedy
+# unreachable (gate_20261113-152230 escalation, WL-1 T3 docket arc). Run
+# outputs stay ignored; only the process artifacts are committable.
+!.colibri_reviews/
+.colibri_reviews/*
+!.colibri_reviews/*__process__*.md
 colibri_batch/
 *_reviews.md
 all_reviews.md
