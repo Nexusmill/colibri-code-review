@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "d970935aabb7699a274ea57d1858f2f6dbee3ade",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261112-170116",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "e6190932ae97bc7b815b72c92ab790fe0f1c4bdb2aa3dd4edfe96032b108719d",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "WARN",
+   "when": "20261112-170111",
+   "artifact": ".adversary\\reviews\\gate_20261112-170111.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261112-170111.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 3365, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\n## Findings\r\n\r\n**1. LOW \u2014 `docs/gate_evidence.json`, the amended `severity` field of `EV-478`**\r\n\r\nQuoted line (verbatim from the staged diff):\r\n\r\n`+   \"severity\": \"1 HIGH + 21 MEDIUM + 10 LOW across the 9-round arc, derived per-round: r1 1H+3M, r2 3M+1L, r3 3M+4L, r4 4M+1L, r5 2M+1L, r6 2M, r7 1M, r8 2M+1L, r9 1M+2L (the pre-amendment r1-r5 figure '1 HIGH + 11 MEDIUM + 9 LOW' was itself miscounted - the r1-r5 rounds enumerate 1H+15M+8L; corrected by this amendment)\",`\r\n\r\nTrigger: read the row's own per-round derivation. LOW count for r1\u2013r5 = r2 `1L` + r3 `4L` + r4 `1L` + r5 `1L` = **7 LOW** (r1 is `1H+3M`, contributing zero LOW). The line's restatement claims `1H+15M+8L`, which over-counts the r1\u2013r5 total by one LOW (23 findings, not 24). The r1\u2013r5 round detail in the same row's `finding` field corroborates this: `r1 4 findings`, `r2 4`, `r3 7`, `r4 5`, `r5 3 UNFIXED-PARKED` = 23 total = `1H+15M+7L`. The 9-round aggregate `1+21+10 = 32` is consistent with the per-round list, so only the embedded r1\u2013r5 restatement is wrong \u2014 but it is the clause that asserts the amendment \"corrected\" the miscount, which is exactly the claim this row is supposed to establish.\r\n\r\nImpact: the machine-readable row of record states a finding-count arithmetic that its own per-round breakdown contradicts \u2014 an evidence-integrity/count-drift defect in the docket whose stated covenant is that every catch is recorded accurately. Informational only (no runtime or money path), so LOW.\r\n\r\n**2. LOW \u2014 `docs/gate_evidence.json`, `EV-478` `finding` and `file_remediated` fields left stale relative to the amendment**\r\n\r\nQuoted lines (verbatim from the staged diff):\r\n\r\n`   \"file_remediated\": \"Tools autoland/workitem.py + workitem_selftest.py (built this session; rounds 1-4 remediated RED-first, round 5 parked)\",`\r\n\r\n`   \"finding\": \"The 5-round arc on the new workitem module (item nexusmill/zcode-agentcomms-coordination): r1 4 findings (HIGH: verdict from the pre-publish snapshot - older-claims-later lost; TOCTOU; heartbeat erased repos; malformed-row DoS); r2 4 (unobserved-claim false-held; created_at unvalidated; trailing separators; PLUS the reviewer's oldest-kept premise REFUTED from the transport source - DESC LIMIT + reversed keeps the NEWEST - which exposed the real 200 clamp); r3 7 (in-live != is-holder: loser heartbeat backdoor, heartbeat_mine renewing lost claims, status_mine listing not-held; import crash on bad knobs; fake oldest-kept; inbox silent drop; truncated false-positive at exactly LIMIT); r4 5 (LIST_LIMIT>=200 blinds the +1 probe; aggregates drop truncated; heartbeat_mine masks degraded-local; CONFIG_ERROR or-drops); r5 3 UNFIXED-PARKED (not-holder return drops flags; manifest binds the process review to pre-fix sha; stale module docstring). Every round real; severity fell monotonically; the code was 58/58 green and live-verified while STILL collecting findings - the reviews audit stated contracts (comments/flags/aggregates), not just logic.\",`\r\n\r\nTrigger: the same row's amended `layer` now says `gate-review (9 rounds: 160306/160729/161409/161855/162515/164237/164659/165028/165430)`, its `refs` list gained the four r6\u2013r9 artifacts, its `resolution` describes rounds 6\u20139, and its `status` says `rounds 1-8 remediated; round-9 findings open on disk`. Yet the row's own `finding` text still opens `The 5-round arc on the new workitem module` and enumerates only r1\u2013r5, and `file_remediated` still asserts `round 5 parked`.\r\n\r\nImpact: the row of record contains two fields that contradict the amended fields of the very same row \u2014 a consumer reading `finding`/`file_remediated` (the human-readable summary of the catch) sees a 5-round arc with the park at r5, while `layer`/`resolution`/`status`/`refs` describe a 9-round arc parked at r9 with r6\u2013r8 remediated. This is the docket's own stale-count/stale-scope family (the class its EV-017 and EV-348 rows record); informational only, so LOW.\r\n\r\nVERDICT: WARN"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261112-165820.md",
+  "outcomes": {
+   "fixed": 5
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261112-170111.md": {
+   "embedded": "1e07d0e6190f9c6ed8926937c5c970dcbbf158a685879a2992d2527db53625eb",
+   "disk": "1e07d0e6190f9c6ed8926937c5c970dcbbf158a685879a2992d2527db53625eb"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "929640e5b3bb4fd977d5232317bae7de92e6e10f1c1742f4b6a1a5fe2596da1b"
+}
