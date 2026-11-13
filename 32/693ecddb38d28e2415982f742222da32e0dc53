@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "32693ecddb38d28e2415982f742222da32e0dc53",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=438b14859115",
+ "when": "20261113-064449",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "0734030c29099170b3cbe072321d0f1f1aa6713fbd1df06f002a351e01064d6a",
+   "model": "@preset/gate-mimo-v2-6-pro",
+   "verdict": "CLEAR",
+   "when": "20261113-064445",
+   "artifact": ".adversary\\reviews\\gate_20261113-064445.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261113-064445.md": "model: @preset/gate-mimo-v2-6-pro | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 12069, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=438b14859115 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\nReviewed the staged change in full: an append-only evidence row (EV-499) added to the readable docket and its machine twin.\r\n\r\nChecks performed:\r\n\r\n1. **JSON structure** \u2014 the hunk `@@ -7385,11 +7385,26 @@` is 11 context lines + 15 added lines. The added `  },` closes the EV-498 object (comma-supplied), the added `  { ... \"refs\": [ ... ] }` opens EV-499, and the unchanged context `  }` / ` ]` / ` }` now close EV-499, the entries array, and the root respectively. Field indentation (entry open/close at 2 spaces, fields at 3, refs elements at 4) matches the EV-498 sibling exactly. String literals contain no unescaped double quotes. The no-trailing-newline condition is unchanged. Well-formed.\r\n\r\n2. **Schema parity** \u2014 EV-499 carries the same key set as its siblings (`id`, `date`, `commit`, `repo`, `layer`, `severity`, `finding`, `resolution`, `status`, `source`, `refs`) with the same value shapes (`status` \"remediated-cleared (<sha>)\" matches EV-498's form).\r\n\r\n3. **Internal consistency** \u2014 md row and JSON row agree on severity (LOW), fix commit (`33de163c`), catch round (`gate_20261113-062209`), and defect text. The `battery 61/61` claim is consistent with EV-498's 60/60 at `b8d3c989` plus the new T70 row (T69 was the last numbered test in the arc). The T70 numbering follows T66\u2013T69 correctly.\r\n\r\n4. **Covenant/registry shape** \u2014 one row in each of the two files, no duplicate id introduced in the appended region, no manifest-style wrapper involved, no rows deleted. The change makes no count or CLEAR claims of its own.\r\n\r\n5. **Prose** \u2014 the top-of-file \"2026-11-12 count note\" is explicitly date-anchored and self-declares the per-row list as \"NOT the current count\"; it is untouched by this change and was already superseded by the 2026-11-13 rows before this commit, so appending one more row does not introduce or meaningfully worsen a defect. Ambiguous wording in the row's closing sentence (\"not-case-insensitive\") is a wording/typo matter in an already-recorded informational row, not a contract or correctness break.\r\n\r\nNo fabricated ref names, no schema break, no contradictory claim survives verification against the provided bytes.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261113-064445.md": {
+   "embedded": "7f9576a764fd5644aa4c3c2e3d6701a43a3e29a5cd021bc445922795ef2d70db",
+   "disk": "7f9576a764fd5644aa4c3c2e3d6701a43a3e29a5cd021bc445922795ef2d70db"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "b302de69654699130d73077392ad93b1a4310e610de7172c32b0cc7075ffa6a8"
+}
