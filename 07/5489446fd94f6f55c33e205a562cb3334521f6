@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "075489446fd94f6f55c33e205a562cb3334521f6",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=41e41e390a04",
+ "when": "20261113-154858",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "3cd705f3baa652c825a50d4972f8fb13405eff27cd03c8468dc27dbd49c078ea",
+   "model": "@preset/gate-google-4-hydrogen",
+   "verdict": "CLEAR",
+   "when": "20261113-154841",
+   "artifact": ".adversary\\reviews\\gate_20261113-154841.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261113-154841.md": "model: @preset/gate-google-4-hydrogen | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1129, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=41e41e390a04 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/hydrogen@1 (langfuse) | caller: zcode\r\n\r\nNo defects found. The added `EV-511` entry in `docs/gate_evidence.json` is valid JSON, properly escaped, and conforms to the surrounding array/object structure and entry schema.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261113-154752.md",
+  "outcomes": {
+   "fixed": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261113-154841.md": {
+   "embedded": "6be7eaf81c3f5c4c54f842052cfc3e82488dd7ddb8d2a6940b4cd33af74099eb",
+   "disk": "6be7eaf81c3f5c4c54f842052cfc3e82488dd7ddb8d2a6940b4cd33af74099eb"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "4bafff45efa5d4b5c5cb4747f870dd9cde261e343ece74878e7c1233650588bd"
+}
