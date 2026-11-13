@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "61b25b2f9c1c1ead117752a1d952ecbd79bb31c2",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=4a6ba453b726",
+ "when": "20261112-171515",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "5cab60f4554066e543e512a3a5d0435a418395047bd44fb23a0ab825861e02aa",
+   "model": "@preset/gate-minimax-m3-1-flash",
+   "verdict": "CLEAR",
+   "when": "20261112-171509",
+   "artifact": ".adversary\\reviews\\gate_20261112-171509.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261112-171509.md": "model: @preset/gate-minimax-m3-1-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1576, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=4a6ba453b726 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review@3 (langfuse) | caller: zcode\r\n\r\nNo defects were substantiated from the provided bytes. The staged change appends four well-formed evidence rows (EV-482..EV-485) to `docs/gate_evidence.json` and updates the human-readable count note in `docs/GATE_EVIDENCE_DOCKET.md`; the JSON is syntactically closed correctly (`},` before each new object, final object followed by `]`/`}`), and the row contents are internally consistent with their stated layer/severity/resolution fields. The assertions about external files (`Nexusmill tools/git_do_only.py`, `_git_do.py`, `tests/test_git_do_only.py`) are evidence citations outside this payload and cannot be refuted from the provided bytes, so no finding is raised on them.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261112-171323.md",
+  "outcomes": {
+   "fixed": 6
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261112-171509.md": {
+   "embedded": "408926cd25fb5cb40b6c4f04c0235b5f48e213b5974fa27ffc669aa9f167c164",
+   "disk": "408926cd25fb5cb40b6c4f04c0235b5f48e213b5974fa27ffc669aa9f167c164"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "0ce5d42ee31754df5c121941ced198f95043dddf7a35d4d2fbb5377f64c1e3a1"
+}
