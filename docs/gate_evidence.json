@@ -7390,6 +7390,21 @@
    "refs": [
     "gate_20261113-055221 f3"
    ]
+  },
+  {
+   "id": "EV-499",
+   "date": "2026-11-13",
+   "commit": "33de163c",
+   "repo": "Nexusmill tools/git_do_only.py (fleet transplant review)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "fleet gate_20261113-062209 round 1 (LOW, caught reviewing the fleet TRANSPLANT of b8d3c989 - a diff base the NM reviews never exercised): tools/git_do_only.py's F5 --msg-file reservation compared the caller's spelling case-SENSITIVELY (os.path.relpath preserves caller case) while _git_do.py's _covered compares case-insensitively because Windows paths are; a case-variant --msg-file inside the repo plus a covering pathspec let the real _commit_msg.txt ride into the very commit it authored",
+   "resolution": "msg_rel computed lowercased and both filter sites compare f.lower() != msg_rel; T70 RED-first pinned the trigger (names gained the msg file while the subject proved the message was read); battery 61/61. Reviewer's not-raised aside recorded in the commit message: the _pre_gate_classify 'sibling landed outside our delta' comment is inaccurate (comment defect, outcome unchanged)",
+   "status": "remediated-cleared (33de163c)",
+   "source": "paid gate ladder (MiMo v2.6-pro), fleet round 1, 2026-11-13",
+   "refs": [
+    "fleet transplant review; gate_20261113-062209"
+   ]
   }
  ]
 }
