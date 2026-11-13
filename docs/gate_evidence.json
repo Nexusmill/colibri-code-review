@@ -7195,5 +7195,201 @@
     "paid ladder (gate-minimax-m3-1-flash tier-2); battery 53/53 (T62 RED-proven first)"
    ]
   }
+,
+  {
+   "id": "EV-486",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "HIGH",
+   "finding": "T63 missing-index mass data loss: with HEAD present and the shared index file ABSENT, the CAS installed an EMPTY scratch as the index, turning every other tracked file into a staged deletion the next plain commit would carry out",
+   "resolution": "seed the scratch from HEAD's tree under the index lock (built in a scratch file, os.replace into place - git refuses to write an index under its own lock); failed seed refuses",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), 2026-11-13 data-loss arc",
+   "refs": [
+    "gate_20261112-223315 f1; battery T63"
+   ]
+  },
+  {
+   "id": "EV-487",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "T64 false refusal of legitimate deletions: the path-existence guard used ls-files (the SHARED INDEX) as its discriminator, so a git-rm-staged deletion (or a missing index) matched nothing and the run refused a legitimate deletion commit",
+   "resolution": "fall back to ls-tree HEAD before refusing - tracked-ness in HEAD governs (the stated doctrine)",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), 2026-11-13 data-loss arc",
+   "refs": [
+    "gate_20261112-223315 f2; battery T64"
+   ]
+  },
+  {
+   "id": "EV-488",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "the twin tools/git_do_only.py had the same defect: expand_paths used only ls-files + ls-files -o, so a git-rm-staged deletion matched nothing and the scoped driver false-refused",
+   "resolution": "same HEAD-tree fallback in expand_paths so the doctrine holds in both entry points",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), 2026-11-13 data-loss arc",
+   "refs": [
+    "MiMo round 1 (twin gap); battery T64"
+   ]
+  },
+  {
+   "id": "EV-489",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "HIGH",
+   "finding": "T65 the HEAD fallback opened a data-loss hole: a deletion commit was admitted with the index ABSENT, but the reconcile deletion branch is gated on the path existing in the index, so it skipped, no index was ever seeded, and the next plain commit would record every tracked file as deleted",
+   "resolution": "reconcile seeds the index from HEAD's tree BEFORE the per-file loop whenever the index file is absent; failed seed refuses",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), 2026-11-13 data-loss arc",
+   "refs": [
+    "gate_20261113-014534 f1+f2; battery T65"
+   ]
+  },
+  {
+   "id": "EV-490",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "the read-tree seed itself was UNLOCKED (a sibling git add between the isfile check and the seed was silently destroyed), and once locked, git refused to write an index under its own lock - found by execution",
+   "resolution": "seed takes the index lock, re-checks under it, builds in a scratch file and os.replace-s it into place (rename-shaped, the pattern the CAS already uses)",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), 2026-11-13 data-loss arc",
+   "refs": [
+    "gate_20261113-015847 (kimi) + execution"
+   ]
+  },
+  {
+   "id": "EV-491",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "T66 expand_paths applied the HEAD fallback whole-set, not per-spec: a single match anywhere aborted the fallback for every spec and a mixed named set silently dropped the deletion",
+   "resolution": "apply per spec, unioning the results",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), 2026-11-13 data-loss arc",
+   "refs": [
+    "MiMo thinking-on round 4; battery T66"
+   ]
+  },
+  {
+   "id": "EV-492",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "T67 directory-spec hole: the per-spec fix still missed a SINGLE directory spec (ls-files -- docs/ returns docs/a.md so the nothing-matched guard skipped) and a git-rm'd docs/b.md was silently dropped - found by the review of the process artifact itself",
+   "resolution": "HEAD's tree for the spec is ALWAYS unioned in, never only when nothing matched",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), 2026-11-13 data-loss arc",
+   "refs": [
+    "gate_20261113-033134 f1; battery T67"
+   ]
+  },
+  {
+   "id": "EV-493",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "T68 the unconditional HEAD union swept deliberately-untracked gitignored files' WORKTREE bytes into the commit and suppressed the GITIGNORED warning - the founding sin this tool family exists to prevent",
+   "resolution": "union restricted to paths absent from the worktree (a staged deletion has no worktree file)",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), 2026-11-13 data-loss arc",
+   "refs": [
+    "gate_20261113-034836 f1; battery T68"
+   ]
+  },
+  {
+   "id": "EV-494",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "T69 the worktree-absent restriction was the WRONG discriminator: with the index file ABSENT, a path tracked in HEAD and PRESENT in the worktree was dropped from the commit (false success, twin-parity break)",
+   "resolution": "final shape: a HEAD path joins when (a) no index exists at all (HEAD tracked-ness governs) or (b) an existing index lacks it AND the worktree lacks it (a staged deletion)",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), 2026-11-13 data-loss arc",
+   "refs": [
+    "gate_20261113-040413 f1; battery T69"
+   ]
+  },
+  {
+   "id": "EV-495",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "round 9 comment accuracy: the expand_paths docstring asserted TRACKED-NESS IN HEAD is the discriminator more broadly than the code implements (with an EXISTING index an ignored worktree-present HEAD path is excluded by design)",
+   "resolution": "docstring reworded to the actual two-branch discriminator; comment-only, no behavior change; battery 60/60 re-run at the reworded bytes",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro / kimi-k3-pro failover), 2026-11-13 data-loss arc",
+   "refs": [
+    "round 9; battery 60/60"
+   ]
+  },
+  {
+   "id": "EV-496",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "round 10 f1: the process artifact's header claimed battery 57/57 'at these bytes' while the round-9 note certified 60/60 at the final reworded bytes - contradictory certification of the same staged state",
+   "resolution": "header now marks 57/57 as what the round-5 pass consulted, 60/60 as the final certification",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro thinking-on), 2026-11-13 round 10",
+   "refs": [
+    "gate_20261113-055221 f1"
+   ]
+  },
+  {
+   "id": "EV-497",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "round 10 f2 (uncertain reading): the expand_paths docstring claimed 'the commit's own scope check still decides what is actually staged' - no scope check exists in this twin; a future edit could rely on a check that will not fire",
+   "resolution": "reworded to the real bounds: per-spec pathspec scoping + the F5 reserved-PATH filter; the explicit scope REFUSAL (_covered) lives in _git_do.py's pre-gate classify",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro thinking-on), 2026-11-13 round 10",
+   "refs": [
+    "gate_20261113-055221 f2"
+   ]
+  },
+  {
+   "id": "EV-498",
+   "date": "2026-11-13",
+   "commit": "b8d3c989",
+   "repo": "Nexusmill _git_do.py + tools/git_do_only.py (twin pair)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "round 10 f3: the artifact's defect tally double-counted - the Verdict's 'five real defects' plus SIXTH/SEVENTH notes while item 5 bundles T66-T69; the record supported 5, 6, or 7 equally",
+   "resolution": "Verdict now dates its 'five' to its writing and names the commit message's numbered list (nine findings) as the canonical enumeration",
+   "status": "remediated-cleared (b8d3c989)",
+   "source": "paid gate ladder (MiMo v2.6-pro thinking-on), 2026-11-13 round 10",
+   "refs": [
+    "gate_20261113-055221 f3"
+   ]
+  }
  ]
 }
