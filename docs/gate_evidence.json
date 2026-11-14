@@ -7841,6 +7841,62 @@
     "gate_20261113-180303 f1b",
     "R6 slice 2 OPTION B + R7 dispatch, 2026-11-13"
    ]
+  },
+  {
+   "id": "EV-528",
+   "date": "2026-11-13",
+   "commit": "work 9f7885e + 1cff5de + c301fb0; Tools 00ae9c6",
+   "repo": "work/.adversary/audit_findings.jsonl (lines 19/20/21/22/30)",
+   "layer": "batch audit lane (post-hoc sampled tier-1 audits) - evidence-ledger integrity",
+   "severity": "MEDIUM (evidence-ledger integrity: 5 standing BLOCK rows carried no adjudication record, so the commit-time warning counted them as open defects on every work-repo gate run)",
+   "finding": "The work repo carried 5 unadjudicated BLOCK rows dated 2026-11-09/10 (lines 19, 20, 21, 22, 30) - the tail the EV-377 triage left behind. Triage 2026-11-13 (E2, owner-directed) applied the EV-377 law to each: read the row's OWN artifact tail, reconcile against the sampled tree, then git log the audited files. RESULT: 0 REAL-STILL. All five artifacts genuinely end `VERDICT: BLOCK` (verified by reading the tail of each .adversary/reviews/audit_*.md) - so unlike EV-377's 8-of-9, these are NOT prose-mention collapses; the rows are honest BLOCK verdicts whose findings are stale against the trees. (a) R19/R20/R21-F1/F2/R22 - STALE, the EV-376 filelist-drop class: the reviewer's payload carried only the code files, so staged .md/.rst were invisible to it and it reported 'no pbi.md / no spec artifact in the change' while the sampled trees DO contain them (tree 8f2f6b09 holds work/per-item-pointers/pbi.md + specs/work-registry-per-item-pointers/spec.md; tree 23d87cdd holds nexusmill/ev376-prose-review-ride/pbi.md + specs/gate-prose-review-ride/spec.md). Fixed at the source by Tools 00ae9c6 (_prose_ride joins staged .md/.rst to the review set past the docs-only exit). R20's finding is the same payload-scope artifact in a different dress: it flagged the 12-row proposed->active promotion as a possible automated self-promotion, labelled-uncertain on authorship; the commit message of 6364074 records the owner order ('owner order: \"do it\"'), which is exactly the deliberate human edit the PROMOTION row permits, so the uncertainty resolves against the finding. R22's sampled tree f2f60ddd NEVER LANDED - 0 of the 149 commits reachable from rev-list --all carry that tree - so the row audits a tree that is not in history (the same defect DID land via 8d6483f and is docketed as EV-529 through row 30). (b) R21-F3 - FIXED-SINCE c301fb0: the row's LOW finding (index.json gained a row for nexusmill/openspec-imports-1 with no state.json, pbi.md or pointer in the change) was REAL at the sampled commit (tree 23d87cdd: 2 index.json mentions, 0 files under nexusmill/openspec-imports-1/) and c301fb0 added the item dir + spec + pointer. (c) R30 - FIXED-SINCE 9f7885e + 1cff5de: the destructive rollback of knowdit-trace-proxy-leak (EV-529) restored, and the flat pointer it re-added deleted.",
+   "resolution": "All 5 rows adjudicated IN PLACE (rows never deleted; .bak-20261113 backup beside the ledger; each row gains an `adjudicated` record {at, by, docket, resolution} matching the shape of the adjudicated rows in Nexusmill's twin). The warning counter (adversary_gate.py _warn_flagged_audits skips rows carrying an adjudicated record) drops from 5 to 0 on the work repo. NO gate code changed this tranche - the durable fix for the filelist-drop class already landed as Tools 00ae9c6.",
+   "status": "adjudicated (0 REAL-STILL: 4 STALE + 1 FIXED-SINCE at the row level, with R21-F3 and R30 docketed as real catches EV-530/EV-529)",
+   "source": "E2 triage 2026-11-13 (owner-directed), verified against the artifacts and trees in this session",
+   "refs": [
+    "work/.adversary/audit_findings.jsonl lines 19/20/21/22/30 (+ .bak-20261113)",
+    "work artifacts: audit_20261109-{095657-8f2f6b09a7,104713-0eca063ae7,110634-23d87cdd7c,213050-f2f60dddb3}.md + audit_20261110-172206-3ca7fa50a0.md",
+    "sampled trees: 8f2f6b09, 0eca063a, 23d87cdd, f2f60ddd (never landed), 3ca7fa50",
+    "Tools 00ae9c6 (EV-376 _prose_ride - the filelist-drop class fix)",
+    "work c301fb0 (openspec-imports-1 item dir + spec + pointer), 9f7885e (knowdit restore), 1cff5de (flat pointer deleted)",
+    "EV-377 (the triage law this applies), EV-376 (the filelist-drop class)"
+   ]
+  },
+  {
+   "id": "EV-529",
+   "date": "2026-11-13",
+   "commit": "work 8d6483f (the catch) -> 9f7885e (restore) + 1cff5de (pointer deleted)",
+   "repo": "work/nexusmill/knowdit-trace-proxy-leak/state.json + active/c-users-user-source-repos-nexusmill-d42e3fe9.json",
+   "layer": "batch audit lane (post-hoc sampled tier-1 audit) - REAL catch",
+   "severity": "MEDIUM (registry data loss: a verified+closed item's only recorded proof was erased while its repo was re-authorized)",
+   "finding": "8d6483f (2026-11-10 17:21, 'registry: fleet-resurrection steps.verified recorded via the fleet bridge (R5 slice 2)') describes ONLY the fleet-resurrection verified write, yet its name-status shows `M nexusmill/knowdit-trace-proxy-leak/state.json`: the scoped add-and-commit swept a STAGED deletion of that item's verified+closed steps (the whole-index incident class, G4 same-file-lane-collision) while re-adding the Nexusmill active pointer in the same commit. The item had been verified with two exitCode:0 commands and explicitly closed at 2026-11-09T16:32:35+00:00; after the commit the registry's file-backed answer flipped from verified/closed to open-and-unverified, and the erased evidence was not recoverable from the working tree. The batch audit caught it (row line 30, artifact audit_20261110-172206-3ca7fa50a0.md, VERDICT: BLOCK, finding 1 MEDIUM) - the lane working exactly as designed: tier-1 CLEARed the commit, the post-hoc audit contradicted it on real bytes.",
+   "resolution": "REMEDIATED same day: 9f7885e (2026-11-10 17:23, 'restore knowdit-trace-proxy-leak verified+closed steps swept by 8d6483f') restored the last committed state and recorded that the deletion existed only in the index; the flat pointer 8d6483f re-added was deleted by 1cff5de (2026-11-13) when the v1.2 per-item pointer model replaced it. Verified at HEAD: steps = registered/verified/closed, all done=true, verified.at = 2026-11-09T16:32:35+00:00. The row is adjudicated in place (EV-528's tranche) so the warning counter stops counting a closed catch.",
+   "status": "remediated-cleared (9f7885e + 1cff5de)",
+   "source": "batch audit lane (deepseek/deepseek-v4.1-flash:batch via DeepInfra), row line 30; verified against the commits in this session",
+   "refs": [
+    "work 8d6483f (the sweep), 9f7885e (the restore), 1cff5de (pointer deleted)",
+    "work artifact: audit_20261110-172206-3ca7fa50a0.md (VERDICT: BLOCK, finding 1)",
+    "work/.adversary/audit_findings.jsonl line 30 (adjudicated 2026-11-13)",
+    "G4 (never sweep another lane's staged work) - the incident class this catch evidences"
+   ]
+  },
+  {
+   "id": "EV-530",
+   "date": "2026-11-13",
+   "commit": "work c301fb0",
+   "repo": "work/index.json + nexusmill/openspec-imports-1/",
+   "layer": "batch audit lane (post-hoc sampled tier-1 audit) - REAL catch at the sampled commit",
+   "severity": "LOW (dangling registry cache entry: an index row naming a directory absent from the store)",
+   "finding": "Row line 21 finding 3 (LOW, uncertain) reported that index.json gained a row for `nexusmill/openspec-imports-1` (created/updated 2026-11-09T18:50:00+00:00) while the change supplied no state.json, no pbi.md and no active pointer for it. REAL at the sampled commit: tree 23d87cdd carries 2 mentions of openspec-imports-1 in index.json and 0 files under nexusmill/openspec-imports-1/. FILE_REGISTRY makes work/<id>/state.json the sole authority for an item's completion status, so the index referenced a directory absent from the store - a dangling cache entry. The auditor labelled it uncertain because the item's own files could be committed separately; they were, 50 minutes later.",
+   "resolution": "FIXED-SINCE c301fb0 (2026-11-09 11:40, 'feat(gate): openspec-imports-1 - work_status.mjs status CLI + --verify timestamp enforcement'): adds nexusmill/openspec-imports-1/pbi.md, nexusmill/openspec-imports-1/state.json, specs/openspec-imports-1/spec.md and the v1.2 pointer active/c-users-user-source-repos-work-79fb1fb3/nexusmill__openspec-imports-1.json. Verified at HEAD: all four present, index row state=done. The row is adjudicated in place (EV-528's tranche).",
+   "status": "remediated-cleared (c301fb0)",
+   "source": "batch audit lane (deepseek/deepseek-v4.1-flash:batch via DeepInfra), row line 21 finding 3; verified against the tree and commit in this session",
+   "refs": [
+    "work c301fb0 (the fix: item dir + spec + pointer)",
+    "work artifact: audit_20261109-110634-23d87cdd7c.md (VERDICT: BLOCK, finding 3)",
+    "sampled tree 23d87cdd (2 index mentions, 0 item files)",
+    "work/.adversary/audit_findings.jsonl line 21 (adjudicated 2026-11-13)"
+   ]
   }
  ]
 }
