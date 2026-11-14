@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "776e6bfcd7478ce360dab9059dd30e82c6bdc348",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=41e41e390a04",
+ "when": "20261113-173800",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "ca95cf870c17f1b814e2a3d505c1c5e0b8eaef0ca03e9f889cec46bc320248ba",
+   "model": "@preset/gate-google-4-hydrogen",
+   "verdict": "CLEAR",
+   "when": "20261113-173756",
+   "artifact": ".adversary\\reviews\\gate_20261113-173756.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261113-173756.md": "model: @preset/gate-google-4-hydrogen | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1251, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=41e41e390a04 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/hydrogen@1 (langfuse) | caller: zcode\r\n\r\nNo defects found in the staged diff for `docs/gate_evidence.json`. The JSON syntax, escaping, and structure of the updated statuses (`EV-515`, `EV-516`) and newly appended entries (`EV-523`, `EV-524`, `EV-525`) are valid.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261113-173756.md": {
+   "embedded": "8d6fde8ce8f8b416c208945f3e067100d2f3143244eb3e7e4832081f37a08d6d",
+   "disk": "8d6fde8ce8f8b416c208945f3e067100d2f3143244eb3e7e4832081f37a08d6d"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "b71199ad8c9b3918c6d6908baeb8c961726df618f57329707bc3041ffe461ab4"
+}
