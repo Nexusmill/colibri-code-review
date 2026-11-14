@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "137c76924361516c46ea3d41df118a11b408af81",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=41e41e390a04",
+ "when": "20261113-204132",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "55adad232afca4a15b707ba703113000a77c2b40d1102d5ebd194f19a46250cd",
+   "model": "@preset/gate-google-4-hydrogen",
+   "verdict": "CLEAR",
+   "when": "20261113-204127",
+   "artifact": ".adversary\\reviews\\gate_20261113-204127.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261113-204127.md": "model: @preset/gate-google-4-hydrogen | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1303, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=41e41e390a04 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/hydrogen@1 (langfuse) | caller: zcode\r\n\r\nNo defects found. The new `EV-534` entry appended to `docs/gate_evidence.json` is valid JSON, properly comma-separated from `EV-533`, sequential in ID, and free of unescaped characters or structural errors.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261113-204127.md": {
+   "embedded": "78ac4bfc3951a3b0f50a98a0d1acd76dd0d524721ee80c51c1b037ca0064ad1f",
+   "disk": "78ac4bfc3951a3b0f50a98a0d1acd76dd0d524721ee80c51c1b037ca0064ad1f"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "f731c92264cd7a0e6217ee352b57c5f5e4e56d96fca55efa2060b8fce1b99ca8"
+}
