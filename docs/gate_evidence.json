@@ -7908,6 +7908,26 @@
    "finding": "gate_20261113-200906 refused the hound arming commit: 'Hook scripts committed without executable mode (100644 instead of 100755)' for .githooks/pre-commit, post-commit and pre-push. The reviewer quoted the staged diff ('new file mode 100644') and named the consequence correctly: 'on any POSIX environment Git ignores hooks that lack +x and proceeds with the commit/push. This silently bypasses the fail-closed contract.' It also named the remedy (git update-index --chmod=+x).",
    "resolution": "CONFIRMED and fixed at the ROOT, not at the symptom. The reviewer's remedy (chmod the index) would have fixed hound only; the cause was in the scoped commit driver: preserve_exec_modes restored 100755 only for a path ALREADY 100755 in BASE (`if be is None or be[0] != \"100755\" or be[1] != sha: continue`), so a NEW hook file - the exact shape of every fresh arming - fell through to 100644. On Windows core.filemode=false and os.access(X_OK) is True for every file (measured), so the worktree cannot supply the bit either. Fixed by adding a NEW-path branch keyed on git's own hook-name set (HOOK_NAMES, the same classification the gate applies via _is_code). A SECOND gate round (gate_20261113-201954) then caught that `if not base: return True` still skipped the pass on unborn repos, so an initial commit with hooks would land 100644; that early exit was removed and _head_entry guarded for base=None. Both branches are RED-first tested (tests/test_git_do_only_exec_mode.py, 4 tests). hound re-committed as d6d9af78 with all three shims at 100755, notarized CLEAR.",
    "note": "Two independent catches in one arc, both real, both in code the same session had just written - the G41 escape-rate pattern. The reviewer's severity call (LOW) understated the blast radius; the finding text itself was accurate and its remedy was correct but local."
+  },
+  {
+   "id": "EV-532",
+   "date": "2026-11-13",
+   "commit": "work 900b970 (round 2 CLEAR; round 1 = gate_20261113-201533)",
+   "repo": "work (WL-6 registrations + UTF-16 spec fold)",
+   "layer": "commit gate (tier 2, hydrogen) - REAL catch, refused the commit",
+   "severity": "MEDIUM + LOW",
+   "finding": "Round 1 on the WL-6 registration tranche: (1) MEDIUM - nexusmill/g46-store-sync-red/state.json recorded steps.verified with the PRE-EDIT RED run (exitCode 1) inside commands; the ACTIVE VERIFY_ARTIFACT row requires exitCode 0 on every recorded command, so --verify would fail despite the item claiming verified. (2) LOW - the WL-6 tracker pbi.md heading still said 'no items registered' while the same diff registered three sub-items.",
+   "resolution": "CONFIRMED and fixed (round 2 = gate_20261113-201812.md, VERDICT CLEAR; adjudication fixed=1, cleared-unedited=1). (1) commands now carries only the two exit-0 proving runs; the RED capture moved into the step's note (it is evidence of the RED-first law, not a proving command). (2) heading reworded to '3 sub-items registered'."
+  },
+  {
+   "id": "EV-533",
+   "date": "2026-11-13",
+   "commit": "repo-memory e1a9a0a (round 3 CLEAR; round 2 = gate_20261113-203029)",
+   "repo": "repo-memory/tests/test_isolation.py (WL-6 4.2 rewire)",
+   "layer": "commit gate (tier 2, hydrogen) - 3 REAL catches + 1 scrubber artifact",
+   "severity": "1 MEDIUM + 3 LOW as filed",
+   "finding": "Round 2 on the test_isolation rewire: (1) MEDIUM 'resident_url() contains a literal [IP_ADDRESS] placeholder' - FALSE POSITIVE: the gate's IP scrubber substituted the loopback host in the OUTGOING payload and the reviewer quoted the placeholder; the on-disk bytes carried the loopback host matching server_resident's own default (verified before responding). (2) LOW except BaseException around the resident probe converts KeyboardInterrupt/SystemExit into a failed check. (3) LOW probe() assumed .mcp.json exists with an mcpServers map - a missing/shapeless file would surface as a FAILURE, not a recorded skip. (4) LOW module-level failures/skips lists never reset, so a second main() call in one process inherits stale verdicts.",
+   "resolution": "(1) fixed rather than rebutted: resident_url() now resolves the host from repo_memory.server_resident.HTTP_HOST (single source of truth) and the docstring no longer carries the floor-tripping literal - the scrubber stops tripping AND the endpoint can no longer drift from the module under test. (2)-(4) fixed exactly as filed: Exception instead of BaseException, missing/shapeless .mcp.json is a RECORDED SKIP, failures.clear()/skips.clear() at main() entry. Round 3 = gate_20261113-203304.md, VERDICT CLEAR (adjudication fixed=4)."
   }
  ]
 }
