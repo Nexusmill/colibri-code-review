@@ -7809,6 +7809,38 @@
     "gate_20261113-173245 f3",
     "R6 slice 1 acceptance fixes, 2026-11-13"
    ]
+  },
+  {
+   "id": "EV-526",
+   "date": "2026-11-13",
+   "commit": "4030812",
+   "repo": "fleet/gate_process_review.py process_artifact_path",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "`unit` reached the path builder unchecked from a tool argument and was joined into a path, so `../../evil` wrote OUTSIDE the repo. Reproduced: `process_artifact_path(Path(\"C:/repo\"), \"../../evil\", \"deadbeef\")` -> `C:/repo/.colibri_reviews/../../evil__process__deadbeef.md`.",
+   "resolution": "the builder itself REFUSES a unit that is not a bare filename stem (and a sha8 that is not a bare token). The check lives in the builder, not only in the caller, so no future caller can reintroduce the hole. RED-first: test_process_artifact_path_refuses_a_traversing_unit.",
+   "status": "remediated-cleared (4030812)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 slice 2 (R7 dispatch)",
+   "refs": [
+    "gate_20261113-180303 f1a",
+    "R6 slice 2 OPTION B + R7 dispatch, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-527",
+   "date": "2026-11-13",
+   "commit": "4030812",
+   "repo": "fleet/tools/engineering.py submit_process_review",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "the remediation seat holds `submit_process_review` on EVERY turn, so a normal BLOCK round (verdict BLOCK, no dispatch record) could write the artifact and PRE-AUTHORIZE the one-shot R7 re-attempt before the remediation limit was ever reached.",
+   "resolution": "the tool refuses unless the station actually dispatched (`gate.verdict == \"PROCESS_REVIEW_REQUIRED\"` AND a non-empty dispatched unit). RED-first: test_submit_process_review_refuses_before_the_station_dispatches.",
+   "status": "remediated-cleared (4030812)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 slice 2 (R7 dispatch)",
+   "refs": [
+    "gate_20261113-180303 f1b",
+    "R6 slice 2 OPTION B + R7 dispatch, 2026-11-13"
+   ]
   }
  ]
 }
