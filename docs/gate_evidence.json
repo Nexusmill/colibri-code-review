@@ -7938,6 +7938,16 @@
    "severity": "LOW (informational as filed; audit-trail consistency)",
    "finding": "The close-phase state.json/index.json stamps (20:56Z etc.) preceded the items' creation/registration stamps (22:05Z) - the agent had hand-derived pseudo-UTC times instead of reading the clock, making the audit trail non-monotonic.",
    "resolution": "CONFIRMED and fixed (round 2 adjudication: fixed=1). All close-phase stamps re-recorded from the actual clock (2026-11-14T03:4xZ), after every registration stamp; all four --verify passes re-run green post-restamp. Law taken: never hand-derive a timestamp - read the clock at write time."
+  },
+  {
+   "id": "EV-535",
+   "date": "2026-11-14",
+   "repo": "Nexusmill (git-do D1/D2 exec-mode + new-add refresh joint tranche)",
+   "layer": "commit gate (tier 2, hydrogen) - REAL catch, refused the commit",
+   "severity": "MEDIUM (machine-readable remediation record misfiled - invisible to manifest['entries'] consumers)",
+   "finding": "GP2's G35 remediation row for the git-do exec-mode fix (tools/git_do_only.py preserve_exec_modes) was appended into the historical w6_blinding_control_arm_2026_10_22['findings'] array instead of the top-level entries array of docs/remediation_manifest.json. Any consumer reading manifest['entries'] would miss the record entirely, and the unrelated w6 section gained a foreign row.",
+   "resolution": "CONFIRMED and fixed (gate_20261113-204328 round 1 BLOCK -> round 2 CLEAR, adjudication fixed=1). Row moved surgically into entries (608->609; w6.findings restored 2->1; 14/1 diff; JSON re-validated; every other byte preserved; atomic write with restore-on-failure). Joint commit Nexusmill dc320142 + Tools twin 1f64f89, both notarized. Law taken: a new remediation row goes in the top-level entries array, never a historical section's nested findings.",
+   "commit": "Nexusmill dc320142 (round 2 CLEAR; round 1 = gate_20261113-204328)"
   }
  ]
 }
