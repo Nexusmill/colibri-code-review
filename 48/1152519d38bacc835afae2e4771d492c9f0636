@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "481152519d38bacc835afae2e4771d492c9f0636",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=41e41e390a04",
+ "when": "20261113-173216",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "dbda8f4b16daf762494f996987eba394f7d22554eba37811598bb02f1dab3d63",
+   "model": "@preset/gate-google-4-hydrogen",
+   "verdict": "CLEAR",
+   "when": "20261113-173211",
+   "artifact": ".adversary\\reviews\\gate_20261113-173211.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261113-173211.md": "model: @preset/gate-google-4-hydrogen | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1013, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=41e41e390a04 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/hydrogen@1 (langfuse) | caller: zcode\r\n\r\nNo defects found in the staged diff to `docs/gate_evidence.json`: the formatting cleanups (`EV-486` preceding comma, `EV-500`, `EV-511` indentation, and EOF newline) and the appended entries (`EV-512` through `EV-522`) are syntactically valid JSON with properly escaped quotes, balanced braces/brackets, and sequential IDs.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261113-173211.md": {
+   "embedded": "998665639c96ba8338e3039ca65a1d76f7ebedd63be712fc2956061255789ca3",
+   "disk": "998665639c96ba8338e3039ca65a1d76f7ebedd63be712fc2956061255789ca3"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "4490088411a70b015e8f689cfec967497c4da38f67e6b24d302ce6d67999442e"
+}
