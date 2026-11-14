@@ -7928,6 +7928,16 @@
    "severity": "1 MEDIUM + 3 LOW as filed",
    "finding": "Round 2 on the test_isolation rewire: (1) MEDIUM 'resident_url() contains a literal [IP_ADDRESS] placeholder' - FALSE POSITIVE: the gate's IP scrubber substituted the loopback host in the OUTGOING payload and the reviewer quoted the placeholder; the on-disk bytes carried the loopback host matching server_resident's own default (verified before responding). (2) LOW except BaseException around the resident probe converts KeyboardInterrupt/SystemExit into a failed check. (3) LOW probe() assumed .mcp.json exists with an mcpServers map - a missing/shapeless file would surface as a FAILURE, not a recorded skip. (4) LOW module-level failures/skips lists never reset, so a second main() call in one process inherits stale verdicts.",
    "resolution": "(1) fixed rather than rebutted: resident_url() now resolves the host from repo_memory.server_resident.HTTP_HOST (single source of truth) and the docstring no longer carries the floor-tripping literal - the scrubber stops tripping AND the endpoint can no longer drift from the module under test. (2)-(4) fixed exactly as filed: Exception instead of BaseException, missing/shapeless .mcp.json is a RECORDED SKIP, failures.clear()/skips.clear() at main() entry. Round 3 = gate_20261113-203304.md, VERDICT CLEAR (adjudication fixed=4)."
+  },
+  {
+   "id": "EV-534",
+   "date": "2026-11-14",
+   "commit": "work f23b01e (round 2 CLEAR; round 1 = gate_20261113-203949)",
+   "repo": "work (WL-6 item-close tranche)",
+   "layer": "commit gate (tier 2, hydrogen) - REAL catch, refused the commit",
+   "severity": "LOW (informational as filed; audit-trail consistency)",
+   "finding": "The close-phase state.json/index.json stamps (20:56Z etc.) preceded the items' creation/registration stamps (22:05Z) - the agent had hand-derived pseudo-UTC times instead of reading the clock, making the audit trail non-monotonic.",
+   "resolution": "CONFIRMED and fixed (round 2 adjudication: fixed=1). All close-phase stamps re-recorded from the actual clock (2026-11-14T03:4xZ), after every registration stamp; all four --verify passes re-run green post-restamp. Law taken: never hand-derive a timestamp - read the clock at write time."
   }
  ]
 }
