@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "add9fe971fd0c7c864e197f4406146e9238effa1",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=41e41e390a04",
+ "when": "20261113-200035",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "70ec2096ab1f0fc14b82265bbff37984883aca33719b3065f023bc8557c18550",
+   "model": "@preset/gate-google-4-hydrogen",
+   "verdict": "CLEAR",
+   "when": "20261113-200020",
+   "artifact": ".adversary\\reviews\\gate_20261113-200020.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261113-200020.md": "model: @preset/gate-google-4-hydrogen | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1295, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=41e41e390a04 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/hydrogen@1 (langfuse) | caller: zcode\r\n\r\nNo defects found in the staged diff to `docs/gate_evidence.json`. The three added evidence entries (`EV-528`, `EV-529`, `EV-530`) are valid JSON, properly closed and delimited, and internally consistent.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261113-200020.md": {
+   "embedded": "74d8cf00a2c15a1943a21a972e6c8ad49d6f9d676bd79bd4b84f03e0f5d486f4",
+   "disk": "74d8cf00a2c15a1943a21a972e6c8ad49d6f9d676bd79bd4b84f03e0f5d486f4"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "0f3bb701fdc693801be7ae37b1e7e0246ce906678ea92d6c008906da1306bfe4"
+}
