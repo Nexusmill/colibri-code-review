@@ -7194,8 +7194,7 @@
    "refs": [
     "paid ladder (gate-minimax-m3-1-flash tier-2); battery 53/53 (T62 RED-proven first)"
    ]
-  }
-,
+  },
   {
    "id": "EV-486",
    "date": "2026-11-13",
@@ -7406,21 +7405,20 @@
     "fleet transplant review; gate_20261113-062209"
    ]
   },
-
-   {
-    "id": "EV-500",
-    "date": "2026-11-13",
-    "repo": "Nexusmill",
-    "layer": "notary",
-    "caught": "SIBLING-LANDING-DURING-RECORD race: the RSI docs commit a3980d8c passed its pre-commit gate but the post-commit notary attached the CLEAR note to a sibling lane concurrently landing - OUR commit is left unnotarized; manual record cannot bind (the clearance was consumed by the raced first record; fail-closed by design)",
-    "refs": [
-     "Nexusmill a3980d8c",
-     "exec_d0134dc1 notary output"
-    ],
-    "severity": "low",
-    "author_initially": "n/a (process race, not a code catch)",
-    "resolution": "commit is genuinely gate-cleared (landed through the gated flow); the layer-3 auditor will flag it as unnotarized - a documented false positive. Structural fix owed: the record step must pin the commit sha it notarizes (commit-then-note under one lock), not re-read HEAD"
-   },
+  {
+   "id": "EV-500",
+   "date": "2026-11-13",
+   "repo": "Nexusmill",
+   "layer": "notary",
+   "caught": "SIBLING-LANDING-DURING-RECORD race: the RSI docs commit a3980d8c passed its pre-commit gate but the post-commit notary attached the CLEAR note to a sibling lane concurrently landing - OUR commit is left unnotarized; manual record cannot bind (the clearance was consumed by the raced first record; fail-closed by design)",
+   "refs": [
+    "Nexusmill a3980d8c",
+    "exec_d0134dc1 notary output"
+   ],
+   "severity": "low",
+   "author_initially": "n/a (process race, not a code catch)",
+   "resolution": "commit is genuinely gate-cleared (landed through the gated flow); the layer-3 auditor will flag it as unnotarized - a documented false positive. Structural fix owed: the record step must pin the commit sha it notarizes (commit-then-note under one lock), not re-read HEAD"
+  },
   {
    "id": "EV-501",
    "date": "2026-11-13",
@@ -7572,7 +7570,7 @@
     "WL-1 T3 dashboard, 2026-11-13"
    ]
   },
-{
+  {
    "id": "EV-511",
    "date": "2026-11-13",
    "commit": "db7df341",
@@ -7586,6 +7584,182 @@
    "refs": [
     "gate_20261113-153741",
     "WL-2 F5 guard merge, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-512",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_node.py make_gate_node (all four return branches)",
+   "layer": "gate-review",
+   "severity": "HIGH",
+   "finding": "the station never set `active_agent`, so it stayed \"gate\" after routing. `route_after_model` then asked for a `gate_tools` node that does not exist, and every seat's `_refuse` guard rejected its own tool because the floor still read \"gate\" - the graph would fail at runtime on the first post-station turn.",
+   "resolution": "the station moves the floor on EVERY branch via `_floor_move` (active_agent + a recorded handoff). RED-first: test_the_station_moves_the_floor_on_every_branch pins all five outcomes.",
+   "status": "remediated-cleared (f49776b)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "gate_20261113-152754 f1",
+    "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-513",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_node.py make_gate_node / fleet/tools/handoff.py route_update",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "the station recorded no handoff, so consecutive `remediation -> gate` moves looked like PING-PONG to route_update and the 3rd fix was redirected to the chair before it could be reviewed - which made the ABANDONED branch unreachable through normal graph execution.",
+   "resolution": "the station records its own `gate -> <seat>` handoff, so the detector sees the real alternation. RED-first: test_the_station_records_its_own_floor_move + test_three_remediation_rounds_do_not_trip_ping_pong.",
+   "status": "remediated-cleared (f49776b)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "gate_20261113-152754 f2",
+    "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-514",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_node.py read_escalation_rounds",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "`read_escalation_rounds` was dead code: the station used only fleet state, so its round number disagreed with the gate's durable counter.",
+   "resolution": "superseded by EV-515: the counter is now per-task and the gate's file is recorded as information only. RED-first: test_the_station_records_the_gate_escalation_counter_as_information.",
+   "status": "remediated-cleared (f49776b)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "gate_20261113-152754 f3",
+    "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-515",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_node.py remediation_rounds mirror (independent review HIGH-1)",
+   "layer": "gate-review",
+   "severity": "HIGH",
+   "finding": "the remediation_rounds mirror was RUN-GLOBAL, so task A's burned rounds inflated task B's count via max() and a fresh multi-task task was ABANDONED on its FIRST block with a false reason line. The single-_state battery fixture is why no test caught it. Probed live: the gate writes escalation.json INSIDE the worktree, which cleanup() destroys, so the target's copy can only hold a stale foreign arc - feeding it into max() injected that foreign count.",
+   "resolution": "the count is keyed per task arc (`_round_key` = task id + sorted file set, mirroring the gate's arc identity) in `remediation_rounds_by_task`; the gate's file is recorded as `gate_arc_rounds` information and never routes. RED-first: test_a_second_task_does_not_inherit_the_first_tasks_burned_rounds (two-task row) + test_the_station_never_inflates_rounds_from_a_stale_escalation_file.",
+   "status": "remediated (pending the acceptance commit)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "independent review 2026-11-13 HIGH-1",
+    "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-516",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_node.py _note (independent review HIGH-2)",
+   "layer": "gate-review",
+   "severity": "HIGH",
+   "finding": "the station injected a bare ToolMessage with tool_call_id `gate-station` and no matching AIMessage tool_call. An orphan tool message is rejected by OpenAI-compatible upstreams, so every post-station seat turn failed closed to the chair - the live run broke even though the routing was right.",
+   "resolution": "the note is a PAIRED message pair (an AIMessage carrying the call + the ToolMessage answering it). RED-first: test_the_station_emits_a_paired_ai_message_for_its_note + test_the_last_ask_reader_still_sees_the_station_note. LIVE-VERIFIED: a real @preset/fleet-integrator turn accepted the pair and called submit_commit.",
+   "status": "remediated (pending the acceptance commit)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "independent review 2026-11-13 HIGH-2",
+    "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-517",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_findings.py _split_blocks (F1 continuation merge)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "`_SEV_LEAD_RE` is a heading shape, so `### 1. `a.py:42` - ...` followed by a `**HIGH** - ...` paragraph split into two blocks: the heading (no severity, dropped) and the paragraph (severity, no anchor). The file:line anchor was lost.",
+   "resolution": "the gate's own continuation rule: a block declaring no severity ABSORBS the immediately following severity-leading block. RED-first: test_heading_without_severity_adopts_the_following_severity_paragraph.",
+   "status": "remediated-cleared (f49776b)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "gate_20261113-150448 f1",
+    "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-518",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_findings.py _block_severity",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "`_block_severity` scanned the body without fence awareness, so a quoted `CRITICAL` inside a ``` fence promoted a LOW finding to HIGH.",
+   "resolution": "`_unfenced_paragraphs` - a fenced region is quoted evidence, never a declaration. RED-first: test_a_fenced_severity_word_never_promotes_the_finding.",
+   "status": "remediated-cleared (f49776b)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "gate_20261113-150448 f2",
+    "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-519",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_findings.py _CITED_RE",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "`_CITED_RE` accepted any backticked token, so `GateOutput` or `foo_bar` became the finding's `file` - a fabricated anchor (G2/G11).",
+   "resolution": "a citation must look like a path (a separator or a file extension). RED-first: test_a_backticked_symbol_is_not_a_file_citation + test_the_path_citation_wins_over_a_backticked_symbol.",
+   "status": "remediated-cleared (f49776b)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "gate_20261113-150448 f3",
+    "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-520",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_findings.py _claim",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "`_claim` stripped the prefix in one pass, so the nested shapes (`**Finding 1 - LOW - `a.py` - ...**`, `**1. LOW** - ...`) left `LOW - `a.py` - ` in the claim the remediation seat reads.",
+   "resolution": "peel prefix tokens in a loop until the text stops changing. RED-first: test_claim_strips_the_named_finding_prefix + test_claim_strips_the_bold_closed_severity_prefix.",
+   "status": "remediated-cleared (f49776b)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "gate_20261113-150448 f4",
+    "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-521",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_findings.py _split_blocks (round-2 F1)",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "the round-1 continuation merge absorbed ANY severity-carrying block, so a real `**2. HIGH - `b.py:20` - bug**` finding vanished into a `### 1. Summary` heading. Reproduced: the finding was LOST ENTIRELY (0 findings parsed), worse than reported.",
+   "resolution": "the merge is gated on the next block being a SEVERITY-LEADING PARAGRAPH (`_SEV_LEAD_RE`), never on it merely carrying a severity. RED-first: test_a_distinct_numbered_finding_is_never_absorbed_by_a_severityless_heading.",
+   "status": "remediated-cleared (f49776b)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "gate_20261113-150935 f1",
+    "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-522",
+   "date": "2026-11-13",
+   "commit": "f49776b",
+   "repo": "fleet/gate_findings.py _unfenced_paragraphs / _claim (round-2 F2+F3)",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "(1) `_unfenced_paragraphs` appended \"\" at a fence boundary instead of flushing, so prose before a fence and prose after it merged into one paragraph. (2) `_claim` stripped ANY leading backticked token, so a symbol subject (`foo_bar` is unused) was deleted from the claim.",
+   "resolution": "both fixed RED-first: the boundary flushes the buffer (test_a_fence_boundary_flushes_the_paragraph); `_claim` strips only a real FILE citation (test_a_backticked_symbol_stays_in_the_claim).",
+   "status": "remediated-cleared (f49776b)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
+   "refs": [
+    "gate_20261113-150935 f2+f3",
+    "R6 slice 1 gate-as-station, 2026-11-13"
    ]
   }
  ]
