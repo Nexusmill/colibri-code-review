@@ -7643,7 +7643,7 @@
    "severity": "HIGH",
    "finding": "the remediation_rounds mirror was RUN-GLOBAL, so task A's burned rounds inflated task B's count via max() and a fresh multi-task task was ABANDONED on its FIRST block with a false reason line. The single-_state battery fixture is why no test caught it. Probed live: the gate writes escalation.json INSIDE the worktree, which cleanup() destroys, so the target's copy can only hold a stale foreign arc - feeding it into max() injected that foreign count.",
    "resolution": "the count is keyed per task arc (`_round_key` = task id + sorted file set, mirroring the gate's arc identity) in `remediation_rounds_by_task`; the gate's file is recorded as `gate_arc_rounds` information and never routes. RED-first: test_a_second_task_does_not_inherit_the_first_tasks_burned_rounds (two-task row) + test_the_station_never_inflates_rounds_from_a_stale_escalation_file.",
-   "status": "remediated (pending the acceptance commit)",
+   "status": "remediated-cleared (b28e3d1)",
    "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
    "refs": [
     "independent review 2026-11-13 HIGH-1",
@@ -7659,7 +7659,7 @@
    "severity": "HIGH",
    "finding": "the station injected a bare ToolMessage with tool_call_id `gate-station` and no matching AIMessage tool_call. An orphan tool message is rejected by OpenAI-compatible upstreams, so every post-station seat turn failed closed to the chair - the live run broke even though the routing was right.",
    "resolution": "the note is a PAIRED message pair (an AIMessage carrying the call + the ToolMessage answering it). RED-first: test_the_station_emits_a_paired_ai_message_for_its_note + test_the_last_ask_reader_still_sees_the_station_note. LIVE-VERIFIED: a real @preset/fleet-integrator turn accepted the pair and called submit_commit.",
-   "status": "remediated (pending the acceptance commit)",
+   "status": "remediated-cleared (b28e3d1)",
    "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station arc",
    "refs": [
     "independent review 2026-11-13 HIGH-2",
@@ -7760,6 +7760,54 @@
    "refs": [
     "gate_20261113-150935 f2+f3",
     "R6 slice 1 gate-as-station, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-523",
+   "date": "2026-11-13",
+   "commit": "b28e3d1",
+   "repo": "fleet/gate_node.py _error_update",
+   "layer": "gate-review",
+   "severity": "HIGH",
+   "finding": "`_note` was changed to return a LIST of messages, but `_error_update` still wrapped it in `[...]`, so the update carried `[[AIMessage, ToolMessage]]` - a list element where `add_messages` expects a message. EVERY fail-closed path (no target repo, no diff, worktree failure, engine failure, unreadable artifact, ESCALATION REQUIRED, missing/malformed verdict) would CRASH the graph instead of routing to the chair. The unit tests missed it because `_run` uses dict.update, which stores a nested list where the real reducer raises.",
+   "resolution": "the list is spliced, never nested. RED-first: `_apply_real_reducer` applies LangGraph's REAL `add_messages` across ALL five branches, plus a compiled-graph probe (junk/probe_reducer.py) confirming no branch crashes.",
+   "status": "remediated-cleared (b28e3d1)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station acceptance round",
+   "refs": [
+    "gate_20261113-173245 f1",
+    "R6 slice 1 acceptance fixes, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-524",
+   "date": "2026-11-13",
+   "commit": "b28e3d1",
+   "repo": "fleet/gate_node.py _round_key",
+   "layer": "gate-review",
+   "severity": "MEDIUM",
+   "finding": "the HIGH-1 fix keyed the round counter on task id PLUS the file set, reopening the hole from the other side: a remediation fix that adds a helper file (or drops one) produced a NEW key and silently reset the 3-round limit for the SAME task.",
+   "resolution": "the TASK is the arc - the file set legitimately changes as a fix evolves. RED-first: a unit row on `_round_key` plus an end-to-end row where the fix touches an extra file and the count still advances 1 -> 2.",
+   "status": "remediated-cleared (b28e3d1)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station acceptance round",
+   "refs": [
+    "gate_20261113-173245 f2",
+    "R6 slice 1 acceptance fixes, 2026-11-13"
+   ]
+  },
+  {
+   "id": "EV-525",
+   "date": "2026-11-13",
+   "commit": "b28e3d1",
+   "repo": "prompt_texts/integrator.md",
+   "layer": "gate-review",
+   "severity": "LOW",
+   "finding": "step 2 said \"hand back to the GATE\" while the tools section says the seat holds no `transfer_to_gate` - a contradiction inviting a phantom tool call.",
+   "resolution": "hand to CHAIR with the stale clearance named; the chair sends the task back to the gate. RED-first: test_the_integrator_prompt_never_commands_a_handoff_it_cannot_make.",
+   "status": "remediated-cleared (b28e3d1)",
+   "source": "paid gate ladder (gate-google-4-hydrogen tier 2), R6 gate-station acceptance round",
+   "refs": [
+    "gate_20261113-173245 f3",
+    "R6 slice 1 acceptance fixes, 2026-11-13"
    ]
   }
  ]
