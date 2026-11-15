@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "bd4dbb2e767e6e22b14dea5722826b19404fc180",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=41e41e390a04",
+ "when": "20261115-142428",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "ec5fada8893e9a7cb6cbc9613209ad2a3c40667eabc4906327f8dbc64dca85df",
+   "model": "@preset/gate-google-4-hydrogen",
+   "verdict": "CLEAR",
+   "when": "20261115-142426",
+   "artifact": ".adversary\\reviews\\gate_20261115-142426.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261115-142426.md": "model: @preset/gate-google-4-hydrogen | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1137, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=41e41e390a04 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/hydrogen@1 (langfuse) | caller: zcode\r\n\r\nNo defects found in the staged diff for `docs/gate_evidence.json`. The new `EV-391` entry is valid JSON, follows the schema and field conventions of `EV-390` and `_covenant`, and introduces no structural or ordering issues.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261115-142426.md": {
+   "embedded": "32b170472fd70b1590195b1d77364cdaa297f478fda3e8ea401d71c38acf8feb",
+   "disk": "32b170472fd70b1590195b1d77364cdaa297f478fda3e8ea401d71c38acf8feb"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "c5bcab3ea20fc5d03158924273b1532532d9a1722ae329721c9a012529ea7569"
+}
