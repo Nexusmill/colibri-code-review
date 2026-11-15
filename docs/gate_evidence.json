@@ -3,6 +3,22 @@
  "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
  "entries": [
   {
+   "id": "EV-390",
+   "date": "2026-11-15",
+   "commit": "fleet 2c21b51 (fix(fleet): a seat that ends its turn in prose is nudged once)",
+   "repo": "fleet",
+   "layer": "gate-review BLOCK (google-4-hydrogen MEDIUM, gate_20261115-134756) on the bounded-nudge fix",
+   "file-remediated": "fleet/fleet/personas/node.py (the nudge branch) + tests/fleet/test_persona_node.py",
+   "caught": "The nudge branch returned {**update, 'messages': [nudge]}, OVERWRITING the [ai] that update already carried. On every reachable nudge the seat's own AIMessage vanished from state['messages'] - turn alternation broken (the re-entered seat saw a corrective with no preceding assistant turn) and the billed response dropped from the run's transcript. A one-line dict-merge mistake in a fix written the same hour, caught before it shipped.",
+   "severity": "MEDIUM (silent transcript corruption on every nudge)",
+   "author_initially": "No dispute - confirmed on read; the overwrite is visible in the returned dict.",
+   "resolution": "The nudge APPENDS: [ai, nudge]. Pinned RED-first by test_the_nudge_keeps_the_seats_own_turn_in_the_transcript (the seat's turn survives and the nudge immediately follows it). Battery 751 passed / 0 failed; re-review CLEAR + notarized.",
+   "refs": [
+    "fleet .adversary/reviews/gate_20261115-134756.md",
+    "fleet commit 2c21b51 + the G35 manifest row in the same commit"
+   ]
+  },
+  {
    "id": "EV-389",
    "date": "2026-11-15",
    "commit": "fleet e2912fb (fix(fleet): episodic memory is run-scoped)",
