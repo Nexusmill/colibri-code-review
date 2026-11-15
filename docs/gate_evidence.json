@@ -3,6 +3,23 @@
  "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
  "entries": [
   {
+   "id": "EV-389",
+   "date": "2026-11-15",
+   "commit": "fleet e2912fb (fix(fleet): episodic memory is run-scoped)",
+   "repo": "fleet",
+   "layer": "gate-review BLOCK (kimi-k3-1-pro MEDIUM, gate_20261115-131634; google-4-hydrogen LOW, gate_20261115-131657) on the first-cut cross-run memory fix",
+   "file-remediated": "fleet/fleet/personas/node.py (episodic recall + auto-write) + tests/fleet/test_persona_node.py",
+   "caught": "The first cut fixed the cross-run episodic leak (three consultation runs' builders hallucinated work as already done from the previous runs' Patch Summary episodes) by post-filtering search results on the run tag AFTER the limit-12 search. Both ladder rungs caught the starvation defect: with the architect namespace holding 83 episodes, the top-12 can be all foreign and the current run's episodes are silently dropped - recall loses its own run context exactly where history is deepest. Both prescribed the same better design: apply the run predicate at the store layer.",
+   "severity": "MEDIUM (silent recall starvation on exactly the seats with the most history)",
+   "author_initially": "No dispute - confirmed on read; the namespace design is strictly better (the store filters before the limit) and simpler than the post-filter.",
+   "resolution": "Rebuilt as run-scoped namespaces: the auto-write goes to (persona, episodic, run_id) and recall searches the same namespace, so the store filters before the limit; identity/craft stay persistent; the old unscoped items are inert history. Tests re-pinned RED-first under the namespace contract, battery 724 passed / 0 failed, re-review CLEAR + notarized.",
+   "refs": [
+    "fleet .adversary/reviews/gate_20261115-131634.md + gate_20261115-131657.md",
+    "fleet commit e2912fb + the G35 manifest row in the same commit",
+    "Nexusmill junk/dump_builder_memory.py (the store dump that exposed the cross-run leak)"
+   ]
+  },
+  {
    "id": "EV-388",
    "date": "2026-11-15",
    "commit": "fleet d7d945c (feat(fleet): the fleet can touch its repo)",
