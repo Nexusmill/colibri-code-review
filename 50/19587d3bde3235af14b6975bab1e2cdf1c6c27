@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "5019587d3bde3235af14b6975bab1e2cdf1c6c27",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=41e41e390a04",
+ "when": "20261115-115149",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "0fb19969697567e46a0e408f4d97d0061f7e7cc1bccf711303c92891ab46721c",
+   "model": "@preset/gate-google-4-hydrogen",
+   "verdict": "CLEAR",
+   "when": "20261115-115147",
+   "artifact": ".adversary\\reviews\\gate_20261115-115147.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261115-115147.md": "model: @preset/gate-google-4-hydrogen | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1457, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=41e41e390a04 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/hydrogen@1 (langfuse) | caller: zcode\r\n\r\nNo defects found in the staged addition of `EV-388` to `docs/gate_evidence.json`: the JSON syntax (including escaped quotes in `\"caught\"` and trailing comma before `EV-387`) is valid, the entry ID and date (`EV-388`, `2026-11-15`) follow the reverse-chronological sequence above `EV-387` (`2026-11-11`), and all fields described in `_covenant` are populated.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261115-115147.md": {
+   "embedded": "44f208af40783c1ac984d1b135e007e189a47980f485f9dd1cdde0404e4f4ccb",
+   "disk": "44f208af40783c1ac984d1b135e007e189a47980f485f9dd1cdde0404e4f4ccb"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "f3a90010993bb4e5554bd326282440074782d5551ea452cb3a5f632d24cb8e21"
+}
