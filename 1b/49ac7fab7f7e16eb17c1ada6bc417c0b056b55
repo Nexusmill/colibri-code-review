@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "1b49ac7fab7f7e16eb17c1ada6bc417c0b056b55",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=41e41e390a04",
+ "when": "20261115-132337",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "88bdb8ddd168f414286cdba7d186ec95542dbf1bdc0baf13f900f77bc7cd3ab3",
+   "model": "@preset/gate-google-4-hydrogen",
+   "verdict": "CLEAR",
+   "when": "20261115-132335",
+   "artifact": ".adversary\\reviews\\gate_20261115-132335.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261115-132335.md": "model: @preset/gate-google-4-hydrogen | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 940, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=41e41e390a04 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/hydrogen@1 (langfuse) | caller: zcode\r\n\r\nNo defects found in the staged addition of `EV-389` to `docs/gate_evidence.json`: the JSON structure, escaping, trailing comma before `EV-388`, and required docket fields (`id`, `date`, `commit`, `repo`, `layer`, `file-remediated`, `caught`, `severity`, `author_initially`, `resolution`, `refs`) all match the surrounding entries and `_covenant`.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261115-132335.md": {
+   "embedded": "dee82334f714b2e676ec97033f71fbbf8561f6e19d668d75f442f0646089c018",
+   "disk": "dee82334f714b2e676ec97033f71fbbf8561f6e19d668d75f442f0646089c018"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "88426111ed4789354301a93dfbf9cd41c6ff2184a009dda96564158ea363084e"
+}
