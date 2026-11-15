@@ -3,6 +3,23 @@
  "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
  "entries": [
   {
+   "id": "EV-391",
+   "date": "2026-11-15",
+   "commit": "fleet 127d3ad (fix(fleet): a falsy run id no longer crashes the node)",
+   "repo": "fleet",
+   "layer": "post-commit sampled tier-1 AUDIT on a LANDED commit (audit_20261115-132225-6e9d0a94c4, deepseek-v4.1-flash:batch) - the layer-3 catch-all doing its job",
+   "file-remediated": "fleet/fleet/personas/node.py (episodic recall + write) + tests/fleet/test_persona_node.py",
+   "caught": "The run-scoped episodic namespace interpolates state['run_id'], and the store REJECTS a falsy label. Measured with the real store: None -> InvalidNamespaceError 'labels must be strings'; '' -> 'labels cannot be empty'. The recall call is the node's FIRST store call, so a falsy run id crashed the node where the pre-change unscoped code degraded gracefully. The audit grounded reachability in the file's OWN _yield_to_atlas guard comment ('never a durable row under the literal run None') - a guard that fires at the END of the node and therefore never protected the earlier store calls. This is a regression I introduced in e2912fb, caught AFTER it landed, by the audit layer rather than the pre-commit gate.",
+   "severity": "MEDIUM (crash on a reachable path; the pre-change code degraded gracefully)",
+   "author_initially": "No dispute - the finding was confirmed empirically with a store probe before any edit (G35 verify-before-refix), and the probe reproduced both exception messages verbatim.",
+   "resolution": "Both the recall and the write are guarded on a truthy run id, mirroring the file's own falsy guard: no run id means no run-scoped recall and no store write - never a crash, never a bogus 'None' namespace. Test RED-first: test_a_falsy_run_id_does_not_crash_the_node (crashed with InvalidNamespaceError before the guard). Battery 752 passed / 0 failed; re-review CLEAR + notarized.",
+   "refs": [
+    "fleet .adversary/reviews/audit_20261115-132225-6e9d0a94c4.md",
+    "fleet commits e2912fb (the regression) / 127d3ad (the fix) + the G35 manifest row in the same commit",
+    "Nexusmill junk/probe_falsy_runid.py (the empirical confirmation)"
+   ]
+  },
+  {
    "id": "EV-390",
    "date": "2026-11-15",
    "commit": "fleet 2c21b51 (fix(fleet): a seat that ends its turn in prose is nudged once)",
