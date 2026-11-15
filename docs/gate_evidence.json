@@ -3,6 +3,23 @@
  "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
  "entries": [
   {
+   "id": "EV-388",
+   "date": "2026-11-15",
+   "commit": "fleet d7d945c (feat(fleet): the fleet can touch its repo)",
+   "repo": "fleet",
+   "layer": "gate-review: round-1 refusal (2 LOW, gate_20261115-113554) + round-2 BLOCK (1 MEDIUM + 1 LOW, gate_20261115-114203) on the NEW fleet/tools/local.py tranche",
+   "file-remediated": "fleet/fleet/tools/local.py + tests/fleet/test_local_tools.py",
+   "caught": "Four anchored findings across two rounds on the fleet's new local toolset, all CONFIRMED against source, none disputed: (1) LOW _run_in_target subprocess.run text=True without encoding decodes cp1252 on Windows - UTF-8 output raises UnicodeDecodeError, swallowed by the generic handler, real returncode/output lost (fix also applied to the SIBLING rg call in file_search, caught by the G41 sibling ledger, not the gate). (2) LOW file_read start_line<1 silently sliced from the END of the file (negative index). (3) MEDIUM file_search content path: no '--' before the rg pattern (a leading-dash pattern parses as a FLAG) and the exit code unchecked - rg exit 2 returned {\"matches\":[],\"count\":0}, a false negative served to skeptic/reviewer seats. (4) LOW web_search did not fall back to ScrapingDog on a Firecrawl FAILURE (fallback only on a missing key) though its own docstring promised the fallback.",
+   "severity": "MEDIUM max (rg false negative); 3 LOW",
+   "author_initially": "No dispute - all four confirmed on read (G35 verify-before-refix). Self-reported process miss: the G35 remediation_manifest rows for these fixes shipped in a follow-up commit, not the fixing commit d7d945c.",
+   "resolution": "All four fixed RED-first (6 new tests; each round's rows failed before its fix), battery 709 -> 715 passed / 0 failed; round-3 review CLEAR + notarized.",
+   "refs": [
+    "fleet .adversary/reviews/gate_20261115-113554.md + gate_20261115-114203.md",
+    "fleet commits d7d945c (fixes) / a047a8d (roundtable residue)",
+    "Nexusmill docs/HANDOFF_2026-11-15_FLEET_FIRST_BUILD.md section 3.1"
+   ]
+  },
+  {
    "id": "EV-387",
    "date": "2026-11-11",
    "commit": "ZCode bcc5d26e (P2: expose the MCP pool idle grace)",
