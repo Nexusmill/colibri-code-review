@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "559aeb664cded27e522ac176b3ec32810478bacf",
+ "caller": "zcode",
+ "ladder": "ladder=owner-picks sha=41e41e390a04",
+ "when": "20261115-135324",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "322ddc3edbfea2d02fb92fc69f247eacb7f7fe4234d84ca42ccc789423821e4a",
+   "model": "@preset/gate-google-4-hydrogen",
+   "verdict": "CLEAR",
+   "when": "20261115-135322",
+   "artifact": ".adversary\\reviews\\gate_20261115-135322.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261115-135322.md": "model: @preset/gate-google-4-hydrogen | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 834, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=owner-picks sha=41e41e390a04 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/hydrogen@1 (langfuse) | caller: zcode\r\n\r\nNo defects found in the `EV-390` entry added to `docs/gate_evidence.json`: the JSON syntax, escaping, trailing comma before `EV-389`, and covenant fields are all valid.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261115-135322.md": {
+   "embedded": "7a520054abeeedf400999478d0e027037920188518c8850bd463dd47e8eae093",
+   "disk": "7a520054abeeedf400999478d0e027037920188518c8850bd463dd47e8eae093"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "3423ef210edbdd0ab841227d5a1d8decec4b6370bf7c4043a3ba3cc312c2cccf"
+}
