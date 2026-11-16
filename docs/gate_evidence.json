@@ -8015,6 +8015,72 @@
    "finding": "GP2's G35 remediation row for the git-do exec-mode fix (tools/git_do_only.py preserve_exec_modes) was appended into the historical w6_blinding_control_arm_2026_10_22['findings'] array instead of the top-level entries array of docs/remediation_manifest.json. Any consumer reading manifest['entries'] would miss the record entirely, and the unrelated w6 section gained a foreign row.",
    "resolution": "CONFIRMED and fixed (gate_20261113-204328 round 1 BLOCK -> round 2 CLEAR, adjudication fixed=1). Row moved surgically into entries (608->609; w6.findings restored 2->1; 14/1 diff; JSON re-validated; every other byte preserved; atomic write with restore-on-failure). Joint commit Nexusmill dc320142 + Tools twin 1f64f89, both notarized. Law taken: a new remediation row goes in the top-level entries array, never a historical section's nested findings.",
    "commit": "Nexusmill dc320142 (round 2 CLEAR; round 1 = gate_20261113-204328)"
+  },
+  {
+   "id": "EV-536",
+   "date": "2026-11-16",
+   "commit": "fleet 0954f0f (round 3 CLEAR; round 1 = gate_20261116-004544)",
+   "repo": "fleet/fleet/tools/jcm.py (the all-jcodemunch tranche)",
+   "layer": "commit gate (tier 1 haiku-5.5 -> tier 2) - REAL catch, refused the commit",
+   "severity": "HIGH",
+   "finding": "_invoke builds args = [command, target, ...] AND _run_with_protocol rebuilds call = [args[0], target, *args[1:]] - the target path duplicated in EVERY CLI argv, so every jcodemunch tool call would misparse. The test's PREFIX assertion (argv[2:4] == ['search', target]) passed with the duplicate, and the mock's scripted response was decoupled from the argv shape; the reviewer named the test weakness explicitly.",
+   "resolution": "CONFIRMED and fixed at the root: _invoke builds command+params ONLY; _run_with_protocol owns the single insertion. Verdict-named rows: the EXACT full-argv assertion + target-count==1 on every protocol call - 4 rows measured RED on the pre-fix bytes, GREEN after. Live proof through the ACTUAL tool path (_invoke -> protocol -> real CLI): code_search/code_text/code_outline against local/fleet all correct. Battery 818/0. Process artifact fleet__tools__jcm.py__process__df692f27.md.",
+   "note": "LAW: a prefix/truthiness assertion cannot catch a wrong-but-plausible value (the lexicon blank-field class again); and a measurement harness must ride the component's REAL entry point - the first live probe called _cli directly and bypassed the broken seam."
+  },
+  {
+   "id": "EV-537",
+   "date": "2026-11-16",
+   "commit": "fleet 0954f0f (round 2 = gate_20261116-005436, valve open)",
+   "repo": "fleet/fleet/tools/jcm.py + fleet/tools/local.py (the grep ban)",
+   "layer": "commit gate (tier 2, valve round) - REAL catch, refused the commit",
+   "severity": "MEDIUM",
+   "finding": "The ban matched the RAW command string: g\"\"rep / g^rep / g`rep (cmd.exe caret/quote and PowerShell backtick escapes that shell=True executes as grep) contain no contiguous banned token, so grep_ban_hit returned None and the command RAN - the integration row proved execution. The comment claimed 'no shell path can smuggle a grep past it'.",
+   "resolution": "CONFIRMED and fixed: grep_ban_hit strips ^ \" ' ` before matching (normalization to the shell's unescaped form); 7 verdict-named rows RED measured (6 escape shapes + the integration refusal) -> GREEN; legitimate quoted commands pinned as false-positive guards. The comment now states the measured boundary: dynamic variable expansion is beyond static detection - the prompt law and audit trail cover that residue. Battery 818/0.",
+   "note": "LAW: an enforcement claim is a claim about the ADVERSARY'S input space - a ban over shell strings must normalize the shell's escape layer before matching, and its comment must name the residual class it cannot see."
+  },
+  {
+   "id": "EV-538",
+   "date": "2026-11-16",
+   "commit": "fleet 0954f0f (round 3 = gate_20261116-010123)",
+   "repo": "fleet/fleet/tools/jcm.py (grep_ban_hit regex construction)",
+   "layer": "commit gate (tier 2) - FALSE FINDING, refuted with runtime evidence",
+   "severity": "MEDIUM as filed - REFUTED",
+   "finding": "Claim: re.escape does not escape spaces on Python 3.7+, so .replace(r'\\ ', r'\\s+') never fires and multi-word ban patterns (sed -n, git grep) never match; the reviewer asserted the named battery rows 'should fail, which contradicts the reported 818/0 battery' - and resolved the contradiction against the measurement.",
+   "resolution": "REFUTED on the actual runtime (Python 3.12.10, probe_re_escape_space.py): re.escape('sed -n') == 'sed\\ \\-n' - 0x20 IS in CPython's _special_chars_map (the 3.7 change removed escaping of non-special characters, not space). The constructed regex \\bsed\\s+\\-n\\b matches the trigger commands including flexible whitespace; the two named rows PASS fresh (2 passed in 0.35s). No defect existed. The construction was nonetheless rewritten to whitespace-split join (version-independent, identical semantics, pinned by the same rows) - recorded as a clarity hardening, NOT a fix (G11: never fabricate a fix for a non-defect). Battery 818/0 at the final bytes.",
+   "note": "LAW: when a finding and a fresh measurement disagree, run the disputed primitive in the actual runtime before accepting either; the rebuttal rides the process artifact with its evidence so the next reviewer re-verifies against bytes, not prose (G39). A reviewer who notices a contradiction with the battery and sides against the battery is the failure mode this row records."
+  },
+  {
+   "id": "EV-539",
+   "date": "2026-11-16",
+   "commit": "UNCOMMITTED foreign residue - no commit; bytes unchanged (surfaced by gate_20261116-004118)",
+   "repo": "jcodemunch-mcp/.githooks/adversary_audit.py",
+   "layer": "commit gate (tier 1 haiku-5.5) - REAL catch on a CONTAMINATED staged set",
+   "severity": "MEDIUM",
+   "finding": "_verify_chain_mac stamp-gate fail-open: 'if key is None or not note_stamp or not local_stamp or note_stamp != local_stamp: return None' - with a local note_hmac.key present and a note carrying a garbage mac but OMITTING mac_key_created, note_stamp is empty and the function returns before the MAC is ever computed; a forged CLEAR note passes the chain check.",
+   "resolution": "NOT remediated in this session: the file is another lane's uncommitted arming residue. The jcodemunch-mcp local _git_do.py carries the KNOWN add -A defect (master-side backlog, residual WARN) and staged all 15 dirty files into the review; the gate correctly BLOCKed the contaminated set. The tranche's own 4 files were committed through the scoped NM engine (tools/git_do_only.py --repo) as 4e5b579, CLEAR + notarized; the foreign staged entries were left untouched per the owner's never-unstage order. OWNER NOTIFIED - the arming lane owns the fix (fail closed when a mac is present and the stamp is missing).",
+   "refs": ["jcodemunch-mcp .adversary/reviews/gate_20261116-004118.md", "jcodemunch-mcp docs/AGENT_STATE.md master-side backlog: _git_do add -A failure"]
+  },
+  {
+   "id": "EV-540",
+   "date": "2026-11-16",
+   "commit": "UNCOMMITTED foreign residue - no commit; bytes unchanged (surfaced by gate_20261116-004118)",
+   "repo": "jcodemunch-mcp/tools/zcode_jcm_guard.ps1",
+   "layer": "commit gate (tier 1 haiku-5.5) - REAL catch on a CONTAMINATED staged set",
+   "severity": "MEDIUM",
+   "finding": "The relative-target exemption was removed: the deleted lines '$sawRelative = $true' and 'if ($sawTarget -and $allOutside -and -not ($cdRepo -and $sawRelative)) { exit 0 }' guarded the relative-after-cd case. Without them, 'cd C:/Users/User/source/repos/x && rg TODO ./' from an outside cwd resolves ./ against the hook's outside cwd, $allOutside stays true, and the command exits 0 (allow) - reopening a guarded bypass of the jcodemunch-first rule.",
+   "resolution": "NOT remediated in this session: same foreign-residue disposition as EV-539 (the contaminated staged set came from the local _git_do add -A defect; the scoped commit isolated the tranche). OWNER NOTIFIED - the arming lane owns the fix (restore the relative-after-cd guard or state the removal's reason).",
+   "refs": ["jcodemunch-mcp .adversary/reviews/gate_20261116-004118.md"]
+  },
+  {
+   "id": "EV-541",
+   "date": "2026-11-16",
+   "commit": "landed jcodemunch-mcp .zcode/config.json arming (2026-10-20); audit 20261020-213345",
+   "repo": "jcodemunch-mcp/.zcode/config.json + Nexusmill/tools/zcode_jcm_mark.ps1",
+   "layer": "sampled tier-1 audit (batch lane) - the WARNING the gate surfaces on every jcodemunch commit",
+   "severity": "LOW as filed - REFUTED (the finding's condition is false)",
+   "finding": "The PostToolUse matcher 'Skill|mcp__(plugin_jcodemunch_jcodemunch|jcodemunch)__.*' fires zcode_jcm_mark.ps1 on EVERY Skill invocation; IF the script records 'jcodemunch consulted' without inspecting the skill name, an unrelated skill releases the G6 Read/Bash-search guard. The audit itself flagged the conditionality ('conditional on the script's filtering behavior, which the change does not establish').",
+   "resolution": "REFUTED against the bytes: zcode_jcm_mark.ps1 v2 (owner order 2026-10-20, after the W3 grep drift) explicitly filters - '$tail = ($skill -split ':')[-1]; if ($tail -ne \"jcodemunch\") { exit 0 }' - ONLY Skill(jcodemunch) writes the marker; every other skill exits 0 without marking, and bare MCP calls are a documented non-release. The script header documents exactly this design. No change made; the recurring WARNING is a stale conditional, verified-stale per G35.",
+   "refs": ["jcodemunch-mcp .adversary/audit_findings.jsonl line 2 (20261020-213345)", "Nexusmill tools/zcode_jcm_mark.ps1 v2 header + filter lines"]
   }
  ]
 }
