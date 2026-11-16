@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "720e78745b4ca8e297278e4d6c2fe1ed0ef2fb8b",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261116-105130",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "3af0e275d8adadd3eed4f296ffeb76e3d3d3fb1275f985bbe606901cb099ddb0",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261116-105127",
+   "artifact": ".adversary\\reviews\\gate_20261116-105127.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261116-105127.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 7693, 'completion_tokens': 1191, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (cache) | caller: zcode\r\n\r\nI found no defect in this change. The staged diff only appends EV-548, EV-549, and EV-550 to `docs/gate_evidence.json`, and the hunk keeps the JSON well-formed. EV-547 gets its closing `},`, the new objects are comma-separated, and the array and root object close as before. The escaped quotes and backslashes in the new `finding` strings are valid JSON. The change contains no code, so there are no callers or runtime paths to break. The claims in the new rows (test counts, commit hashes, RED/GREEN results) cannot be checked from the provided bytes, so I make no finding on them.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261116-105127.md": {
+   "embedded": "cd30b7f9fa150d28e56b0d26983f48c1a67480e605e48f36097de4bf457fefb6",
+   "disk": "cd30b7f9fa150d28e56b0d26983f48c1a67480e605e48f36097de4bf457fefb6"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "f84438855e2b6bb6a3050d9f40169893a6c8ba19ebb92e1b386754d1321cb1bc"
+}
