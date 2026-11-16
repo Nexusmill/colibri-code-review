@@ -8081,6 +8081,47 @@
    "finding": "The PostToolUse matcher 'Skill|mcp__(plugin_jcodemunch_jcodemunch|jcodemunch)__.*' fires zcode_jcm_mark.ps1 on EVERY Skill invocation; IF the script records 'jcodemunch consulted' without inspecting the skill name, an unrelated skill releases the G6 Read/Bash-search guard. The audit itself flagged the conditionality ('conditional on the script's filtering behavior, which the change does not establish').",
    "resolution": "REFUTED against the bytes: zcode_jcm_mark.ps1 v2 (owner order 2026-10-20, after the W3 grep drift) explicitly filters - '$tail = ($skill -split ':')[-1]; if ($tail -ne \"jcodemunch\") { exit 0 }' - ONLY Skill(jcodemunch) writes the marker; every other skill exits 0 without marking, and bare MCP calls are a documented non-release. The script header documents exactly this design. No change made; the recurring WARNING is a stale conditional, verified-stale per G35.",
    "refs": ["jcodemunch-mcp .adversary/audit_findings.jsonl line 2 (20261020-213345)", "Nexusmill tools/zcode_jcm_mark.ps1 v2 header + filter lines"]
+  },
+  {
+   "id": "EV-542",
+   "date": "2026-11-16",
+   "commit": "fleet 3e99866 (CLEAR first round, notarized)",
+   "repo": "fleet/fleet/personas/node.py (the builder's terminal turn)",
+   "layer": "fleet in-run reviewer (run 70f13b27fb) + the gate station's fail-closed 'no patch diff' - REAL catch, the run closed without a commit",
+   "severity": "HIGH",
+   "finding": "FLEET-PATCH-AS-PROSE: the builder edited vote.py correctly (edit_file twice), then emitted the diff as *** Begin Patch PROSE instead of calling submit_patch - the third prose-emission variant (XML -> prompt fix, JSON -> salvage 23a7d6d). The gate had no bytes and failed closed; remediation synthesised from scratch and died on provider error 1/3; the run closed at 15 handoffs with no commit. The prompt forbids the format in three separate places.",
+   "resolution": "CONFIRMED (live-run trail + handoff 3.3/4.1) and fixed at the HARNESS level (owner go 2026-11-16 '1 yes'): _salvage_patch_prose converts the line-anchored block (*** / --- Begin Patch, fenced/bare unified diff) into the real submit_patch call - byte-identical diff (CRLF preserved), task_id from the dispatch ask validated against the plan, fail-closed narrowness (builder-only, files required, one unambiguous task). 13 RED-first rows (6 positive RED measured), node tests 28/28 incl. the real-ToolNode integration, battery 831/0. End-to-end proof: the next live run.",
+   "note": "LAW (third confirmation): a rule the model can ignore is not enforcement - write_file REFUSED, grep REFUSED, and now the patch is CONVERTED, never asked for again."
+  },
+  {
+   "id": "EV-543",
+   "date": "2026-11-16",
+   "commit": "fleet 95688ab (round 3 CLEAR; round 1 = gate_20261116-044930)",
+   "repo": "fleet/fleet/tools/jcm.py (ban_regex path)",
+   "layer": "commit gate (tier 2 haiku-5.5) - REAL catch, refused the commit",
+   "severity": "MEDIUM",
+   "finding": "The new behavior-shaped ban_regex loop matched the RAW command while the token loop matched the normalized one - c\"\"at / ca^t / py\"\"thon -c quote/caret obfuscation evaded the regex path exactly as it once evaded the token path (the same defect class the tranche was fixing).",
+   "resolution": "CONFIRMED and fixed: the regex loop matches norm (quotes/carets/backticks stripped, lowercased). 3 verdict-named rows RED measured -> GREEN."
+  },
+  {
+   "id": "EV-544",
+   "date": "2026-11-16",
+   "commit": "fleet 95688ab (round 3 CLEAR; round 2 = gate_20261116-045426 f1)",
+   "repo": "fleet/fleet/jcm_tools.json (ban_regex interpreter shape)",
+   "layer": "commit gate (tier 2 haiku-5.5) - REAL catch, refused the commit",
+   "severity": "MEDIUM",
+   "finding": "The interpreter pattern required literal 'python' + adjacent -c/-e: the Windows py launcher (py -c), python3 -c, and mid-flags (python -u -c) all evaded it - the audited spend-leak behavior remained reachable.",
+   "resolution": "CONFIRMED and fixed: shapes accept py/python<digits>/.exe with intermediate flags ((-\\S+\\s+)* before -(c|e)); node/perl/ruby -e and powershell -Command likewise. 3 evasion rows RED measured -> GREEN; python -m pytest / -m pip still pass."
+  },
+  {
+   "id": "EV-545",
+   "date": "2026-11-16",
+   "commit": "fleet 95688ab (round 3 CLEAR; round 2 = gate_20261116-045426 f2)",
+   "repo": "fleet/fleet/jcm_tools.json (ban_regex shell-read shape)",
+   "layer": "commit gate (tier 2 haiku-5.5) - REAL catch, refused the commit",
+   "severity": "LOW",
+   "finding": "The shell-read pattern matched cat/head/tail/less/more/type anywhere in the command: git commit -m \"fix: less noise in logs\" or -m \"type hints\" was refused - legitimate commits containing English words cost the seat a retry.",
+   "resolution": "CONFIRMED and fixed: the shape is anchored to command heads (segment start or after | ; &, optional path prefix), so argument words pass while cat f / | head -5 / /usr/bin/cat remain banned. 2 false-positive rows RED measured -> GREEN."
   }
  ]
 }
