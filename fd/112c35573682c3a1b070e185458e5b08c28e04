@@ -1,0 +1,34 @@
+{
+ "type": "CLEAR",
+ "commit": "fd112c35573682c3a1b070e185458e5b08c28e04",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261116-050637",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "39478438dbcb5ab572767c3b457d8264561a45d3b7db16a75f86d5f55b027baf",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261116-050633",
+   "artifact": ".adversary\\reviews\\gate_20261116-050633.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261116-050633.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 14549, 'completion_tokens': 3265, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: zcode\r\n\r\nThe staged change is documentation only: new EV-542..EV-545 rows in `docs/GATE_EVIDENCE_DOCKET.md`, mirrored as JSON objects in `docs/gate_evidence.json`. I found no defect I can ground in the visible bytes.\r\n\r\nThe severities match between the two files for each new row (EV-542 HIGH, EV-543 MEDIUM, EV-544 MEDIUM, EV-545 LOW). The JSON additions follow the preceding EV-541 object, which closes with `},` and the new objects follow in sequence. The window shows no duplicate ids for the new rows. The commit hashes, battery counts, and run ids are unverifiable from this window, so I raise nothing on them.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261116-015406.md",
+  "outcomes": {
+   "fixed": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261116-050633.md": {
+   "embedded": "36fbcf35130600e20229a5214dec49ee81b2b8f532a64465ac714a089f663b26",
+   "disk": "36fbcf35130600e20229a5214dec49ee81b2b8f532a64465ac714a089f663b26"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "fece9518aefa1ef23d9b36c1bb9c6540d8a709039efd42c14434552ecac93a99"
+}
