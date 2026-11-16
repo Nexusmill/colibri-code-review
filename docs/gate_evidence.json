@@ -8183,6 +8183,28 @@
    "finding": "shlex.split in POSIX mode strips backslashes, so the tester's documented Windows battery path '.venv\\Scripts\\python.exe -m pytest tests -q' collapsed to '.venvScriptspython.exe' -> FileNotFoundError or the wrong binary. The non-shell fix broke the platform the fleet targets.",
    "resolution": "CONFIRMED and fixed: shlex.split(command, posix=False) preserves Windows backslashes (surrounding quotes stripped from tokens); _test_runner_argv validates argv[0] basename. RED row test_test_runner_argv_preserves_windows_interpreter_path -> GREEN; battery 916/0.",
    "refs": ["fleet .adversary/reviews/gate_20261116-103706.md"]
+  },
+  {
+   "id": "EV-551",
+   "date": "2026-11-16",
+   "commit": "fleet 6add0a2 (round 1 = gate_20261116-150213 gemini + gate_20261116-150229 haiku)",
+   "repo": "fleet/fleet/config.py + fleet/ledger.py (cost_anomaly knobs)",
+   "layer": "commit gate (tier 2 gemini-25-flash + haiku-5.5) - REAL catch, refused the commit",
+   "severity": "MEDIUM",
+   "finding": "The new cost-anomaly auto-kill knobs had no __post_init__ validation. FLEET_COST_ANOMALY_RATE_WINDOW_S=0 parses fine then ZeroDivisionError at rate=recent/(rate_window_s/60); window=0 + min_samples=0 gives an empty baseline then sum([])/0. With cost_anomaly_enabled defaulting True, every persona node would CRASH (not a clean refusal) before any paid call.",
+   "resolution": "CONFIRMED (both reviewers) and fixed: __post_init__ validates sigma>0, min_samples/window positive integers, rate_ceiling/rate_window_s positive finite (like the consult bounds). 6 RED parametrized rows test_cost_anomaly_knobs_must_be_valid -> GREEN; battery 936/0; CLEAR + notarized 6add0a2.",
+   "refs": ["fleet .adversary/reviews/gate_20261116-150213.md", "fleet .adversary/reviews/gate_20261116-150229.md"]
+  },
+  {
+   "id": "EV-552",
+   "date": "2026-11-16",
+   "commit": "fleet 6add0a2 (round 1 = gate_20261116-150229 haiku)",
+   "repo": "fleet/fleet/personas/node.py + fleet/ledger.py (auto-kill scope + baseline)",
+   "layer": "commit gate (tier 2 haiku-5.5) - REAL catch, refused the commit",
+   "severity": "MEDIUM",
+   "finding": "The auto-kill called Ledger.halt(), which is GLOBAL (NS_CONTROL 'halt', not run-scoped): one run's ordinary spend would halt EVERY run + the daily spend path until manual resume. And the per-call z-score baseline mixed seats (cheap skeptic $0.0005 with reviewer $0.0166), so the std floor let a normal reviewer call trip - a false positive on normal spend, reachable with the enabled-by-default knob.",
+   "resolution": "CONFIRMED and fixed: the auto-kill now closes ONLY the offending run via the pre-call _stop/force_close path (no global halt() call); the z-score baseline is persona-scoped (cost_anomaly(persona=...)) so a seat is judged against its own calls; default rate ceiling raised 0.10->0.20 $/min (conservative). RED rows test_cost_anomaly_zscore_baseline_is_per_seat + the node test asserts force_close AND not led.halted() -> GREEN.",
+   "refs": ["fleet .adversary/reviews/gate_20261116-150229.md"]
   }
  ]
 }
