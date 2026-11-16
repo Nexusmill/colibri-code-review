@@ -8150,6 +8150,39 @@
    "severity": "MEDIUM",
    "finding": "The unified-diff validation is too permissive: 'diff --git ' alone passes (or-condition), so 'diff --git a/f.py b/f.py\\nThis is not a diff.' is recorded - no ---/+++/@@ markers - contradicting the manifest's claimed structure requirement; git apply would fail at the gate (the wasted-round loop the change fixes).",
    "resolution": "CONFIRMED real (the cleared-unedited adjudication is model variance, not a refutation). Fix QUEUED behind the running consultation build (committing to the fleet repo mid-run would race the builder's edits): require a hunk (@@) AND (diff --git OR the ---/+++ pair). RED row + fix + gate round to follow; this row tracks the obligation."
+  },
+  {
+   "id": "EV-548",
+   "date": "2026-11-16",
+   "commit": "fleet d22b3e8 (round 1 = gate_20261116-102617; final CLEAR round 3)",
+   "repo": "fleet/fleet/tools/local.py (run_tests / _run_in_target)",
+   "layer": "commit gate (tier 2 haiku-5.5) - REAL catch, refused the commit",
+   "severity": "MEDIUM",
+   "finding": "The structural jcm enforcement gave the tester run_tests but removed write_file; run_tests was still arbitrary shell (shell=True), so 'echo \"print(open('config.py').read())\" | python -' read target code over stdin with NO file written, past the static grep ban (which admits it cannot see dynamically constructed commands). The read-only tester could read code without jcodemunch - breaking the change's own invariant. Same bypass class the owner flagged for write_file, one layer deeper.",
+   "resolution": "CONFIRMED (RED: the stdin command executed, returncode 0, not refused). Fixed: run_tests restricted to a pure pytest invocation executed without a shell; superseded by the structural argv anchor after round 2 (EV-549/550). Final _test_runner_argv + shell=False; battery 916/0; CLEAR + notarized d22b3e8.",
+   "refs": ["fleet .adversary/reviews/gate_20261116-102617.md", "fleet docs/STRUCTURAL_JCM_ENFORCEMENT.md"]
+  },
+  {
+   "id": "EV-549",
+   "date": "2026-11-16",
+   "commit": "fleet d22b3e8 (round 2 = gate_20261116-103706 f1)",
+   "repo": "fleet/fleet/tools/local.py (_test_runner_argv allowlist)",
+   "layer": "commit gate (tier 2 haiku-5.5) - REAL catch, refused the commit",
+   "severity": "HIGH",
+   "finding": "The first run_tests fix used an UNANCHORED '\\bpytest\\b' allowlist, so 'git log -p -- config.py pytest' matched (pytest as a trailing arg) and ran git log -p, dumping the full patch history of config.py = target code bytes. git log is not caught by grep_ban_hit. The tester still read code without jcodemunch.",
+   "resolution": "CONFIRMED (RED: git log executed, returncode 128 in the probe repo). Fixed: _test_runner_argv anchors to the LEADING runner (argv[0] a python interpreter + '-m pytest', or a pytest binary) after a Windows-safe shlex.split(posix=False), and refuses shell metacharacters outright. The unanchored config test_runner_patterns was removed (pytest is a structural invariant, G50c). RED rows test_run_tests_refuses_git_log_smuggled_pytest + test_test_runner_argv_anchors_to_the_leading_runner -> GREEN.",
+   "refs": ["fleet .adversary/reviews/gate_20261116-103706.md", "fleet docs/STRUCTURAL_JCM_ENFORCEMENT.md"]
+  },
+  {
+   "id": "EV-550",
+   "date": "2026-11-16",
+   "commit": "fleet d22b3e8 (round 2 = gate_20261116-103706 f2)",
+   "repo": "fleet/fleet/tools/local.py (_run_in_target non-shell split)",
+   "layer": "commit gate (tier 2 haiku-5.5) - REAL catch, refused the commit",
+   "severity": "MEDIUM",
+   "finding": "shlex.split in POSIX mode strips backslashes, so the tester's documented Windows battery path '.venv\\Scripts\\python.exe -m pytest tests -q' collapsed to '.venvScriptspython.exe' -> FileNotFoundError or the wrong binary. The non-shell fix broke the platform the fleet targets.",
+   "resolution": "CONFIRMED and fixed: shlex.split(command, posix=False) preserves Windows backslashes (surrounding quotes stripped from tokens); _test_runner_argv validates argv[0] basename. RED row test_test_runner_argv_preserves_windows_interpreter_path -> GREEN; battery 916/0.",
+   "refs": ["fleet .adversary/reviews/gate_20261116-103706.md"]
   }
  ]
 }
