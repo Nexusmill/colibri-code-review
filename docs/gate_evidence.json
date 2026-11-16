@@ -8058,7 +8058,10 @@
    "severity": "MEDIUM",
    "finding": "_verify_chain_mac stamp-gate fail-open: 'if key is None or not note_stamp or not local_stamp or note_stamp != local_stamp: return None' - with a local note_hmac.key present and a note carrying a garbage mac but OMITTING mac_key_created, note_stamp is empty and the function returns before the MAC is ever computed; a forged CLEAR note passes the chain check.",
    "resolution": "NOT remediated in this session: the file is another lane's uncommitted arming residue. The jcodemunch-mcp local _git_do.py carries the KNOWN add -A defect (master-side backlog, residual WARN) and staged all 15 dirty files into the review; the gate correctly BLOCKed the contaminated set. The tranche's own 4 files were committed through the scoped NM engine (tools/git_do_only.py --repo) as 4e5b579, CLEAR + notarized; the foreign staged entries were left untouched per the owner's never-unstage order. OWNER NOTIFIED - the arming lane owns the fix (fail closed when a mac is present and the stamp is missing).",
-   "refs": ["jcodemunch-mcp .adversary/reviews/gate_20261116-004118.md", "jcodemunch-mcp docs/AGENT_STATE.md master-side backlog: _git_do add -A failure"]
+   "refs": [
+    "jcodemunch-mcp .adversary/reviews/gate_20261116-004118.md",
+    "jcodemunch-mcp docs/AGENT_STATE.md master-side backlog: _git_do add -A failure"
+   ]
   },
   {
    "id": "EV-540",
@@ -8069,7 +8072,9 @@
    "severity": "MEDIUM",
    "finding": "The relative-target exemption was removed: the deleted lines '$sawRelative = $true' and 'if ($sawTarget -and $allOutside -and -not ($cdRepo -and $sawRelative)) { exit 0 }' guarded the relative-after-cd case. Without them, 'cd C:/Users/User/source/repos/x && rg TODO ./' from an outside cwd resolves ./ against the hook's outside cwd, $allOutside stays true, and the command exits 0 (allow) - reopening a guarded bypass of the jcodemunch-first rule.",
    "resolution": "NOT remediated in this session: same foreign-residue disposition as EV-539 (the contaminated staged set came from the local _git_do add -A defect; the scoped commit isolated the tranche). OWNER NOTIFIED - the arming lane owns the fix (restore the relative-after-cd guard or state the removal's reason).",
-   "refs": ["jcodemunch-mcp .adversary/reviews/gate_20261116-004118.md"]
+   "refs": [
+    "jcodemunch-mcp .adversary/reviews/gate_20261116-004118.md"
+   ]
   },
   {
    "id": "EV-541",
@@ -8080,7 +8085,10 @@
    "severity": "LOW as filed - REFUTED (the finding's condition is false)",
    "finding": "The PostToolUse matcher 'Skill|mcp__(plugin_jcodemunch_jcodemunch|jcodemunch)__.*' fires zcode_jcm_mark.ps1 on EVERY Skill invocation; IF the script records 'jcodemunch consulted' without inspecting the skill name, an unrelated skill releases the G6 Read/Bash-search guard. The audit itself flagged the conditionality ('conditional on the script's filtering behavior, which the change does not establish').",
    "resolution": "REFUTED against the bytes: zcode_jcm_mark.ps1 v2 (owner order 2026-10-20, after the W3 grep drift) explicitly filters - '$tail = ($skill -split ':')[-1]; if ($tail -ne \"jcodemunch\") { exit 0 }' - ONLY Skill(jcodemunch) writes the marker; every other skill exits 0 without marking, and bare MCP calls are a documented non-release. The script header documents exactly this design. No change made; the recurring WARNING is a stale conditional, verified-stale per G35.",
-   "refs": ["jcodemunch-mcp .adversary/audit_findings.jsonl line 2 (20261020-213345)", "Nexusmill tools/zcode_jcm_mark.ps1 v2 header + filter lines"]
+   "refs": [
+    "jcodemunch-mcp .adversary/audit_findings.jsonl line 2 (20261020-213345)",
+    "Nexusmill tools/zcode_jcm_mark.ps1 v2 header + filter lines"
+   ]
   },
   {
    "id": "EV-542",
@@ -8122,6 +8130,26 @@
    "severity": "LOW",
    "finding": "The shell-read pattern matched cat/head/tail/less/more/type anywhere in the command: git commit -m \"fix: less noise in logs\" or -m \"type hints\" was refused - legitimate commits containing English words cost the seat a retry.",
    "resolution": "CONFIRMED and fixed: the shape is anchored to command heads (segment start or after | ; &, optional path prefix), so argument words pass while cat f / | head -5 / /usr/bin/cat remain banned. 2 false-positive rows RED measured -> GREEN."
+  },
+  {
+   "id": "EV-546",
+   "date": "2026-11-16",
+   "commit": "fleet e0b7ead (round 2 CLEAR; round 1 = gate_20261116-062236)",
+   "repo": "fleet/fleet/personas/node.py (_salvage_patch_prose worktree branch)",
+   "layer": "commit gate (tier 2 haiku-5.5) - REAL catch, refused the commit",
+   "severity": "MEDIUM",
+   "finding": "The worktree-generated salvage diff used git diff HEAD, which omits UNTRACKED new files: a Begin Patch block with an Add File section would produce a structurally valid but INCOMPLETE patch (files_changed still names the new file), and the gate could CLEAR a change that omits it. The migrated fixture had dropped the Add File shape, so no test covered it.",
+   "resolution": "CONFIRMED and fixed: intent-to-add (git add -N) for existing named files before diffing - ita entries carry no content and the scoped driver builds its own index, so they cannot ride a commit. New row proves the Add File shape rides the diff (new file mode present) and git apply --check passes on a fresh HEAD worktree."
+  },
+  {
+   "id": "EV-547",
+   "date": "2026-11-16",
+   "commit": "fleet e0b7ead (tier-1 finding; adjudicated cleared-unedited at round 2 - fix QUEUED)",
+   "repo": "fleet/fleet/tools/engineering.py (submit_patch validation)",
+   "layer": "commit gate (tier 1 gemini-25-flash) - REAL catch; tier 2 cleared without it (model variance)",
+   "severity": "MEDIUM",
+   "finding": "The unified-diff validation is too permissive: 'diff --git ' alone passes (or-condition), so 'diff --git a/f.py b/f.py\\nThis is not a diff.' is recorded - no ---/+++/@@ markers - contradicting the manifest's claimed structure requirement; git apply would fail at the gate (the wasted-round loop the change fixes).",
+   "resolution": "CONFIRMED real (the cleared-unedited adjudication is model variance, not a refutation). Fix QUEUED behind the running consultation build (committing to the fleet repo mid-run would race the builder's edits): require a hunk (@@) AND (diff --git OR the ---/+++ pair). RED row + fix + gate round to follow; this row tracks the obligation."
   }
  ]
 }
