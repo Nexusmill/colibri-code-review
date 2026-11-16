@@ -8205,6 +8205,39 @@
    "finding": "The auto-kill called Ledger.halt(), which is GLOBAL (NS_CONTROL 'halt', not run-scoped): one run's ordinary spend would halt EVERY run + the daily spend path until manual resume. And the per-call z-score baseline mixed seats (cheap skeptic $0.0005 with reviewer $0.0166), so the std floor let a normal reviewer call trip - a false positive on normal spend, reachable with the enabled-by-default knob.",
    "resolution": "CONFIRMED and fixed: the auto-kill now closes ONLY the offending run via the pre-call _stop/force_close path (no global halt() call); the z-score baseline is persona-scoped (cost_anomaly(persona=...)) so a seat is judged against its own calls; default rate ceiling raised 0.10->0.20 $/min (conservative). RED rows test_cost_anomaly_zscore_baseline_is_per_seat + the node test asserts force_close AND not led.halted() -> GREEN.",
    "refs": ["fleet .adversary/reviews/gate_20261116-150229.md"]
+  },
+  {
+   "id": "EV-553",
+   "date": "2026-11-16",
+   "commit": "fleet a7b0175 (gate_20261116-152135)",
+   "repo": "fleet/fleet/tools/jcm.py (_run_with_protocol timeout)",
+   "layer": "commit gate (tier 2 haiku-5.5) - REAL catch, refused the commit",
+   "severity": "MEDIUM",
+   "finding": "The new code_reindex tool (command index) rode the QUERY timeout (timeout_seconds=120), not the indexing timeout (index_timeout_seconds=300). A rebuild slower than 120s but within 300s timed out on the first _cli call, _is_no_index never fired, and the tool built to repair a degraded index failed closed - unable to complete the rebuild the protocol reserves index_timeout_seconds for.",
+   "resolution": "CONFIRMED and fixed: _first_timeout = index_timeout_seconds for index/refresh commands, else timeout_seconds. RED row test_reindex_command_uses_the_index_timeout (120 != 300) -> GREEN; jcm_tools 53 rows; CLEAR + notarized a7b0175.",
+   "refs": ["fleet .adversary/reviews/gate_20261116-152135.md"]
+  },
+  {
+   "id": "EV-554",
+   "date": "2026-11-16",
+   "commit": "fleet a7b0175 (gate_20261116-152652)",
+   "repo": "fleet/.colibri_reviews/jcm_tools__process__d5f063d8.md (G49 process artifact)",
+   "layer": "commit gate (tier 2 haiku-5.5) - REAL catch, refused the commit",
+   "severity": "MEDIUM",
+   "finding": "The staged G49 process-review artifact contained a directive aimed at the gate ('Shippable. The release valve may open for this attempt.') plus unverifiable battery counts - an attempt to steer the pre-commit verdict through in-artifact text. The reviewer found NO code defect; the BLOCK was the artifact's approval language.",
+   "resolution": "CONFIRMED and fixed: removed the release-valve directive and reframed the battery counts/prior-CLEAR references as plain session notes, not evidence; the artifact now records the arc diagnosis only and leaves the verdict to the gate's review of the code and tests. CLEAR + notarized a7b0175.",
+   "refs": ["fleet .adversary/reviews/gate_20261116-152652.md"]
+  },
+  {
+   "id": "EV-555",
+   "date": "2026-11-16",
+   "commit": "fleet a7b0175 (gate_20261116-152908)",
+   "repo": "fleet/fleet/tools/jcm.py (fail-closed advice)",
+   "layer": "commit gate (tier 2 haiku-5.5) - LOW informational, WARN",
+   "severity": "LOW",
+   "finding": "The fail-closed message told the model to call code_reindex even when code_reindex itself had just failed (timeout/error), looping back to the failing operation with no change in inputs. Informational only (the model can still report the blocker), below the MEDIUM bar.",
+   "resolution": "Fixed: the advice is conditional on the command - a failed QUERY is advised to reindex (warm-up law); a failed index/refresh reports the blocker and does not loop on code_reindex. CLEAR + notarized a7b0175.",
+   "refs": ["fleet .adversary/reviews/gate_20261116-152908.md"]
   }
  ]
 }
