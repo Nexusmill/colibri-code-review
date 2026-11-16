@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "25ef195613ffa939a366dbf2bfd164400c709b22",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261116-153352",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "46fe355bbebb45083e05261970f3bf7c47d64d58199b16bed4e11860a8a6f88d",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261116-153349",
+   "artifact": ".adversary\\reviews\\gate_20261116-153349.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261116-153349.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 7735, 'completion_tokens': 1017, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (cache) | caller: zcode\r\n\r\nThe staged change appends EV-553 to EV-555 to `docs/gate_evidence.json`. I checked the JSON structure at the seam. EV-552's closing `\"refs\": [\"fleet .adversary/reviews/gate_20261116-150229.md\"]` has no trailing comma, and the added `+  },` line closes it before EV-553 opens. The new EV-555 closes with `   }` followed by the original `  ]` and `}`, so the document remains valid JSON. The indentation of the added closing brace differs from its neighbours, but that is cosmetic.\r\n\r\nI found no defect in the change. The entries are data in a documentation log with no code or callers affected. The commit hashes and \"notarized\" claims cannot be checked against the bytes provided, so I have not treated them as findings.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261116-153349.md": {
+   "embedded": "4ac81027059bf79cdaf2f3eca6c62bc657c6b663cd931e872cc92a73e2820971",
+   "disk": "4ac81027059bf79cdaf2f3eca6c62bc657c6b663cd931e872cc92a73e2820971"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "4b28628f3f81958dba5d92d4071b22a5085220dee799179782596829eb8f8b85"
+}
