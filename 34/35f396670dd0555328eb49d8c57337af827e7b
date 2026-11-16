@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "3435f396670dd0555328eb49d8c57337af827e7b",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261116-012119",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "72fcb89563b260d4ec5dd85af1c82d61d2ee885e7c786dbbfe942df697854267",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261116-012115",
+   "artifact": ".adversary\\reviews\\gate_20261116-012115.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261116-012115.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 16952, 'completion_tokens': 2888, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: zcode\r\n\r\nNo defects found in the staged change. VERDICT: CLEAR\r\n\r\nI checked the appended docket rows (EV-536 to EV-541) against the JSON rows for the same IDs. The IDs, commit references, severities, and dispositions (fixed, unremediated, refuted) agree between the two files. In `docs/gate_evidence.json`, the `\"commit\"` line for EV-535 has no trailing comma, but the new `},` closes that object and the new objects are separated correctly, so the array remains valid JSON. I did not find a duplicate-ID or truncation problem within the visible bytes.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261116-012115.md": {
+   "embedded": "33fc6378b154edbc2feabd27cb8ca3911b281674594473e6ae21e0349939aabf",
+   "disk": "33fc6378b154edbc2feabd27cb8ca3911b281674594473e6ae21e0349939aabf"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "5d7faf9a87d66a2f770fbc6b768fc73ff653a84d82eb70a02783ae05cf3eade8"
+}
