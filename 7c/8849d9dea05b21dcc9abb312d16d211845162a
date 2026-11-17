@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "7c8849d9dea05b21dcc9abb312d16d211845162a",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261117-123340",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "da424b56238f47b3170b546a055cb85ad83ee948f373545cac1c18f3a1732e6e",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261117-123337",
+   "artifact": ".adversary\\reviews\\gate_20261117-123337.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261117-123337.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 8700, 'completion_tokens': 979, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (cache) | caller: zcode\r\n\r\nThe staged change appends two evidence records, EV-560 and EV-561, to the `records` array in `docs/gate_evidence.json`. I checked the JSON structure against the diff. The added `+  },` closes EV-559, EV-560 is a complete object followed by a comma, and EV-561 ends with the original `   }` and then `  ]` and `}`. The array stays well-formed, and the pre-existing missing trailing newline is unchanged.\r\n\r\nI found no defect in the change. The new records' claims about tests, batteries, and commit hashes cannot be checked from the provided bytes, and I am not reporting them as defects. The file is evidence data, and nothing in the diff calls into code.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261117-123337.md": {
+   "embedded": "e746c39022383e2ec44441e0f0efe9bb7afa39530edc9b09d4a5f758c767f854",
+   "disk": "e746c39022383e2ec44441e0f0efe9bb7afa39530edc9b09d4a5f758c767f854"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "1328c049625dd094246b88e1903f739cea91ef6ea76f2ba23df5df10558a69b4"
+}
