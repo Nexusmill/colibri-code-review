@@ -8328,6 +8328,32 @@
    "dispute_outcome": "Accepted as a real catch. The reviewer verified the other candidates clean (manifest JSON valid, schema fullmatch-guarded at all five boundaries, bootstrap fail-soft before app.invoke, gen-id hook swallows SystemExit/Exception and leaves KeyboardInterrupt uncaught).",
    "resolution": "_render_key made fail-soft (falls back to the known-good default join key + warns once on KeyError/ValueError/IndexError) AND validate_attribution_templates() added, called at cmd_run startup before the paid slot so a bad template fails fast with a clear config error naming the variable. 8 regression tests (test_attribution_templates.py) pin valid/unknown-placeholder/stray-brace render + startup validation accept/reject + chat-with-bad-template-no-crash. Re-commit fleet ccf7502 CLEAR + notarized; adjudication {'fixed': 2}; full battery 1061 passed / 0 failed.",
    "artifact": "fleet .adversary/reviews/gate_20261117-100809.md"
+  },
+  {
+   "id": "EV-560",
+   "date": "2026-11-17",
+   "commit": "fleet c59bdac (gate_20261117-120703.md + gate_20261117-121016.md)",
+   "repo": "fleet/fleet/watcher/ladder.py + fleet/personas/node.py",
+   "layer": "commit gate (tier 2) - 2 BLOCK rounds on the P3 supervisor integration tranche",
+   "caught": "Round 1 (120703): the watcher kill_run kept a job-slot row['pid'] fallback when child_pid was absent. row['pid'] is the supervising PAGE, not the paying child (jobslot.claim_job stores the page in pid, the spender in child_pid), so the fallback could terminate the supervising page on a row with no child_pid - a G12 wrong-target kill. Round 2 (121016): the node pause comment/G35 row claimed durable interrupt-resume that was not implemented (pause uses force_close; nothing clears the persisted force_close/plan_status flags on resume).",
+   "severity": "HIGH",
+   "author_disputed": false,
+   "dispute_outcome": "Accepted. The kill-PID fallback was a real wrong-target hazard; the resume claim was an unsupported overclaim.",
+   "resolution": "Removed the pid fallback entirely - kill targets ONLY a positive live child_pid from this store's job-slot job row; an unrecorded spender is NOT a G12 kill fact so no PID is terminated, the global Ledger.halt remains the fail-safe containment. Unsupported durable-resume claims removed from the node comment + G35 row; control-row reversibility pinned by test; durable interrupt-resume disclosed as a follow-up. 4 ladder assertions re-pinned to child_pid. Re-commit c59bdac CLEAR + notarized; battery 1201 passed.",
+   "artifact": "fleet .adversary/reviews/gate_20261117-120703.md + gate_20261117-121016.md"
+  },
+  {
+   "id": "EV-561",
+   "date": "2026-11-17",
+   "commit": "fleet 50ef3b6 (P3 Task 9 semantic layer gate episode)",
+   "repo": "fleet/fleet/watcher/semantic.py",
+   "layer": "commit gate (tier 2) - BLOCK with 3 anchored findings on the P3 semantic layer",
+   "caught": "(1) MEDIUM: _knob read environment BEFORE config while the docstring promised config-first (G47/G50 resolution order violated). (2) MEDIUM: _digest_cites never emitted leaves for scalars inside lists, so a valid 'fact_ids: repetition' cite was dropped and a genuine escalation fail-closed to error (the anchored-evidence allowlist missed list members). (3) LOW: bare values were allowlisted as cites, weakening the anchoring guarantee (a cite must name a digest field).",
+   "severity": "MEDIUM",
+   "author_disputed": false,
+   "dispute_outcome": "Accepted - all three real, fixed in code with verdict-named regression tests (no rebuttals/override).",
+   "resolution": "(1) getattr(cfg,...) first then env then bootstrap; test_explicit_config_precedes_environment_for_runtime_knobs. (2) walk list members with the parent key; test_list_valued_digest_field_is_a_valid_verbatim_cite. (3) removed bare-value admission; test_bare_value_without_a_field_name_is_not_a_valid_cite. Retry CLEAR + notarized; focused 17 passed; full battery 1218 passed. No live paid call (mocked).",
+   "artifact": "fleet-supervisor .adversary/reviews (P3 Task 9 gate episode); report task-9-report.md"
   }
  ]
 }
