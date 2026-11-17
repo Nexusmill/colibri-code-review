@@ -8160,7 +8160,10 @@
    "severity": "MEDIUM",
    "finding": "The structural jcm enforcement gave the tester run_tests but removed write_file; run_tests was still arbitrary shell (shell=True), so 'echo \"print(open('config.py').read())\" | python -' read target code over stdin with NO file written, past the static grep ban (which admits it cannot see dynamically constructed commands). The read-only tester could read code without jcodemunch - breaking the change's own invariant. Same bypass class the owner flagged for write_file, one layer deeper.",
    "resolution": "CONFIRMED (RED: the stdin command executed, returncode 0, not refused). Fixed: run_tests restricted to a pure pytest invocation executed without a shell; superseded by the structural argv anchor after round 2 (EV-549/550). Final _test_runner_argv + shell=False; battery 916/0; CLEAR + notarized d22b3e8.",
-   "refs": ["fleet .adversary/reviews/gate_20261116-102617.md", "fleet docs/STRUCTURAL_JCM_ENFORCEMENT.md"]
+   "refs": [
+    "fleet .adversary/reviews/gate_20261116-102617.md",
+    "fleet docs/STRUCTURAL_JCM_ENFORCEMENT.md"
+   ]
   },
   {
    "id": "EV-549",
@@ -8171,7 +8174,10 @@
    "severity": "HIGH",
    "finding": "The first run_tests fix used an UNANCHORED '\\bpytest\\b' allowlist, so 'git log -p -- config.py pytest' matched (pytest as a trailing arg) and ran git log -p, dumping the full patch history of config.py = target code bytes. git log is not caught by grep_ban_hit. The tester still read code without jcodemunch.",
    "resolution": "CONFIRMED (RED: git log executed, returncode 128 in the probe repo). Fixed: _test_runner_argv anchors to the LEADING runner (argv[0] a python interpreter + '-m pytest', or a pytest binary) after a Windows-safe shlex.split(posix=False), and refuses shell metacharacters outright. The unanchored config test_runner_patterns was removed (pytest is a structural invariant, G50c). RED rows test_run_tests_refuses_git_log_smuggled_pytest + test_test_runner_argv_anchors_to_the_leading_runner -> GREEN.",
-   "refs": ["fleet .adversary/reviews/gate_20261116-103706.md", "fleet docs/STRUCTURAL_JCM_ENFORCEMENT.md"]
+   "refs": [
+    "fleet .adversary/reviews/gate_20261116-103706.md",
+    "fleet docs/STRUCTURAL_JCM_ENFORCEMENT.md"
+   ]
   },
   {
    "id": "EV-550",
@@ -8182,7 +8188,9 @@
    "severity": "MEDIUM",
    "finding": "shlex.split in POSIX mode strips backslashes, so the tester's documented Windows battery path '.venv\\Scripts\\python.exe -m pytest tests -q' collapsed to '.venvScriptspython.exe' -> FileNotFoundError or the wrong binary. The non-shell fix broke the platform the fleet targets.",
    "resolution": "CONFIRMED and fixed: shlex.split(command, posix=False) preserves Windows backslashes (surrounding quotes stripped from tokens); _test_runner_argv validates argv[0] basename. RED row test_test_runner_argv_preserves_windows_interpreter_path -> GREEN; battery 916/0.",
-   "refs": ["fleet .adversary/reviews/gate_20261116-103706.md"]
+   "refs": [
+    "fleet .adversary/reviews/gate_20261116-103706.md"
+   ]
   },
   {
    "id": "EV-551",
@@ -8193,7 +8201,10 @@
    "severity": "MEDIUM",
    "finding": "The new cost-anomaly auto-kill knobs had no __post_init__ validation. FLEET_COST_ANOMALY_RATE_WINDOW_S=0 parses fine then ZeroDivisionError at rate=recent/(rate_window_s/60); window=0 + min_samples=0 gives an empty baseline then sum([])/0. With cost_anomaly_enabled defaulting True, every persona node would CRASH (not a clean refusal) before any paid call.",
    "resolution": "CONFIRMED (both reviewers) and fixed: __post_init__ validates sigma>0, min_samples/window positive integers, rate_ceiling/rate_window_s positive finite (like the consult bounds). 6 RED parametrized rows test_cost_anomaly_knobs_must_be_valid -> GREEN; battery 936/0; CLEAR + notarized 6add0a2.",
-   "refs": ["fleet .adversary/reviews/gate_20261116-150213.md", "fleet .adversary/reviews/gate_20261116-150229.md"]
+   "refs": [
+    "fleet .adversary/reviews/gate_20261116-150213.md",
+    "fleet .adversary/reviews/gate_20261116-150229.md"
+   ]
   },
   {
    "id": "EV-552",
@@ -8204,7 +8215,9 @@
    "severity": "MEDIUM",
    "finding": "The auto-kill called Ledger.halt(), which is GLOBAL (NS_CONTROL 'halt', not run-scoped): one run's ordinary spend would halt EVERY run + the daily spend path until manual resume. And the per-call z-score baseline mixed seats (cheap skeptic $0.0005 with reviewer $0.0166), so the std floor let a normal reviewer call trip - a false positive on normal spend, reachable with the enabled-by-default knob.",
    "resolution": "CONFIRMED and fixed: the auto-kill now closes ONLY the offending run via the pre-call _stop/force_close path (no global halt() call); the z-score baseline is persona-scoped (cost_anomaly(persona=...)) so a seat is judged against its own calls; default rate ceiling raised 0.10->0.20 $/min (conservative). RED rows test_cost_anomaly_zscore_baseline_is_per_seat + the node test asserts force_close AND not led.halted() -> GREEN.",
-   "refs": ["fleet .adversary/reviews/gate_20261116-150229.md"]
+   "refs": [
+    "fleet .adversary/reviews/gate_20261116-150229.md"
+   ]
   },
   {
    "id": "EV-553",
@@ -8215,7 +8228,9 @@
    "severity": "MEDIUM",
    "finding": "The new code_reindex tool (command index) rode the QUERY timeout (timeout_seconds=120), not the indexing timeout (index_timeout_seconds=300). A rebuild slower than 120s but within 300s timed out on the first _cli call, _is_no_index never fired, and the tool built to repair a degraded index failed closed - unable to complete the rebuild the protocol reserves index_timeout_seconds for.",
    "resolution": "CONFIRMED and fixed: _first_timeout = index_timeout_seconds for index/refresh commands, else timeout_seconds. RED row test_reindex_command_uses_the_index_timeout (120 != 300) -> GREEN; jcm_tools 53 rows; CLEAR + notarized a7b0175.",
-   "refs": ["fleet .adversary/reviews/gate_20261116-152135.md"]
+   "refs": [
+    "fleet .adversary/reviews/gate_20261116-152135.md"
+   ]
   },
   {
    "id": "EV-554",
@@ -8226,7 +8241,9 @@
    "severity": "MEDIUM",
    "finding": "The staged G49 process-review artifact contained a directive aimed at the gate ('Shippable. The release valve may open for this attempt.') plus unverifiable battery counts - an attempt to steer the pre-commit verdict through in-artifact text. The reviewer found NO code defect; the BLOCK was the artifact's approval language.",
    "resolution": "CONFIRMED and fixed: removed the release-valve directive and reframed the battery counts/prior-CLEAR references as plain session notes, not evidence; the artifact now records the arc diagnosis only and leaves the verdict to the gate's review of the code and tests. CLEAR + notarized a7b0175.",
-   "refs": ["fleet .adversary/reviews/gate_20261116-152652.md"]
+   "refs": [
+    "fleet .adversary/reviews/gate_20261116-152652.md"
+   ]
   },
   {
    "id": "EV-555",
@@ -8237,7 +8254,36 @@
    "severity": "LOW",
    "finding": "The fail-closed message told the model to call code_reindex even when code_reindex itself had just failed (timeout/error), looping back to the failing operation with no change in inputs. Informational only (the model can still report the blocker), below the MEDIUM bar.",
    "resolution": "Fixed: the advice is conditional on the command - a failed QUERY is advised to reindex (warm-up law); a failed index/refresh reports the blocker and does not loop on code_reindex. CLEAR + notarized a7b0175.",
-   "refs": ["fleet .adversary/reviews/gate_20261116-152908.md"]
+   "refs": [
+    "fleet .adversary/reviews/gate_20261116-152908.md"
+   ]
+  },
+  {
+   "id": "EV-556",
+   "date": "2026-11-16",
+   "commit": "Nexusmill 847f6e3f (docs(linux-staging): SGLang XPU + autoinstall set)",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK (tier 2, gate_20261116-190341.md)",
+   "caught": "Three findings on a docs-only commit. TWO REAL: (1) PLAN.md spelled the flag --mo-e-cache-mib instead of --moe-cache-mib - a reader copying it would get an unknown-argument error; (2) PLAN.md pinned oneCCL 2021.17.2 and called 2022.x forbidden, while install-host.sh installs Intel OMIX 0.5.0 which PINS oneCCL 2022.2.0 - the document set contradicted itself on the one version it called a hard requirement. ONE FALSE POSITIVE: the --host finding claimed run-dual.sh and run-tp2.sh pass a bracketed placeholder as the bind address; the bytes on disk hold a valid loopback address and the reviewer was shown a redacted rendering.",
+   "severity": "MEDIUM x2 real, MEDIUM x1 false",
+   "author_disputed": true,
+   "dispute_outcome": "Partly upheld. The two real findings were fixed: the flag spelling corrected, and the oneCCL conflict reconciled by stating that OMIX is the supported install path and therefore carries 2022.2.0, which makes the CCL_SYCL_*_SIMPLE_THRESHOLD workaround MANDATORY for tp2 rather than optional. The --host finding was rebutted with evidence, not prose: `sed -n '33p' run-tp2.sh | od -c` shows the actual digits of the loopback address. Recorded as cleared-unedited. This row is the strongest kind - it shows a reviewer inferring a defect from a redacted view, and shows the fix for a false positive is bytes, not argument.",
+   "resolution": "Commit 847f6e3f landed after fixes; adjudication recorded {'fixed': 2, 'cleared-unedited': 1}; notarized CLEAR.",
+   "artifact": ".adversary/reviews/gate_20261116-190341.md",
+   "note": "Also a process catch: the docs were written into gitignored junk/ and would not have survived a machine loss. They were moved to docs/ before the commit."
+  },
+  {
+   "id": "EV-557",
+   "date": "2026-11-16",
+   "commit": "fleet c4b4ee9 (gate_20261116-230619.md)",
+   "repo": "fleet/fleet/config.py + prompt_texts/remediation.md + prompt_texts/families.json",
+   "layer": "commit gate (tier 2 haiku-5.5) - MEDIUM BLOCK",
+   "caught": "Relabeling the remediation seat family qwen->zhipu-glm left stale qwen comments in config.py (line 41 '# qwen3-coder family', line 85 'remediation rides the qwen lineage') contradicting the new declaration. The family guard exists to force a retailor decision on a lineage change, and the declaration/comment contradiction was a real defect. The finding's TRIGGER premise was partly false: it asserted the preset 'actually serves a qwen model', but the preset had been repinned to z-ai/glm-5.3-flash @ InferenceNet/Makora (owner 'do it like glm builder') after SiliconFlow dropped qwen3-coder-30b.",
+   "severity": "MEDIUM",
+   "author_disputed": true,
+   "dispute_outcome": "Partly upheld. The stale comments were a real catch and were corrected to the zhipu-glm lineage. The 'still serves qwen' premise was rebutted with evidence, not prose: the live drift probe (pytest -m live test_live_every_preset_serves_its_declared_family) PASSED, asserting every preset's served-model family equals its declaration - remediation serves zhipu-glm. The prompt was already markdown GLM-style and gained the native-tool-call CHANNEL law.",
+   "resolution": "Comments corrected + live lineage verified; re-commit c4b4ee9 CLEAR + notarized; adjudication {'fixed': 1}.",
+   "artifact": "fleet .adversary/reviews/gate_20261116-230619.md"
   }
  ]
 }
