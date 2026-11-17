@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "d7f13d9a76a41c5c9a98915dd64b7e220646e55e",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261116-231338",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "ab5c215f12447d4b0f21f2a40aaf7c7e169a7af95dffa34cb6fb284bd2e6c622",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261116-231335",
+   "artifact": ".adversary\\reviews\\gate_20261116-231335.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261116-231335.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 15266, 'completion_tokens': 683, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (cache) | caller: zcode\r\n\r\nThe staged change is a JSON reformat plus two appended evidence rows (EV-556, EV-557). The reformat splits the single-line `refs` arrays into multi-line arrays with the same string contents, so the data is unchanged. The new rows are well-formed: the commas and closing brackets line up, and the EV ids are unique in the visible window. The rest of the file is unchanged.\r\n\r\nI found no defect the change introduces. The contents of the new rows describe review outcomes and live probe results that are not checkable from the staged bytes, and the severity strings such as \"MEDIUM x2 real, MEDIUM x1 false\" are free-text, not a schema violation I can ground in visible code.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261116-231335.md": {
+   "embedded": "2b7fee8d087e3f63d78d17abe250d747135e3c299a1f8f9400c0a22ec57e0838",
+   "disk": "2b7fee8d087e3f63d78d17abe250d747135e3c299a1f8f9400c0a22ec57e0838"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "0900f7f5fc47797b8a19d21317e3937cee89451f93196b4fad9cb110fea4c054"
+}
