@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "85e450a7a427a6183de9f07ef74cb2e159001e57",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261117-080206",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "a713f2fa39be38acc6f0be97d22429f3db81717cf6f1f017b2d9c480a995e5e7",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261117-080203",
+   "artifact": ".adversary\\reviews\\gate_20261117-080203.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261117-080203.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 3489, 'completion_tokens': 1001, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: zcode\r\n\r\nI found no defect in this change. The staged diff appends one evidence object (EV-558) to `docs/gate_evidence.json`. The hunk header is consistent: `-8279,11 +8279,24` adds 13 lines, which matches the 13 added lines (`+  },`, `+  {`, and 11 field lines). The previous last object's closing brace is now followed by a comma via the added `+  },` line, and the new object closes with the preserved `   }` / `  ]` / `}` context. The result is valid JSON.\r\n\r\nThe claims in the new entry (gate verdicts, probe results, battery 49/49, notarization) refer to artifacts outside the provided bytes, so I cannot verify them and do not report them.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261117-080203.md": {
+   "embedded": "21560f6fefb7b50a1527e7fcfc21856584534e9a6b020de635374182a69a311b",
+   "disk": "21560f6fefb7b50a1527e7fcfc21856584534e9a6b020de635374182a69a311b"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "6605d448a940643b78f75c36fe1021efe9f5674aa5d4dcbc2aa93ce07c090aa6"
+}
