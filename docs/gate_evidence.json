@@ -8284,6 +8284,19 @@
    "dispute_outcome": "Partly upheld. The stale comments were a real catch and were corrected to the zhipu-glm lineage. The 'still serves qwen' premise was rebutted with evidence, not prose: the live drift probe (pytest -m live test_live_every_preset_serves_its_declared_family) PASSED, asserting every preset's served-model family equals its declaration - remediation serves zhipu-glm. The prompt was already markdown GLM-style and gained the native-tool-call CHANNEL law.",
    "resolution": "Comments corrected + live lineage verified; re-commit c4b4ee9 CLEAR + notarized; adjudication {'fixed': 1}.",
    "artifact": "fleet .adversary/reviews/gate_20261116-230619.md"
+  },
+  {
+   "id": "EV-558",
+   "date": "2026-11-17",
+   "commit": "Tools 2c38ce5 (gate_20261117-075008.md)",
+   "repo": "Tools/arm-repo/arm_repo.py + arm_repo_selftest.py",
+   "layer": "commit gate (tier 2 haiku-5.5) - MEDIUM BLOCK",
+   "caught": "The new renormalize_line_endings CRLF cure computed its \"what did I stage\" delta as a NAME-set difference (staged_now - staged_before). A file the operator had ALREADY staged keeps its name in BOTH sets even though `git add --renormalize .` rewrote its index blob, so a staged CRLF-bearing CONTENT edit never reached the `--ignore-cr-at-eol` check and could ride a \"renormalize to LF\" commit - breaking the G41 never-sweep-operator-work guarantee. The gate's own TRIGGER premise (\"if the helper commit takes the whole index\") was false: _git_do.py with explicit paths commits ONLY those paths and leaves foreign staging staged (measured). The real defect was upstream of that - the hole in the delta itself.",
+   "severity": "MEDIUM",
+   "author_disputed": true,
+   "dispute_outcome": "Upheld on the substance, rebutted on the mechanism. The whole-index hypothesis was refuted by measurement (helper isolation proved), but the underlying hole was CONFIRMED: probe 9 showed name delta ['crlf_b.py'] versus entry delta ['crlf_a.py', 'crlf_b.py'], and probe 13 A/B proved the new selftest row 14v is RED on the name-set delta and GREEN on the entry delta (DISCRIMINATES: True). Fixed by replacing the primitive with `git diff-index --cached <snap_tree>`, which compares tree-to-index ENTRIES rather than names.",
+   "resolution": "Entry delta + selftest row 14v + two G35 rows; re-commit Tools 2c38ce5 CLEAR + notarized; adjudication {'fixed': 1}. Battery 49/49 PASS.",
+   "artifact": "Tools .adversary/reviews/gate_20261117-075008.md"
   }
  ]
 }
