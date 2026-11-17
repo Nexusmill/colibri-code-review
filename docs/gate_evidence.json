@@ -8297,6 +8297,19 @@
    "dispute_outcome": "Upheld on the substance, rebutted on the mechanism. The whole-index hypothesis was refuted by measurement (helper isolation proved), but the underlying hole was CONFIRMED: probe 9 showed name delta ['crlf_b.py'] versus entry delta ['crlf_a.py', 'crlf_b.py'], and probe 13 A/B proved the new selftest row 14v is RED on the name-set delta and GREEN on the entry delta (DISCRIMINATES: True). Fixed by replacing the primitive with `git diff-index --cached <snap_tree>`, which compares tree-to-index ENTRIES rather than names.",
    "resolution": "Entry delta + selftest row 14v + two G35 rows; re-commit Tools 2c38ce5 CLEAR + notarized; adjudication {'fixed': 1}. Battery 49/49 PASS.",
    "artifact": "Tools .adversary/reviews/gate_20261117-075008.md"
+  },
+  {
+   "id": "EV-559",
+   "date": "2026-11-17",
+   "commit": "fleet ccf7502 (gate_20261117-100809.md)",
+   "repo": "fleet/fleet/providers.py + fleet/cli.py",
+   "layer": "commit gate (tier 2 haiku-5.5) - LOW finding, WARN verdict BLOCKing the spine integration commit",
+   "caught": "The watcher W1 attribution helper _render_key did template.format(persona=..., run_id=...) on the operator-configurable FLEET_OR_USER_TEMPLATE / FLEET_OR_SESSION_TEMPLATE. A misconfigured template (unknown placeholder such as {seat}, or a stray brace) makes str.format raise KeyError/ValueError inside chat(), which is called from _fleet_model_factory and the persona node's model_factory call OUTSIDE the node's try block - so the run aborts on its first seat call. Impact is a crash before any spend (no lost money or corrupted state) and needs a misconfiguration, hence LOW; but the config was not validated at startup, so the failure surfaced mid-run rather than at cmd_run startup, violating the fail-soft never-break-a-paid-run doctrine.",
+   "severity": "LOW",
+   "author_disputed": false,
+   "dispute_outcome": "Accepted as a real catch. The reviewer verified the other candidates clean (manifest JSON valid, schema fullmatch-guarded at all five boundaries, bootstrap fail-soft before app.invoke, gen-id hook swallows SystemExit/Exception and leaves KeyboardInterrupt uncaught).",
+   "resolution": "_render_key made fail-soft (falls back to the known-good default join key + warns once on KeyError/ValueError/IndexError) AND validate_attribution_templates() added, called at cmd_run startup before the paid slot so a bad template fails fast with a clear config error naming the variable. 8 regression tests (test_attribution_templates.py) pin valid/unknown-placeholder/stray-brace render + startup validation accept/reject + chat-with-bad-template-no-crash. Re-commit fleet ccf7502 CLEAR + notarized; adjudication {'fixed': 2}; full battery 1061 passed / 0 failed.",
+   "artifact": "fleet .adversary/reviews/gate_20261117-100809.md"
   }
  ]
 }
