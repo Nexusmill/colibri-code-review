@@ -3,6 +3,24 @@
  "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
  "entries": [
   {
+   "id": "EV-560",
+   "date": "2026-11-17",
+   "commit": "Nexusmill d66eae59 (fix(repo_health): origin-repo semantic retrieval routing + echo enforcement)",
+   "repo": "Nexusmill",
+   "layer": "gate-review BLOCK x5 + WARN x1 (tier-2 gate-haiku-55; rounds 20261117-102349/102906/103413/104457/105032/105552) on the memory-optimize commission; the 3-round escalation valve opened via a bound colibri process artifact",
+   "file-remediated": "tools/repo_health/semantic_search_inline.py + semantic_prompt_hook.py + memory_optimize.py + tools/zcode_echo_stop.mjs + tests",
+   "caught": "Five real findings in code the commission introduced/touched, each caught by the external gate before landing: (1) MEDIUM echo instruction appended after the 1200-char banner truncation overran the compact-banner ceiling (~1590); (2) MEDIUM _near_dup_clusters mixed have-space vs rows-space indices so a null-vector row put the keep row in drop_topics (fact loss); (3) MEDIUM echo Stop !reply fail-open left a stale pending flag (false block on a later unrelated turn); (4) MEDIUM+LOW cmd_apply lacked archive-repo + live-count guards (concurrent-write fact loss) and the archive glob prefix-match false-refused dash-prefixed slugs; (5) LOW category normalization skipped for preserved exact-dup rows. One MEDIUM (.colibri_reviews/_manifest.json brace balance) was REFUTED with measured proof (json.loads succeeds, 211 rows; json.dumps re-serializes the whole file) - a partial-hunk brace-counting false positive.",
+   "severity": "MEDIUM x4 + LOW x2 (1 MEDIUM refuted)",
+   "author_initially": "No false rebuttals: every real finding was reproduced RED-first (a deterministic failing test watched before the fix) and fixed; the single false positive was refuted with a json.loads probe, not argued away in prose.",
+   "resolution": "All real findings fixed RED-first: reserve banner room (test_format_total_context_within_budget); rows-index space (test_near_dup_null_vector_keeps_correct_row); decide !reply clear + wrapper stale-flag removal (selftest empty-reply case); apply archive-repo + live-count guards (test_apply_refuses_when_store_changed_since_plan) + exact-repo archive selection (test_apply_picks_correct_repo_archive_despite_prefix); preserve-row category aliasing (test_apply_normalizes_category_of_preserved_exact_dup). Battery 59 passed; live long-prompt probe via=http chars=699 (was via=stall chars=0); final review CLEAR + notarized d66eae59. Process review .colibri_reviews/semantic_search_inline__process__dff58489.md staged via the escalation valve.",
+   "refs": [
+    "Nexusmill .adversary/reviews/gate_20261117-102349.md .. gate_20261117-105552.md",
+    "Nexusmill docs/FIX_CONTRACT_semantic_routing.md (escape-rate ledger rounds 1-7)",
+    "Nexusmill commit d66eae59 + docs/remediation_manifest.json row (same commit)",
+    "Nexusmill .colibri_reviews/semantic_search_inline__process__dff58489.md"
+   ]
+  },
+  {
    "id": "EV-391",
    "date": "2026-11-15",
    "commit": "fleet 127d3ad (fix(fleet): a falsy run id no longer crashes the node)",
