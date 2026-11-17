@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "ff348cc6e7f75faa42bd2c673c29cfc06e396a39",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261117-102205",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "65bad690e10b18cfa60499e70608048d68e42b87d9131bea04be725f5a50684b",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261117-102201",
+   "artifact": ".adversary\\reviews\\gate_20261117-102201.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261117-102201.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 7187, 'completion_tokens': 1343, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (cache) | caller: zcode\r\n\r\nThe staged change appends one well-formed `EV-559` object to the `docs/gate_evidence.json` array. I checked the comma placement: the new `+  },` closes `EV-558`, and the new object closes with `  }` and no trailing comma before `  ]`, so the JSON structure holds. The window shows the post-change file, with `EV-559` appearing once. Whether an earlier `EV-559` exists outside the window cannot be determined from these bytes, so I raise nothing on that.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261117-102201.md": {
+   "embedded": "8b43a494cc2ebd15c4d2fea45a2039f9aea87b91ceb2f53818499e4304979142",
+   "disk": "8b43a494cc2ebd15c4d2fea45a2039f9aea87b91ceb2f53818499e4304979142"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "87eaa54fd7132e21108c93b4817feb61a71a0443a12ecd0f4ade39e38b311e9d"
+}
