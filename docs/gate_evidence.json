@@ -8372,6 +8372,19 @@
    "dispute_outcome": "Accepted - all three real, fixed in code with verdict-named regression tests (no rebuttals/override).",
    "resolution": "(1) getattr(cfg,...) first then env then bootstrap; test_explicit_config_precedes_environment_for_runtime_knobs. (2) walk list members with the parent key; test_list_valued_digest_field_is_a_valid_verbatim_cite. (3) removed bare-value admission; test_bare_value_without_a_field_name_is_not_a_valid_cite. Retry CLEAR + notarized; focused 17 passed; full battery 1218 passed. No live paid call (mocked).",
    "artifact": "fleet-supervisor .adversary/reviews (P3 Task 9 gate episode); report task-9-report.md"
+  },
+  {
+   "id": "EV-563",
+   "date": "2026-11-18",
+   "commit": "Tools 40a1daf (G2 Docker runner tranche)",
+   "repo": "Tools/gate_verify/docker_runner.py",
+   "layer": "commit gate (tier 2) - BLOCK round 1 on the G2 execution-verification Docker runner",
+   "caught": "MEDIUM: docker_runner.py's module-level 'from gate_verify import contract' broke the documented direct-script entry path 'python gate_verify/verifier.py' (sys.path[0] is gate_verify/, so the package name is unimportable -> ModuleNotFoundError). Reproduced exactly (DIRECT_EXIT=1).",
+   "severity": "MEDIUM",
+   "author_disputed": false,
+   "dispute_outcome": "Accepted - the finding was correct; no rebuttal.",
+   "resolution": "Added a RED test for the direct-script entry, then mirrored verifier.py's 'if __package__: ... else: import contract' split so both the package and direct-script entry paths import cleanly. Re-commit 40a1daf CLEAR + notarized; 47 passed + 1 live-gated skip; real Docker smoke (pytest in digest-pinned image, --network none + caps + read-only mount, source repo byte-identical after).",
+   "artifact": "Tools .adversary/reviews (G2 gate episode); report g2-report.md"
   }
  ]
 }
