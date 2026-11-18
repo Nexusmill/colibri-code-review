@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "d937c378aa6ca530dd8965a230b7358b8344a7e9",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261118-082045",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "aa91d07fa8e172c1f6ed0078d1f72dbb7db87741114d0a0a7dbc53168efcd476",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261118-082041",
+   "artifact": ".adversary\\reviews\\gate_20261118-082041.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261118-082041.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 4451, 'completion_tokens': 701, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: zcode\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261118-082041.md": {
+   "embedded": "51723f0cc762ed0b562c0d0443e18bde3831d1cb8dd486690cf5c6a8171da3d2",
+   "disk": "51723f0cc762ed0b562c0d0443e18bde3831d1cb8dd486690cf5c6a8171da3d2"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "30e859aa54d37ea8af20345d267d4ffb5b07b31682091a1d613b88032b14bcbe"
+}
