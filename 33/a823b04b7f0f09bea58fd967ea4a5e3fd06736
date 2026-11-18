@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "33a823b04b7f0f09bea58fd967ea4a5e3fd06736",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261118-070819",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "a0d2ee983009cd21e79a2ca69dae02b98dfee6c88cdd0ffbd0856001552785ff",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261118-070814",
+   "artifact": ".adversary\\reviews\\gate_20261118-070814.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261118-070814.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 982236, 'completion_tokens': 407, 'cached_tokens': 0, 'cost': 0} | scrubbed: 2 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: zcode\r\n\r\nI'll focus on the change itself: this is a JSON docket file whose diff rewrites the whole file. Looking at the diff hunks, the entire file is shown as removed (`-`) and re-added (`+`) with the same content except the new side appears to be the same JSON. The hunk header `@@ -1,8390 +1,8403 @@` shows the line count changing from 8390 to 8403, but the visible lines in the diff are marked with leading spaces (context) with no `+`/`-` on the content lines, so the only evident textual change is the file's line count and its line endings or serialization.\r\n\r\nWithout the full staged file, I cannot verify the specific content delta. The visible context lines are identical on both sides. The change appears to be a reserialization (line-ending or indentation normalization) of a docket file, which the repo's own covenant (EV-135, EV-158) requires to preserve CRLF/no-BOM/indent=1 conventions. I cannot confirm from the bytes shown whether those conventions were preserved, and the omitted file makes JSON validity and row integrity unverifiable here.\r\n\r\nPer the verification method, I can ground no concrete defect in the visible bytes, and I will not report unverifiable concerns as findings.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261118-070814.md": {
+   "embedded": "74988b77f5f825e531fbc63dd65052f9cc38d33ab81a9cf7c9a82e4caf065a7e",
+   "disk": "74988b77f5f825e531fbc63dd65052f9cc38d33ab81a9cf7c9a82e4caf065a7e"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "a09d391ff598d005b8a339f334233fd9624725c8e8e86cd0e80c4bb37acaa7dc"
+}
