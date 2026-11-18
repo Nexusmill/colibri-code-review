@@ -3,6 +3,24 @@
  "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
  "entries": [
   {
+   "id": "EV-562",
+   "date": "2026-11-17",
+   "commit": "fleet 8b494ce (fix(consult): thread FLEET_CONSULT_* bounds and enforce the spend cap)",
+   "repo": "fleet",
+   "layer": "gate-review BLOCK x3 (MEDIUM, gate_20261117-205531 + gate_20261117-210947 + gate_20261117-212242, tier gate-haiku-55) on the uncommitted roundtable-consult integration and its first fix attempt",
+   "file-remediated": "fleet/fleet/graph.py (build_fleet_graph / build_engineering_graph / compile_fleet / make_graph) + fleet/fleet/cli.py (cmd_run engineering lane) + fleet/fleet/roundtable/consult.py (cap enforcement) + fleet/tests/fleet/test_consult_bounds_wiring.py",
+   "caught": "FleetConfig validated and stored FLEET_CONSULT_MIN_FILES / FLEET_CONSULT_TOTAL_S / FLEET_CONSULT_MAX_USD, but build_fleet_graph constructed ConsultDeps with only model_factory/price_table/store/seats. The dataclass defaults (consult_min_files=2, consult_total_s=1.0) therefore drove the A2 router (len(files) > consult_deps.consult_min_files), make_consult_node's A2 threshold and the A9 deadline (start + deps.consult_total_s): a configured threshold of 5 was silently ignored and a 3-file request still diverted to consultation. The CLI engineering lane passed no consult_store/consult_seats either; tests/fleet/test_config_consult.py only checked the config field, so the gap was invisible.",
+   "severity": "MEDIUM (documented config limit silently advisory on both production paths)",
+   "author_initially": "The wiring finding was not disputed (reproduced RED-first against current on-disk bytes: 4 TypeError then 3 assertion RED). But the FIRST fix attempt explicitly declined to thread consult_max_usd, claiming the node had no consumer for it; gate round 2 (gate_20261117-210947) refuted that claim by citing config.py's promise that a cap hit stops before the next paid call - a documented money-safety contract. The claim was wrong: the knob could and should be enforced. Corrected in the same session (this is a rebuttal the gate proved false). A THIRD round (gate_20261117-212242) then caught a frozen partial cost read in my first enforcement implementation (parallel ballots could freeze a mid-call drain and under-report A11 cost); it too was a real finding, fixed with delta accrual under one lock and pinned by a RED test.",
+   "resolution": "Added optional consult_min_files / consult_total_s to build_fleet_graph, build_engineering_graph and compile_fleet; build_fleet_graph overrides the ConsultDeps fields only when non-None (bootstrap default stays single-sourced in the dataclass). make_graph passes cfg.consult_min_files / cfg.consult_total_s; the CLI engineering lane mirrors make_graph's seat convening (store.get(NS_TABLE,'table') -> Seat(**s) else DEFAULT_SEATS), passes consult_store=store and consult_seats plus the cfg bounds. A second gate round (gate_20261117-210947) caught that consult_max_usd was documented in config.py as stopping before the next paid call but was NOT enforced; fixed by adding the field to ConsultDeps and a locked per-model delta-accrual spend check at every paid call site (ballot/ruling/verdict), with status partial + cost_capped on refusal and exact A11 accounting preserved (gate round 3 replaced a frozen first-read cache that under-counted mid-call seats). The cost signal was also wired end-to-end (GraphDeps.usage_of -> ConsultDeps; a per-model UsageMetadataCallbackHandler attached in both production model factories, reusing the CLI's draining reader in make_graph) - without it the cap would have been inert. Focused suite 40 passed (9 new + 31 pre-existing); full battery verification in the same commit.",
+   "refs": [
+    "fleet .adversary/reviews/gate_20261117-205531.md, gate_20261117-210947.md and gate_20261117-212242.md (VERDICT: BLOCK, MEDIUM x3)",
+    "fleet docs/remediation_manifest.json row (same commit)",
+    "fleet tests/fleet/test_consult_bounds_wiring.py (4 RED-first tests)",
+    "Nexusmill .superpowers/sdd/consult-bounds-fix/report.md"
+   ]
+  },
+  {
    "id": "EV-560",
    "date": "2026-11-17",
    "commit": "Nexusmill d66eae59 (fix(repo_health): origin-repo semantic retrieval routing + echo enforcement)",
