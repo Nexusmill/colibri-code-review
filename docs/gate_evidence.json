@@ -3,6 +3,24 @@
   "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
   "entries": [
     {
+      "id": "EV-566",
+      "date": "2026-11-18",
+      "commit": "Tools 771bee7 (feat(gate): wire shadow gate-verify evidence, verdict path frozen) + e0fcc77 (fix(gate): harden shadow verifier hook against WARN-path failures)",
+      "repo": "Tools",
+      "layer": "gate-review BLOCK (MEDIUM + LOW, gate_20261118-090237) then WARN with two LOW (gate_20261118-090831); 3-round escalation valve released by a staged process retrospective; final CLEAR + notarized in 771bee7, hardening CLEAR + notarized in e0fcc77",
+      "file-remediated": "Tools/adversary-gate/adversary_gate.py (+ adversary-gate/test_verification_zipback.py, gate_verify/config/verify_config.json, gate_verify/tests/test_verdict_separation.py)",
+      "caught": "MEDIUM: the M1 gate-to-verifier hook was ON by default and wrote a feedback rider on every CLEAR, forcing the paid tier-2 strong rung on all subsequent reviews - including rounds where the verifier was absent. LOW: the live working-tree root was passed as staged_snapshot_ref, so unstaged edits could be evaluated and attributed to the commit. WARN follow-up LOWs: (1) `staged_ref or abspath(root)` reintroduced the live-tree defect on tempdir failure; (2) _run_git's SystemExit escaped the post-CLEAR hook's `except Exception`, violating the never-raise contract and skipping cleanup and the escape row.",
+      "severity": "MEDIUM x1 + LOW x3 (all confirmed and fixed RED-first)",
+      "author_initially": "No rebuttals: every finding was reproduced against current on-disk bytes and fixed on its merits. The 3-round escalation artifact states explicitly that it is a process retrospective, NOT a clearance, and carries no colibri manifest row (H-tranche self-issuance lesson).",
+      "resolution": "Hook is opt-in by default (compiled bootstrap + shipped gate_verify config enabled=false). Only executable CODE evidence (confirmed-finding/flaky) may create the paid feedback rider; infra/unverified ride the cheap escape-rate ledger. Frozen staged blobs are exported from the git index via `git show :<path>` into a disposable temp dir with a path-escape guard and post-invocation cleanup; staged-export failure refuses invocation with an escape row (no live-tree fallback). (Exception, SystemExit) is contained in the export helper and both hook handlers so cleanup always runs. E1 verdict path is byte-for-byte unchanged. Focused batteries: 37 gate + 182 gate_verify tests pass; a real end-to-end subprocess smoke shows default-off writes no rider and explicit opt-in is verdict-free. The 090237 review adjudication recorded `fixed: 2`.",
+      "refs": [
+        "Tools .adversary/reviews/gate_20261118-090237.md (BLOCK) / gate_20261118-090831.md (WARN)",
+        "Tools .colibri_reviews/adversary-gate__adversary_gate.py__process__ff12ba35.md (3-round escalation retrospective)",
+        "Tools commits 771bee73276d08d707771dd30871d1814f95916a + e0fcc77955d81901f98720fd12e7657fae2766a6 (both CLEAR, notarized refs/notes/adversary)",
+        "Nexusmill .superpowers/sdd/gate-exec-verification/m1-report.md"
+      ]
+    },
+    {
       "id": "EV-565",
       "date": "2026-11-18",
       "commit": "Tools 96adfd7 (feat(gate-verify): add J2 mutation methodology with baseline kill-proof)",
