@@ -3,6 +3,24 @@
   "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
   "entries": [
     {
+      "id": "EV-565",
+      "date": "2026-11-18",
+      "commit": "Tools 96adfd7 (feat(gate-verify): add J2 mutation methodology with baseline kill-proof)",
+      "repo": "Tools",
+      "layer": "gate-review BLOCK x4 (MEDIUM, gate_20261118-080253 / 080604 / 080936 / 081502, tier gate-haiku-55); 3-round escalation valve opened with a staged process retrospective; final CLEAR gate_20261118-081739",
+      "file-remediated": "Tools/gate_verify/methodologies.py (+ contract.py, config.py, config/verify_config.json, tests/test_mutation.py, tests/test_mutation_smoke_live.py, TOOLS_MANIFEST.md)",
+      "caught": "Four real MEDIUM findings in the J2 mutation methodology, all grounded in staged bytes: (1) no unmutated baseline run, so an already-red suite made every mutant look killed -> false mutation-proof evidence; (2) time-budget exhaustion appended to errors, so the host aborted the whole stage as infra and discarded classified mutants; (3) a single per-mutant timeout/exception reached the global errors list, replacing all mutant outcomes with one infra-failure; (4) the outer docker timeout (180s) was not derived from the in-probe time budget, so a legal budget >150s could be killed by the transport and lose every classification. One LOW observation (the gate's own verification config does not run the gate_verify battery) remained advisory as a gate-infrastructure concern.",
+      "severity": "MEDIUM x4 (all confirmed and fixed)",
+      "author_initially": "No false rebuttals: every MEDIUM was reproduced RED-first against current on-disk bytes and fixed on its merits; the 3-round escalation artifact explicitly states it is NOT a clearance and binds no verdict, with no colibri manifest row (the H-tranche self-issuance lesson).",
+      "resolution": "Unmutated baseline check added (baseline-failed infra reason); expected caps emit a deduplicated degraded channel with a budget-capped unverified item and keep partial results; per-mutant infra/timeout checks are isolated to that mutant; outer docker timeout derived as budget + 2*per_mutant_timeout + config headroom. A strict all-outcome classification bug was also found by a RED test. Focused battery 159 passed / 11 skipped / 10 subtests; real-Docker mutation smoke 3 passed; kill-proof evidence (killed + survived + clean fixture + infra) captured with source_repo_untouched=True. Final gate CLEAR, notarized in 96adfd7 (adjudication fixed: 3).",
+      "refs": [
+        "Tools .adversary/reviews/gate_20261118-080253.md / 080604.md / 080936.md / 081502.md / 081739.md (BLOCK x4 then CLEAR)",
+        "Tools .colibri_reviews/gate_verify__methodologies.py__process__67a3299b.md (3-round escalation process retrospective)",
+        "Tools commit 96adfd7 + notary note refs/notes/adversary (type CLEAR)",
+        "Nexusmill .superpowers/sdd/gate-exec-verification/j2-report.md"
+      ]
+    },
+    {
       "id": "EV-562",
       "date": "2026-11-17",
       "commit": "fleet 8b494ce (fix(consult): thread FLEET_CONSULT_* bounds and enforce the spend cap)",
