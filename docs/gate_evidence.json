@@ -8499,6 +8499,19 @@
       "dispute_outcome": "Accepted - the gate correctly treated the absence of a writer as real; deploying inert code as a 'fix' is not honest.",
       "resolution": "Did NOT deploy the inert subset. Restored fleet main worktree to cb5f499 (content==HEAD verified via git diff --ignore-cr-at-eol empty; residual M flags CRLF cosmetic). call_sigma progress calibration STAYS LIVE at cb5f499 (functional - reads existing watcher_behavior submit_commit/testreport markers, independent of the witness). The call-in-flight reader + newest-start fix (EV-570) + persona stamp (t5, unbuilt) land TOGETHER with the providers.py/cli.py writer once the consult lane commits its providers.py refactor. Consult lane (providers.py/consult.py/test_consult.py staged) untouched throughout.",
       "artifact": "fleet .adversary/reviews/gate_20261119-032230.md; fleet-watcher-inflight worktree (built t2-t4 + newest-start fix, battery 1493 green)"
+    },
+    {
+      "id": "EV-572",
+      "date": "2026-11-19",
+      "commit": "123cb23e",
+      "repo": "Nexusmill",
+      "layer": "layer-1 driver check + tier-2 external review (4 rounds)",
+      "caught": "arcbox autoinstall tranche (Nexusmill 123cb23e), 4 gate rounds: (1) HIGH then MEDIUM 's.bind(([IP_ADDRESS], port))' finding = payload-scrubber redaction artifact; staged bytes held 0.0.0.0 (sha256-proven via junk/arcbox_bind_proof.py); reviewer could not see unscrubbed bytes so rebuttal alone could not land; resolved by binding the empty-host wildcard s.bind(('', port)) (Python socket docs: '' = INADDR_ANY for AF_INET) + functional UDP smoke (listener bound, received ARCBOX-READY beacon, exit 0). (2) MEDIUM kernel-threshold doc conflict = REAL: ARCBOX_BUILDOUT.md repeated the yaml's 6.17 detection floor while PLAN.md requires 7.1.0-rc6 for the multi-GPU matrix; fixed by two-threshold echo in the yaml early-command + doc reconciliation. (3) LOW StrictHostKeyChecking=accept-new TOFU over mDNS: hardened to =yes fail-closed with known_hosts seeding instruction.",
+      "severity": "HIGH (refuted redaction artifact) + MEDIUM (real, fixed) + LOW (hardened)",
+      "author_disputed": true,
+      "dispute_outcome": "rebuttal held on bytes (artifact class, precedent 2026-11-16); final resolution = code change to scrubber-immune idiom + functional proof; MEDIUM remediated in bytes; CLEAR gate_20261119-082529; commit 123cb23e notarized",
+      "resolution": "fixed+rebutted; CLEAR gate_20261119-082529; commit 123cb23e notarized",
+      "artifact": ""
     }
   ]
 }
