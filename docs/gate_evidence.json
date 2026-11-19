@@ -3,6 +3,41 @@
   "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
   "entries": [
     {
+      "id": "EV-574",
+      "date": "2026-11-19",
+      "commit": "Tools 44b2a3a (feat(gate): per-stage verifier visibility events, isolated telemetry T2); enablement DEFERRED to nexusmill/gate-verify-enablement-hardening",
+      "repo": "Tools",
+      "layer": "gate-review BLOCK (MEDIUM security + LOW, tier gate-haiku-55 then deepseek-v4.1-flash); owner decision to land visibility safely and harden enablement next",
+      "file-remediated": "Tools/adversary-gate/adversary_gate.py (_run_post_clear_gate_verify telemetry isolation) + gate_verify/config/verify_config.json (enablement reverted to false)",
+      "caught": "MEDIUM (security): activating gate_hook reads gate_verify/config/verify_config.json from the WORKTREE (unreviewed bytes) to select the post-CLEAR executable (verifier_dir/verifier.py via _invoke_gate_verify) with NO clearance sha binding - the unguarded twin of .adversary/verification.json (which IS bound via __verification_config__). An unstaged config edit could make the gate execute a script the reviewer never saw after every CLEAR. LOW: methodology flags enabled while owning stages (adversarial-harnesses/synthesis) off = contradictory/inert. LOW: shadow-verifier + per-stage telemetry inside the outer try whose except returns invoked=False, dropping a completed verifier summary on a telemetry fault.",
+      "severity": "MEDIUM x1 (security) + LOW x2",
+      "author_initially": "No false rebuttal: the security finding reproduced against bytes (_gate_verify_load_config reads __file__-relative worktree path; cmd_check staleness list has only __verification_config__/__project_spec__, no gate_verify binding). Owner chose to defer enablement rather than rebut.",
+      "resolution": "Telemetry ISOLATED in its own try/except (a fault can never drop a completed summary; RED-first test_shadow_verifier_telemetry_fault_keeps_summary). gate_hook.enabled reverted to false + methodology flags reverted (per-stage event code dormant-but-ready). Enablement DEFERRED to registered work item nexusmill/gate-verify-enablement-hardening: bind a __gate_verify_config__ sha staleness binding mirroring __verification_config__ + reconcile methodology/stage flags BEFORE enabling. T2 visibility code CLEAR + notarized in 44b2a3a.",
+      "refs": [
+        "Tools .adversary/reviews/gate_20261119 (T2 BLOCK rounds)",
+        "Tools commit 44b2a3ac832d (CLEAR, notarized)",
+        "work nexusmill/gate-verify-enablement-hardening (registered)",
+        "Nexusmill store owner-decision-gate-verifier-enablement-deferred-hardening-2026-11-19"
+      ]
+    },
+    {
+      "id": "EV-573",
+      "date": "2026-11-19",
+      "commit": "Tools ecbc758 (feat(gate): instrument all 18 layers with the visibility spine T1.3)",
+      "repo": "Tools",
+      "layer": "gate-review BLOCK x2 (MEDIUM, tier gate-haiku-55) on the instrumentation diff; fixed RED-first; final CLEAR + notarized ecbc758",
+      "file-remediated": "Tools/adversary-gate/adversary_gate.py (gate_events import + recurrence-screen/escalation telemetry placement) + runtime_loader.py (catalog) + test_gate_layer_coverage.py",
+      "caught": "MEDIUM (round 1): the new module-level 'import gate_events as _ge' was unguarded; a generation without gate_events.py (reachable per runtime_loader one-manual-install catalog propagation) crashes adversary_gate at import time, taking down every commit hook instead of degrading to no emission. MEDIUM+LOW (round 2): the recurrence-screen gate_layer wrap sat INSIDE the try whose except resets _rs_ok,_rs_msgs=True,[] (a telemetry raise would discard a screen REFUSE); the escalation wrap sat inside the try whose except skips the return-3 ESCALATION refusal.",
+      "severity": "MEDIUM x2 + LOW x1 (all confirmed and fixed RED-first)",
+      "author_initially": "No false rebuttals: each finding reproduced against bytes and fixed on its merits (fail-open import shim; telemetry moved outside/isolated from verdict-resetting tries).",
+      "resolution": "FAIL-OPEN import: try/except substitutes a module-level no-op _NullGateEvents shim (gate_layer yields a null handle; resolve_run_id returns 'gate'); gate_events.py added to _GATE_FILES catalog (ships inside the generation like gate_trace.py). recurrence-screen event moved OUTSIDE the verdict-resetting try; escalation event isolated in its own try/except. RED-first tests: test_visibility_import_is_fail_open + test_recurrence_telemetry_outside_verdict_try. Completeness wiring test (18 layer ids) + behavioral emission tests green. pregate keeps its _gtm.stage span nested in the gate_layer event. Verdict mechanism unchanged (E1/P6).",
+      "refs": [
+        "Tools .adversary/reviews/gate_20261119 (T1.3 BLOCK rounds 1-2)",
+        "Tools commit ecbc758330ac (CLEAR, notarized)",
+        "Tools docs/remediation_manifest.json (GATE-EVENTS-UNGUARDED-IMPORT + GATE-TELEMETRY-IN-VERDICT-TRY rows)"
+      ]
+    },
+    {
       "id": "EV-566",
       "date": "2026-11-18",
       "commit": "Tools 771bee7 (feat(gate): wire shadow gate-verify evidence, verdict path frozen) + e0fcc77 (fix(gate): harden shadow verifier hook against WARN-path failures)",
