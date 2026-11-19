@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "7eedcf1cd3ab5234e387a1b6d9e80931a059b401",
+ "caller": "zcode",
+ "ladder": "ladder=cheap-pair sha=4ea40c302b14",
+ "when": "20261119-032903",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "906cb8869afd70b09e80a4c1f89a45cbe58b6dfc3a8c764b6512b7cf8605a7fa",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261119-032859",
+   "artifact": ".adversary\\reviews\\gate_20261119-032859.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261119-032859.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 4161, 'completion_tokens': 997, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=4ea40c302b14 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: zcode\r\n\r\nI found no defect in this change. It appends two entries, EV-570 and EV-571, to the `entries` array in `docs/gate_evidence.json`. The diff keeps the array well-formed: the previous last entry's closing `}` gains a comma, the new objects follow, and the `]` and final `}` are untouched. The new objects use the same keys as the surrounding records.\r\n\r\nThe entries make factual claims about commits, test counts, worktree state, and production behaviour (for example, \"Lookup tests 45 passed\" and \"content==HEAD verified\"). None of that can be checked from the staged bytes, and I have not treated those claims as defects. I also could not see the full file, so I could not confirm that the `EV-570` and `EV-571` IDs are unique. That is a limit of the window, not a finding.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261119-032859.md": {
+   "embedded": "dd333c388fb1beea4b77ea186a49886155b45d165cdcc5a33e1ef9ae36017624",
+   "disk": "dd333c388fb1beea4b77ea186a49886155b45d165cdcc5a33e1ef9ae36017624"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "b584b0a64ad3c6e552a369c1025366bc073cae9d8ca8885446dc6a0f00079c44"
+}
