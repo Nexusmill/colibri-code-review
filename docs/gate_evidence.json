@@ -8473,6 +8473,32 @@
       "dispute_outcome": "Accepted - both verified against hard evidence (21 + 42 watcher_spend timestamps, job-slot rows, alert artifacts, the confirmed D1 fix in the worktree).",
       "resolution": "INTERIM (per-run, reversible, deterministic money floors intact): FLEET_WATCHER_HEARTBEAT_WINDOW_S=900 + FLEET_WATCHER_SEMANTIC_ENABLED=false for the remediation run, which then completed the code. PERMANENT: fleet-watcher-liveness-heartbeat work item registered (work 547da6f) for a liveness heartbeat independent of billed activity; semantic-seat calibration + persona decode fix pending owner approval (safety-relevant kill/pause behavior).",
       "artifact": "Nexusmill junk/probe_watcher_kill.py + probe_semantic_pause.py + probe_semantic_spend.py; fleet artifacts/watcher_alerts/0645f43221.jsonl + 538875c753.jsonl; work/fleet/fleet-watcher-liveness-heartbeat/pbi.md"
+    },
+    {
+      "id": "EV-570",
+      "date": "2026-11-19",
+      "commit": "fleet-watcher-inflight worktree (uncommitted; lands with the providers.py writer)",
+      "repo": "fleet/fleet/watcher/lookup.py",
+      "layer": "commit gate (tier 2) - BLOCK on the in-flight non-conflicting subset",
+      "caught": "MEDIUM: is_call_in_flight used the OLDEST unmatched call-start (ORDER BY started_at ASC, rows[0]). A dangling start from an errored/retried turn that never calls record_call_completion ages past max_age_s and returns False while a NEWER call is still in flight - reproducing the very 183s kill (run b8918c0cd6) the witness exists to prevent.",
+      "severity": "MEDIUM",
+      "author_disputed": false,
+      "dispute_outcome": "Accepted - confirmed against the bytes (lookup.py:115 ORDER BY started_at, rows[0]); the builder's own boundary test pinned the defective oldest behavior.",
+      "resolution": "FIXED RED-first: ORDER BY started_at DESC (NEWEST unmatched start decides), docstring updated, _StartConn fake sorts DESC, boundary test flipped oldest->newest + new dangling-old-start-does-not-mask-live-call regression test. Lookup tests 45 passed. Held in the fleet-watcher-inflight worktree to land together with the providers.py/cli.py writer.",
+      "artifact": "fleet .adversary/reviews/gate_20261119-031755.md; fleet-watcher-inflight tests/fleet/test_watcher_lookup.py"
+    },
+    {
+      "id": "EV-571",
+      "date": "2026-11-19",
+      "commit": "fleet main cb5f499 (calibration live); inert subset NOT deployed",
+      "repo": "fleet/fleet/watcher/lookup.py + floor.py (subset)",
+      "layer": "commit gate (tier 2) - BLOCK on the in-flight non-conflicting subset (2nd finding)",
+      "caught": "MEDIUM: the subset (floor/heartbeat/lookup/pg + watcher tests) has NO writer for watcher_call_start - record_call_start/record_call_completion have no caller in the staged files. The writer is providers.py on_llm_start + cli.py round-table factory wiring, held back by the consult lane's staged providers.py attribution refactor. So is_call_in_flight returns None for every run -> the fix is INERT in production while tests pass against fakes.",
+      "severity": "MEDIUM",
+      "author_disputed": false,
+      "dispute_outcome": "Accepted - the gate correctly treated the absence of a writer as real; deploying inert code as a 'fix' is not honest.",
+      "resolution": "Did NOT deploy the inert subset. Restored fleet main worktree to cb5f499 (content==HEAD verified via git diff --ignore-cr-at-eol empty; residual M flags CRLF cosmetic). call_sigma progress calibration STAYS LIVE at cb5f499 (functional - reads existing watcher_behavior submit_commit/testreport markers, independent of the witness). The call-in-flight reader + newest-start fix (EV-570) + persona stamp (t5, unbuilt) land TOGETHER with the providers.py/cli.py writer once the consult lane commits its providers.py refactor. Consult lane (providers.py/consult.py/test_consult.py staged) untouched throughout.",
+      "artifact": "fleet .adversary/reviews/gate_20261119-032230.md; fleet-watcher-inflight worktree (built t2-t4 + newest-start fix, battery 1493 green)"
     }
   ]
 }
