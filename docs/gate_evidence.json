@@ -8547,6 +8547,19 @@
       "dispute_outcome": "rebuttal held on bytes (artifact class, precedent 2026-11-16); final resolution = code change to scrubber-immune idiom + functional proof; MEDIUM remediated in bytes; CLEAR gate_20261119-082529; commit 123cb23e notarized AMENDMENT 2026-11-19 (appended, original history preserved): ROOT CAUSE of the [IP_ADDRESS] redaction-artifact class identified = the OpenRouter workspace guardrail's ip-address content_filter_builtin (server-side redaction, label [IP_ADDRESS]) - measured via GET /guardrails (Nexusmill junk/or_guardrail_detail.txt). Same guardrail's Sensitive Info filters block ALL Batch API routing (403 on both gate keys) - the audit lane moved to synchronous presets (owner ruling hy4-flash primary; Tools branch audit-sync-preset 60fa2b2, audit_selftest 80/80, live probe CLEAR). Ladder/code atomicity law: preset ladder edit before code deploy refused the whole profile on old code - detected + reverted.",
       "resolution": "fixed+rebutted; CLEAR gate_20261119-082529; commit 123cb23e notarized",
       "artifact": ""
+    },
+    {
+      "id": "EV-575",
+      "date": "2026-11-19",
+      "commit": "3910839 (live deploy); branch audit-sync-deploy",
+      "repo": "Tools",
+      "layer": "adversary gate tier-2 (haiku + deepseek), multi-round",
+      "caught": "audit-sync deploy arc: sync audit lane hardened across gate rounds. Real catches: (1) bare :batch fallback submits batch on sync lane; (2) timeout is a per-read STALL bound, total_s is the whole-stream budget - lock-steal invariant needs total_s (deepseek root catch); (3) sync call no durable receipt (re-bill on crash); (4) comma-chain hides :batch member; (5) empty preset id accepted; (6) ladder init template :batch self-invalidates; (7) receipt non-object/non-string wedges drain; (8) dead-letter model/text_head misattribution; (9) eager last-resort blocks fallback. All fixed + regression tests. Two-family ladder value: haiku CLEARed code deepseek found real defects in.",
+      "severity": "MEDIUM",
+      "author_disputed": false,
+      "dispute_outcome": "real catches, remediated RED->GREEN; deployed live; not rebutted",
+      "resolution": "fixed; deployed live 3910839; 90/90 selftest; live probe CLEAR",
+      "artifact": "Tools .adversary/reviews/gate_20261119-172224.md (final WARN->CLEAR after severity fix)"
     }
   ]
 }
