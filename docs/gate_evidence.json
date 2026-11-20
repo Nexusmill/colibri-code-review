@@ -8560,6 +8560,20 @@
       "dispute_outcome": "real catches, remediated RED->GREEN; deployed live; not rebutted",
       "resolution": "fixed; deployed live 3910839; 90/90 selftest; live probe CLEAR",
       "artifact": "Tools .adversary/reviews/gate_20261119-172224.md (final WARN->CLEAR after severity fix)"
+    },
+    {
+      "id": "EV-576",
+      "date": "2026-11-20",
+      "commit": "e495514 (Tools, after in-session fix); gate BLOCK on first attempt",
+      "repo": "Tools",
+      "layer": "adversary gate tier-1 + tier-2 confirmation",
+      "caught": "opencode-sync s4/s6 preserved plugin lists only when preserve_plugins=false, and that branch FILTERED OUT non-nexusmill plugin entries - silently deleting operator-owned OpenCode config, contradicting the README's additive contract and the owner's additive-only ruling.",
+      "severity": "MEDIUM",
+      "author_disputed": false,
+      "dispute_outcome": "not disputed; real defect",
+      "resolution": "fixed RED-first: removed the filter entirely; s4/s6 now always preserve every existing plugin entry and append only their own. Re-ran sync_all twice (idempotent hashes) and S7 live (16/16 PASS); recommit e495514 CLEAR.",
+      "artifact": "Tools .adversary/reviews/gate_20261120-081549.md",
+      "source": "adversary gate commit review (BLOCK -> fixed -> CLEAR)"
     }
   ]
 }
