@@ -10,8 +10,6 @@ Works with **any OpenRouter model**. **GLM‑5.2** (`z-ai/glm-5.2`) and **Kimi K
 (`moonshotai/kimi-k3`) are pinned to the top of the picker — both are cheap and strong for
 review work.
 
-![console](docs/screenshot.png)
-
 ## Quick start
 
 ```bash
