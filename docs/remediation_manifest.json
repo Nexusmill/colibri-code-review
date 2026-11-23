@@ -326,6 +326,14 @@
       "verification": "Verified actual applied files on 2026-09-27: tests/test_analyzer.py 135/135; tests/test_sweep_fixes.py 2/2; tests/test_scanner_ext.py 11/11; pytest tests/test_agent_error_rates.py tests/test_review_remediation.py tests/test_console_remediation.py 75 passed. All commands exit 0. Offline tests; browser/live-provider behavior not exercised. Targeted regressions: test_same_second_collision_keeps_first_denial",
       "source": "Fresh in-session Codex Colibri review 2026-09-26; independently gated exact-byte changes using Qwen 3.8 Flash and user-selected openai/gpt-6-luna-pro.",
       "status": "fixed"
+    },
+    {
+      "date": "2026-11-23",
+      "file": "analyzer.py",
+      "finding": "process persona fetch: urllib default UA bot-filtered by CF edge (403) AND prompt name slash unencoded (404) - every process review silently used the committed fallback instead of Langfuse colibri/process",
+      "fix": "User-Agent nexusmill-colibri/1.0 + quote(name, safe=\"\") percent-encoding; RED-first test asserts UA + encoded URL; live fetch returns REMOTE persona (1468 chars)",
+      "source": "Langfuse dependency sweep (owner order 2026-11-23)",
+      "status": "fixed"
     }
   ]
 }

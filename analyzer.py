@@ -28,13 +28,16 @@ def _process_system():
         sk = keys.get("LANGFUSE_SECRET_KEY") or os.environ.get("LANGFUSE_SECRET_KEY", "")
         host = keys.get("LANGFUSE_HOST") or os.environ.get("LANGFUSE_HOST", "http://localhost:3000")
         if pk and sk:
-            from urllib.parse import urlsplit
+            from urllib.parse import urlsplit, quote
             u = urlsplit(host)
             if u.scheme == "http" and u.hostname not in ("localhost", "127.0.0.1", "::1"):
                 raise RuntimeError("refusing to send Langfuse credentials over non-local HTTP")
+            # prompt names contain slashes - percent-encode or the API 404s
             req = urllib.request.Request(
-                host.rstrip("/") + "/api/public/v2/prompts/colibri/process?label=production",
-                headers={"Authorization": "Basic " + base64.b64encode(f"{pk}:{sk}".encode()).decode()})
+                host.rstrip("/") + "/api/public/v2/prompts/" + quote("colibri/process", safe="") + "?label=production",
+                headers={"Authorization": "Basic " + base64.b64encode(f"{pk}:{sk}".encode()).decode(),
+                         # CF edge bot-filters python-urllib's default UA (403).
+                         "User-Agent": "nexusmill-colibri/1.0"})
             with urllib.request.urlopen(req, timeout=5) as r:
                 d = json.loads(r.read().decode("utf-8"))
             p = d.get("prompt")
