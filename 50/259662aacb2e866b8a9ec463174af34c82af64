@@ -1,0 +1,41 @@
+{
+ "type": "CLEAR",
+ "commit": "50259662aacb2e866b8a9ec463174af34c82af64",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=5cfe53fc0bc3",
+ "when": "20261123-002145",
+ "files": {
+  "analyzer.py": {
+   "sha": "40ff762f5a5613444c9f62bfbb1b56fe295b2139476c21b895a1b304d90f6db1",
+   "model": "@preset/gate-gemini-25-flash",
+   "verdict": "CLEAR",
+   "when": "20261123-002140",
+   "artifact": ".adversary\\reviews\\gate_20261123-002140.md"
+  },
+  "docs/remediation_manifest.json": {
+   "sha": "3592a815d3a4eac9a415bc72dea7312cbb46f0312b970517c6baebb9e1c20e3f",
+   "model": "@preset/gate-gemini-25-flash",
+   "verdict": "CLEAR",
+   "when": "20261123-002140",
+   "artifact": ".adversary\\reviews\\gate_20261123-002140.md"
+  },
+  "tests/test_process_mode.py": {
+   "sha": "36a0e44fb47bd7a31cfc0fbf83a5cf3578588ea4dca6aca5778c49d8843ecefb",
+   "model": "@preset/gate-gemini-25-flash",
+   "verdict": "CLEAR",
+   "when": "20261123-002140",
+   "artifact": ".adversary\\reviews\\gate_20261123-002140.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261123-002140.md": "model: @preset/gate-gemini-25-flash | provider: anthropic-messages | usage: {'prompt_tokens': 0, 'completion_tokens': 1135, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=5cfe53fc0bc3 | files: ['analyzer.py', 'docs/remediation_manifest.json', 'tests/test_process_mode.py'] | prompt: gate/adversary-review/gemini-25-flash@1 (langfuse) | caller: unknown\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261123-002140.md": {
+   "embedded": "c84fe02f76648e2517b633e70448995bebd39f469379accc359335960cec8ffe",
+   "disk": "c84fe02f76648e2517b633e70448995bebd39f469379accc359335960cec8ffe"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "501221c789d065e662abebe9d38f74d84ae91351853b06cc202444294b9c4124"
+}
