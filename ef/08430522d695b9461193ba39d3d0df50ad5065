@@ -1,0 +1,27 @@
+{
+ "type": "CLEAR",
+ "commit": "ef08430522d695b9461193ba39d3d0df50ad5065",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=5cfe53fc0bc3",
+ "when": "20261123-035155",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "266bb5a1d0fa1caaacad25610c540fbc130923055bfdcd64637ee5cb87be9d54",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261123-035151",
+   "artifact": ".adversary\\reviews\\gate_20261123-035151.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261123-035151.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 2922, 'completion_tokens': 2367, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=5cfe53fc0bc3 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nNo defects found in the staged change. It appends a well-formed `EV-583` object to the `evidence` array in `docs/gate_evidence.json`, and the new object's braces and brackets balance.\r\n\r\nThe new entry omits `author_disputed`, `dispute_outcome`, `artifact`, and `source`, which the surrounding entries carry. I cannot see a consumer of this file in the provided bytes, so I can't show that the omission breaks anything. No finding.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261123-035151.md": {
+   "embedded": "4d90394f82315b59d683b1c05850305990a8edd088b240041ab52a52007343d6",
+   "disk": "4d90394f82315b59d683b1c05850305990a8edd088b240041ab52a52007343d6"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "mac": "0efe66b2b04cff7166e7a51d7cec66482a96bb1b0e50b652537b76d64328f353"
+}
