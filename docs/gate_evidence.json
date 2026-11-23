@@ -8574,6 +8574,20 @@
       "resolution": "fixed RED-first: removed the filter entirely; s4/s6 now always preserve every existing plugin entry and append only their own. Re-ran sync_all twice (idempotent hashes) and S7 live (16/16 PASS); recommit e495514 CLEAR.",
       "artifact": "Tools .adversary/reviews/gate_20261120-081549.md",
       "source": "adversary gate commit review (BLOCK -> fixed -> CLEAR)"
+    },
+    {
+      "id": "EV-583",
+      "date": "2026-11-23",
+      "commit": "3af83508 (Nexusmill GUI tranche; pre-commit BLOCK remediated)",
+      "repo": "Nexusmill",
+      "layer": "adversary gate tier-1 @preset/gate-gemini-25-flash + tier-2 @preset/gate-haiku-55",
+      "caught": "arcbox GUI do_POST (start/stop) had no CSRF protection: a simple cross-origin POST from any web page the owner visits to loopback:8095 could start/stop AI services and GPU model loads (no preflight, no custom header, no Origin/Host check). Exposure surfaced when the box-only GUI was brought under repo tracking.",
+      "severity": "MEDIUM",
+      "resolution": "Required X-Arcbox: 1 custom header on POST (forces a CORS preflight the server never approves); GUI JS sends it on actions; RED-first tests (no-header POST 403, header passes guard, page carries the header) 3/3 green; deployed + service restarted; re-committed 3af83508 gate CLEAR + notarized, adjudication fixed:3. Finding addressed, not rebutted.",
+      "refs": [
+        "Nexusmill .adversary/reviews/gate_20261123-002320.md",
+        "Nexusmill tests/arcbox/test_gui_csrf.py"
+      ]
     }
   ]
 }
