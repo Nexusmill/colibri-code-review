@@ -8588,6 +8588,20 @@
         "Nexusmill .adversary/reviews/gate_20261123-002320.md",
         "Nexusmill tests/arcbox/test_gui_csrf.py"
       ]
+    },
+    {
+      "id": "EV-584",
+      "date": "2026-11-24",
+      "commit": "0c229663 (Nexusmill seat-control tranche; remediation of prior BLOCK)",
+      "repo": "Nexusmill",
+      "layer": "adversary gate tier-1 audit audit_20261123-002638-086740709c (sampled-audit WARNING at commit)",
+      "caught": "arcbox GUI three MEDIUM catches: stale post-action status (refresh discarded mid-pass), false-green exited.*0 regex, raw port in href attribute (XSS into the action seam).",
+      "severity": "MEDIUM",
+      "resolution": "All three fixed in 0c229663: forced post-action refresh, anchored exited (0), esc(port). CSRF tests 3/3 green post-fix; deployed + restarted; gate CLEAR + notarized. Findings addressed, not rebutted.",
+      "refs": [
+        "Nexusmill .adversary/reviews/audit_20261123-002638-086740709c.md",
+        "Nexusmill docs/ENGINE_SERVING_RUNBOOK.md"
+      ]
     }
   ]
 }
