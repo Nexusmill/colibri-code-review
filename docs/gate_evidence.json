@@ -8602,6 +8602,39 @@
         "Nexusmill .adversary/reviews/audit_20261123-002638-086740709c.md",
         "Nexusmill docs/ENGINE_SERVING_RUNBOOK.md"
       ]
+    },
+    {
+      "id": "EV-585",
+      "date": "2026-11-24",
+      "commit": "this commit (Nexusmill runbook reword)",
+      "repo": "Nexusmill",
+      "layer": "adversary gate tier-1 audit audit_20261124-120759-153ed1628b (WARN/LOW)",
+      "caught": "Runbook lesson 6 pre-classified the driver NOT-NOTARIZED warning as advisory/not-a-defect from inside staged data - reviewer-facing suppression wording.",
+      "severity": "LOW",
+      "resolution": "Reworded to state the cmd_record mechanism (docs-only skip, tripwire keys on code commits) and instruct verifying the commit file list; no pre-classification of reviewer behavior.",
+      "refs": ["Nexusmill .adversary/reviews/audit_20261124-120759-153ed1628b.md"]
+    },
+    {
+      "id": "EV-586",
+      "date": "2026-11-24",
+      "commit": "this commit (Nexusmill mem_mark execute branch)",
+      "repo": "Nexusmill",
+      "layer": "adversary gate tier-1 audit audit_20261122-185101-5492884350 (BLOCK)",
+      "caught": "execute-wrapped direct work_summary.py -- / memory_write.py -- invocations not stamped (G46 false stop failure).",
+      "severity": "MEDIUM",
+      "resolution": "Execute branch mirrors Bash invocation shapes; T1c RED pre-fix / GREEN post-fix; 18 passed. Addressed, not rebutted.",
+      "refs": ["Nexusmill .adversary/reviews/audit_20261122-185101-5492884350.md", "Nexusmill tests/enforcement/test_mem_mark_execute.py"]
+    },
+    {
+      "id": "EV-587",
+      "date": "2026-11-24",
+      "commit": "this commit (Nexusmill langfuse base resolution)",
+      "repo": "Nexusmill",
+      "layer": "adversary gate tier-1 audit audit_20261123-002153-ac45c2fa0a (BLOCK)",
+      "caught": "Empty first-matching .env assignment yielded empty Langfuse base (path-only URL); localhost test depended on ambient env.",
+      "severity": "MEDIUM",
+      "resolution": "Skip empty assignments, env_path fixture param, monkeypatch-clear ambient overrides; RED pre-fix / GREEN post-fix; 18 passed. Addressed, not rebutted.",
+      "refs": ["Nexusmill .adversary/reviews/audit_20261123-002153-ac45c2fa0a.md", "Nexusmill tools/knowdit_chain/tests/test_langfuse_experiments.py"]
     }
   ]
 }
