@@ -1,0 +1,30 @@
+{
+ "type": "CLEAR",
+ "commit": "028888fbb5cfd9e1bc1a6e0ee0bceb00fc745cbd",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=5cfe53fc0bc3",
+ "when": "20261124-112809",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "b444fa16a7464644b8beeb478e42231786ede157ddf1e58a9dd7de1d6240d75e",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261124-112807",
+   "artifact": ".adversary\\reviews\\gate_20261124-112807.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261124-112807.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 2910, 'completion_tokens': 532, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=5cfe53fc0bc3 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nNo defects found in this change.\r\n\r\nThe staged change appends one well-formed evidence object (`EV-584`) to the `evidence` array in `docs/gate_evidence.json`. The diff keeps the closing brackets and the comma after the previous entry, so the file remains valid JSON. The new string values contain no unescaped quotes. The claims in the entry (test results, commit hashes, deployment, notarization) cannot be checked against the provided bytes, so I did not treat them as findings. Whether `EV-584` duplicates an existing id elsewhere in the file is also outside the visible window.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261124-112807.md": {
+   "embedded": "4e866eb48902a0fc212e0a39874346c26c8836b7aaccdc24528ccaab224dbe54",
+   "disk": "4e866eb48902a0fc212e0a39874346c26c8836b7aaccdc24528ccaab224dbe54"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "MUgskB6u+RnPK0DBHDoyBZW65XypFmARLTrmM/qYJ+fS9lhiQRPzKgmVw2Vsi5VJvE5W7GNw/WPM/MjYX10bBg==",
+ "mac": "fae1f87a9966594325a842accd0efa45ea68b7b4eb51f48cacdcc254013e2c29"
+}
