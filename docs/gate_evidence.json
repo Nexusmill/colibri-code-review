@@ -8672,6 +8672,15 @@
         "crates/knowdit-cg-static/src/fgw.rs",
         "junk/commit_msgs/embed-managed-lifecycle.txt"
       ]
+    },
+    {
+      "id": "EV-590",
+      "date": "2026-11-25",
+      "commit": "fleet watcher-tail fix (uncommitted, gate gate_20261125-083513 BLOCK)",
+      "repo": "fleet",
+      "layer": "adversary gate tier-1 + tier-2 confirm gate_20261125-083513 (BLOCK)",
+      "caught": "REAL gate catch: the whole-run fallback in repetition_streak left seat-only rows without a persona key, so the degenerate-tail guard never tripped for a single-seat handoff loop (fail-open). The gate blocked the commit; fixed by tagging seat rows with persona + a production-shape test.",
+      "severity": "MEDIUM"
     }
   ]
 }
