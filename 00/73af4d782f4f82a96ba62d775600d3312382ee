@@ -1,0 +1,30 @@
+{
+ "type": "CLEAR",
+ "commit": "0073af4d782f4f82a96ba62d775600d3312382ee",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=5cfe53fc0bc3",
+ "when": "20261125-041205",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "238e734635edb85a1d858ed2d9be20dedb31683f90ab6bfe6c878efca0105176",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261125-041202",
+   "artifact": ".adversary\\reviews\\gate_20261125-041202.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261125-041202.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 7847, 'completion_tokens': 505, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=5cfe53fc0bc3 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (cache) | caller: unknown\r\n\r\nNo defects found. The diff is a JSON-formatting change (single-line `refs` arrays expanded to multi-line) plus one appended entry, EV-589. In the visible bytes, the EV-588 closing brace gains its comma, EV-589 is a well-formed object, and the closing `]` and `}` still match, so the file remains valid JSON. The EV-589 field set matches the neighboring entries. I cannot check the referenced gate artifacts or the knowdit commit from this window, so I make no claim about them.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261125-041202.md": {
+   "embedded": "faf9ddcba7f550b11e5e3badec3592da070cd9a6fef5d85544106550b72d4f58",
+   "disk": "faf9ddcba7f550b11e5e3badec3592da070cd9a6fef5d85544106550b72d4f58"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "b7iyImBDTMOg2lyHCRxhknRVly2gUey8LmiPs3FTG7/fdSJoEEuGu7n+V4OQ00u+/FkpkbgnUTDw6Zi6W22HCg==",
+ "mac": "e3258558b67e6b73cb35be03ef0b920ad777c2fabf5fb50f9337e872ef290ad7"
+}
