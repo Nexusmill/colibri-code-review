@@ -8635,6 +8635,17 @@
       "severity": "MEDIUM",
       "resolution": "Skip empty assignments, env_path fixture param, monkeypatch-clear ambient overrides; RED pre-fix / GREEN post-fix; 18 passed. Addressed, not rebutted.",
       "refs": ["Nexusmill .adversary/reviews/audit_20261123-002153-ac45c2fa0a.md", "Nexusmill tools/knowdit_chain/tests/test_langfuse_experiments.py"]
+    },
+    {
+      "id": "EV-588",
+      "date": "2026-11-24",
+      "commit": "fleet e2e seed a4b0bee (scratch target; the BLOCKed stub seed never landed)",
+      "repo": "fleet",
+      "layer": "adversary gate tier-2 confirm gate_20261124-203152 (BLOCK)",
+      "caught": "E2e seed shipped a NotImplementedError stub whose docstring promised behavior, with 5 acceptance tests all failing at HEAD - the fail-closed gate (generation 3292ca98) refused even a scratch fixture seed.",
+      "severity": "MEDIUM",
+      "resolution": "Addressed, not rebutted: seed redesigned to a green baseline (truncate implemented, 5 tests passing), fleet task made additive (word_count + tests). Green seed CLEAR tier-1, notarized a4b0bee. Live proof the re-cut gate refuses defective commits regardless of fixture intent.",
+      "refs": ["fleet junk/e2e-target-20261124/.adversary/reviews/gate_20261124-203152.md", "fleet junk/e2e-target-20261124/.adversary/reviews/gate_20261124-203259.md"]
     }
   ]
 }
