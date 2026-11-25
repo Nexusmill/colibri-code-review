@@ -1,0 +1,30 @@
+{
+ "type": "CLEAR",
+ "commit": "e7d9cb9d0a2cd59949597d6bf0e29c801536ba67",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=5cfe53fc0bc3",
+ "when": "20261124-203529",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "2ab64b5af7f5a11e44d1eca59d6378c48ae7c3a63921cf66c418a3edff9a28c2",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261124-203526",
+   "artifact": ".adversary\\reviews\\gate_20261124-203526.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261124-203526.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 2817, 'completion_tokens': 706, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=5cfe53fc0bc3 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nNo defects found in this change. The staged diff appends one well-formed object to the `evidence` array in `docs/gate_evidence.json`. The preceding entry's closing brace gains a comma (`+    },`), the new object closes with `    }`, and the array's `  ]` still follows, so the JSON structure remains valid.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261124-203526.md": {
+   "embedded": "00d8864620213831dfa0220d08e0abc4ce3426017acacd895c3591cc9fe72bab",
+   "disk": "00d8864620213831dfa0220d08e0abc4ce3426017acacd895c3591cc9fe72bab"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "Si7YyenekL7MH3jjmHXIVjO91svtEtoxuLH0HkRnmZIiT8Wf9CVB2o8iJWCWfBMw6hyuWv2zY6tynZKV7jzRCw==",
+ "mac": "f0c4e79ad46d6bd0bc033a7da3f6fd66fba253f1b3899d820ba337825ad2f5bc"
+}
