@@ -3,6 +3,24 @@
   "_covenant": "Every catch that forces a remediation gets a row IN THE SAME WORKING SESSION as the catch: date, repo, layer (gate-review BLOCK / pre-commit wall / post-commit notary / push guard / auditor / harness guard / CI / advisor second-reviewer), what was caught, severity, whether the author initially disputed it (false rebuttals are the strongest rows - they prove authors defend invented claims, the gate's founding thesis), the resolution, and artifact references. Rows are never deleted; a catch later shown false is amended in place with the evidence.",
   "entries": [
     {
+      "id": "EV-591",
+      "date": "2026-11-25",
+      "commit": "Nexusmill 369f4f42 (feat(knowdit-eval): parallel golden/unmatched-emission reviewer; CLEAR + notarized)",
+      "repo": "Nexusmill",
+      "layer": "gate-review BLOCK x2 (MEDIUM, blind tier-1+strong rung) on new reviewer tranche; both fixed, final CLEAR + notarized",
+      "file-remediated": "tools/knowdit_lane/tests/test_golden_review.py (tracked relative fixture) + tools/knowdit_lane/golden_review.py (equal anchor sets counted as duplicate)",
+      "caught": "Round 1 MEDIUM: test_build_source_index_reads_solidity_functions hardcoded an absolute Windows path to a junk/ fixture (gitignored), so the committed test deterministically failed on any other machine/CI. Round 2 MEDIUM: judge_unmatched used a strict len(grounded) < len(gf) subset check, so an emission whose grounded anchors EXACTLY equalled a golden's anchors was classified REAL_NOVEL and added as a duplicate golden in re-score, inflating augmented coverage and potentially flipping the ranking the module reports.",
+      "severity": "MEDIUM x2",
+      "author_initially": "No false rebuttal: both findings reproduced against bytes and fixed on merits; RED-first regression test added for the second (test_equal_anchor_sets_are_duplicate_not_novel).",
+      "resolution": "Fixture moved to tracked tools/knowdit_lane/tests/fixtures/contracts/Bond.sol and resolved relative to ROOT with an is_dir assertion. Strict subset condition removed with an inline evidence comment. Final suite 9 tests OK; bounded demo RE-SCORE: 14 real-novel (fixed from 19), ranking still stable; commit CLEAR with notary note.",
+      "refs": [
+        "Nexusmill .adversary/reviews/gate_20261125-152419.md",
+        "Nexusmill .adversary/reviews/gate_20261125-152606.md",
+        "Nexusmill commit 369f4f42",
+        "work nexusmill/golden-unmatched-reviewer"
+      ]
+    },
+    {
       "id": "EV-574",
       "date": "2026-11-19",
       "commit": "Tools 44b2a3a (feat(gate): per-stage verifier visibility events, isolated telemetry T2); enablement DEFERRED to nexusmill/gate-verify-enablement-hardening",
