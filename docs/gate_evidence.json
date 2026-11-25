@@ -8612,7 +8612,9 @@
       "caught": "Runbook lesson 6 pre-classified the driver NOT-NOTARIZED warning as advisory/not-a-defect from inside staged data - reviewer-facing suppression wording.",
       "severity": "LOW",
       "resolution": "Reworded to state the cmd_record mechanism (docs-only skip, tripwire keys on code commits) and instruct verifying the commit file list; no pre-classification of reviewer behavior.",
-      "refs": ["Nexusmill .adversary/reviews/audit_20261124-120759-153ed1628b.md"]
+      "refs": [
+        "Nexusmill .adversary/reviews/audit_20261124-120759-153ed1628b.md"
+      ]
     },
     {
       "id": "EV-586",
@@ -8623,7 +8625,10 @@
       "caught": "execute-wrapped direct work_summary.py -- / memory_write.py -- invocations not stamped (G46 false stop failure).",
       "severity": "MEDIUM",
       "resolution": "Execute branch mirrors Bash invocation shapes; T1c RED pre-fix / GREEN post-fix; 18 passed. Addressed, not rebutted.",
-      "refs": ["Nexusmill .adversary/reviews/audit_20261122-185101-5492884350.md", "Nexusmill tests/enforcement/test_mem_mark_execute.py"]
+      "refs": [
+        "Nexusmill .adversary/reviews/audit_20261122-185101-5492884350.md",
+        "Nexusmill tests/enforcement/test_mem_mark_execute.py"
+      ]
     },
     {
       "id": "EV-587",
@@ -8634,7 +8639,10 @@
       "caught": "Empty first-matching .env assignment yielded empty Langfuse base (path-only URL); localhost test depended on ambient env.",
       "severity": "MEDIUM",
       "resolution": "Skip empty assignments, env_path fixture param, monkeypatch-clear ambient overrides; RED pre-fix / GREEN post-fix; 18 passed. Addressed, not rebutted.",
-      "refs": ["Nexusmill .adversary/reviews/audit_20261123-002153-ac45c2fa0a.md", "Nexusmill tools/knowdit_chain/tests/test_langfuse_experiments.py"]
+      "refs": [
+        "Nexusmill .adversary/reviews/audit_20261123-002153-ac45c2fa0a.md",
+        "Nexusmill tools/knowdit_chain/tests/test_langfuse_experiments.py"
+      ]
     },
     {
       "id": "EV-588",
@@ -8645,7 +8653,25 @@
       "caught": "E2e seed shipped a NotImplementedError stub whose docstring promised behavior, with 5 acceptance tests all failing at HEAD - the fail-closed gate (generation 3292ca98) refused even a scratch fixture seed.",
       "severity": "MEDIUM",
       "resolution": "Addressed, not rebutted: seed redesigned to a green baseline (truncate implemented, 5 tests passing), fleet task made additive (word_count + tests). Green seed CLEAR tier-1, notarized a4b0bee. Live proof the re-cut gate refuses defective commits regardless of fixture intent.",
-      "refs": ["fleet junk/e2e-target-20261124/.adversary/reviews/gate_20261124-203152.md", "fleet junk/e2e-target-20261124/.adversary/reviews/gate_20261124-203259.md"]
+      "refs": [
+        "fleet junk/e2e-target-20261124/.adversary/reviews/gate_20261124-203152.md",
+        "fleet junk/e2e-target-20261124/.adversary/reviews/gate_20261124-203259.md"
+      ]
+    },
+    {
+      "id": "EV-589",
+      "date": "2026-11-25",
+      "commit": "knowdit c7785a6e2ea197d85b61e473e610e4de362e64df",
+      "repo": "knowdit",
+      "layer": "adversary gate tier-2 confirm gate_20261125-033725 (BLOCK) + gate_20261125-033914 (BLOCK); CLEAR gate_20261125-034330",
+      "caught": "Two gate catches, both real: (1) no-opt-in EmbedServerGuard Drop removed an externally configured KNOWDIT_EMBED_URL; (2) configured non-default port with the fixed-port embed_server.py stalled ~30s before fallback. A third finding (per-call RAII scope) was accepted by explicit owner directive, not rebutted.",
+      "severity": "MEDIUM",
+      "resolution": "Addressed, not rebutted: set_url flag so Drop restores only what the guard exported; early reject of unsupported non-default port when using the bootstrap script. RED-first regression tests no_opt_in_guard_preserves_external_url and unsupported_nondefault_port_degrades_without_stall. cargo test -p knowdit-cg-static: 28 passed, 0 failed. Gate CLEAR note c7785a6e2ea1.",
+      "refs": [
+        "crates/knowdit-cg-static/src/embed.rs",
+        "crates/knowdit-cg-static/src/fgw.rs",
+        "junk/commit_msgs/embed-managed-lifecycle.txt"
+      ]
     }
   ]
 }
