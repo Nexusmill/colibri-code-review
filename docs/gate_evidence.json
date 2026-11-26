@@ -8699,6 +8699,15 @@
       "layer": "adversary gate tier-1 + tier-2 confirm gate_20261125-083513 (BLOCK)",
       "caught": "REAL gate catch: the whole-run fallback in repetition_streak left seat-only rows without a persona key, so the degenerate-tail guard never tripped for a single-seat handoff loop (fail-open). The gate blocked the commit; fixed by tagging seat rows with persona + a production-shape test.",
       "severity": "MEDIUM"
+    },
+    {
+      "id": "EV-591",
+      "date": "2026-11-26",
+      "commit": "Nexusmill 39628a15 (gate_20261125-214847 BLOCK)",
+      "repo": "Nexusmill",
+      "layer": "adversary gate tier-1 + tier-2 confirm gate_20261125-214847 (BLOCK)",
+      "caught": "REAL gate catch: first commit attempt for the semantic-validator grade fixes was BLOCKED with 4 findings. Fixed before re-commit: (1) MEDIUM D7 scored as full pass (4.0) with no comparison corpus while dedup.evaluated=false - now D7=None and excluded from the weighted total; (2) LOW trap config declared `expect` but code read `expect_not` - aligned to `expect_not` (judge must not VERIFY a defective trap) and traps now run only at the config-pinned judge count; (3) LOW stale `abstain_on_contradiction` config key no longer read - removed; (4) LOW stale test counts (44/42 vs 56) in calibration doc and manifest row - corrected to 56. Re-commit CLEAR + notarized.",
+      "severity": "MEDIUM"
     }
   ]
 }
