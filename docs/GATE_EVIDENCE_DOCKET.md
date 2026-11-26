@@ -1749,3 +1749,11 @@ Forty-three findings across thirty-five rows - forty-two fixed test-first and re
    - **EV-545** (LOW, 2026-11-16, fleet smoke-hardening round 2) the shell-read ban matched English words anywhere - git commit -m "type hints" refused. Fixed: command-head anchoring (segment start / after | ; &, optional path prefix); 2 RED rows. fleet 95688ab.
    - **EV-546** (MEDIUM, 2026-11-16, fleet patch-boundary round 1) the worktree salvage diff omitted UNTRACKED new files (git diff HEAD) - an incomplete patch could CLEAR. Fixed: intent-to-add before diffing; Add File shape proven to apply. fleet e0b7ead.
    - **EV-547** (MEDIUM, 2026-11-16, fleet patch-boundary tier 1) submit_patch validation accepts 'diff --git ' alone (no ---/+++/@@) - malformed diffs recorded; tier 2 cleared-unedited (model variance), the finding is REAL. Fix queued behind the running consultation build (mid-run commit would race the builder). fleet e0b7ead; fix to follow.
+
+
+## EV-577..579 - 2026-11-21/26 - Nexusmill - windows-rsi-genome (3 gate-BLOCK rounds + real-seed e2e catch)
+
+Real catches in the genome build forced into remediation, same session (Nexusmill 2dbc9b3d, 3 BLOCK rounds / 17 findings, and the e91b9b66 2026-11-26 real-seed e2e fix):
+   - **EV-577** (HIGH + MEDIUM x5, gate round 1) six fail-open defects: defect check never failed, Layer B ledger disabled, unrestricted-bash lock single-key-only, promote skipped lock check + ignored live_dir, spend cap unenforced, duplicate seed ids. All fixed + 4 RED tests.
+   - **EV-578** (HIGH + MEDIUM x4, gate round 2) five defects introduced by the round-1 fixes: empty-diff comment/code contradiction, SKILL_GATE_OFF literal-'1' match, fail_closed whitespace-only match, English words as defect indicators, unittest.main() guard before regression classes. All fixed + 4 RED tests.
+   - **EV-579** (HIGH + MEDIUM x4 + LOW + MEDIUM, gate round 3 + real-seed e2e) six fail-open/incomplete-path defects plus the first actual real-seed probe crash: cp1252 decoding of opencode.exe UTF-8 output killed the subprocess reader thread (None stdout/stderr -> TypeError) after ~191s, missed by all 26 unit tests. Fixed with decode_child_output() bytes->UTF-8 errors='replace'; RED 3 fail -> GREEN 29 pass; e91b9b66 gate CLEAR + notarized.

@@ -8708,6 +8708,61 @@
       "layer": "adversary gate tier-1 + tier-2 confirm gate_20261125-214847 (BLOCK)",
       "caught": "REAL gate catch: first commit attempt for the semantic-validator grade fixes was BLOCKED with 4 findings. Fixed before re-commit: (1) MEDIUM D7 scored as full pass (4.0) with no comparison corpus while dedup.evaluated=false - now D7=None and excluded from the weighted total; (2) LOW trap config declared `expect` but code read `expect_not` - aligned to `expect_not` (judge must not VERIFY a defective trap) and traps now run only at the config-pinned judge count; (3) LOW stale `abstain_on_contradiction` config key no longer read - removed; (4) LOW stale test counts (44/42 vs 56) in calibration doc and manifest row - corrected to 56. Re-commit CLEAR + notarized.",
       "severity": "MEDIUM"
+    },
+    {
+      "id": "EV-577",
+      "date": "2026-11-21",
+      "commit": "Nexusmill 2dbc9b3d (feat(rsi): windows-native genome loop; 3 gate rounds, 17 findings fixed)",
+      "repo": "Nexusmill",
+      "layer": "gate-review BLOCK round 1 (tier-1 haiku-55, 6 findings) on new tools/rsi/genome/* tranche; all fixed before CLEAR",
+      "file-remediated": "tools/rsi/genome/grader_a.py; tools/rsi/genome/loop.py; tools/rsi/genome/safety_lock.py; tools/rsi/genome/seeds/mined.json",
+      "caught": "Six REAL fail-open defects in the first-draft genome loop: (1) MEDIUM check_defect_absent could never fail - indicators only from backtick spans absent in seeds AND probe omitted produced_diff, so Layer A scored 1.0 on recurring defects; (2) HIGH probe's Layer B ledger check disabled (ledger_path=None), silently skipping the posture-bypass check; (3) MEDIUM safety_lock unrestricted-bash check fired only for a single-key dict, so {'*':'allow','git push *':'allow'} passed with no backstop; (4) MEDIUM promote_candidate never ran check_candidate and ignored its live_dir parameter, so a lock-violating config could reach live with a broken rollback; (5) MEDIUM spend_cap accepted but never read - unbounded paid OpenCode runs; (6) MEDIUM two mined seeds shared an id, so one could never be selected and results were overwritten. Root cause: full loop written in one pass without RED-first tests per guard (G41 error-introduction class).",
+      "severity": "HIGH + MEDIUM x5",
+      "author_initially": "No false rebuttal: all six reproduced against bytes and fixed on merits; 4 regression tests added.",
+      "resolution": "Broadened defect indicators + probe passes git diff; ledger located via TEMP/skill_gate time-window; bash lock checks any effective deny; promote runs check_candidate first; overspend zeroes both layer scores; seed ids made unique (test asserts). Verified in 26/26 unit tests + process review.",
+      "refs": [
+        "Nexusmill .adversary/reviews/gate_20261121-105420.md",
+        "Nexusmill commit 2dbc9b3d",
+        "Nexusmill .colibri_reviews/grader_a.py__process__de493620.md",
+        "work nexusmill/windows-rsi-genome"
+      ]
+    },
+    {
+      "id": "EV-578",
+      "date": "2026-11-21",
+      "commit": "Nexusmill 2dbc9b3d (round 2 of 3)",
+      "repo": "Nexusmill",
+      "layer": "gate-review BLOCK round 2 (tier-1 haiku-55, 5 findings) on the round-1 fixes; all fixed before CLEAR",
+      "file-remediated": "tools/rsi/genome/grader_a.py; tools/rsi/genome/safety_lock.py; tools/rsi/genome/tests/test_genome.py",
+      "caught": "Five REAL defects introduced BY the round-1 fixes (G41 fix's-own-failure-path class): (1) MEDIUM check_defect_absent comment said fail-closed on empty diff but code returned True; (2) HIGH SKILL_GATE_OFF lock matched only the literal string '1', so true/1/yes bypassed; (3) MEDIUM fail_closed_tools emptiness matched only two exact whitespace spellings, so [ ] or a newline bypassed; (4) MEDIUM identifier regex admitted ordinary English words (running/eviction/orphaning), so correct fixes scored 0 on substring collision; (5) MEDIUM unittest.main() guard sat before the new regression classes, so direct script runs silently skipped them. Root cause: string-literal matching instead of semantic/regex checks + test-file assembly order.",
+      "severity": "HIGH + MEDIUM x4",
+      "author_initially": "No false rebuttal: all five reproduced against bytes and fixed on merits; 4 regression tests added.",
+      "resolution": "Empty diff returns False; SKILL_GATE_OFF regex matches any truthy form; fail_closed regex whitespace-insensitive; identifiers require _ or . segments (leading _ allowed, prose excluded); unittest.main() moved to file end. Verified in 26/26 unit tests.",
+      "refs": [
+        "Nexusmill .adversary/reviews/gate_20261121-105702.md",
+        "Nexusmill commit 2dbc9b3d",
+        "Nexusmill .colibri_reviews/grader_a.py__process__de493620.md"
+      ]
+    },
+    {
+      "id": "EV-579",
+      "date": "2026-11-21",
+      "commit": "Nexusmill 2dbc9b3d (round 3 of 3, final CLEAR) + e91b9b66 (2026-11-26 real-seed e2e)",
+      "repo": "Nexusmill",
+      "layer": "gate-review BLOCK round 3 (tier-1 haiku-55, 6 findings) + real-seed end-to-end crash found by actually running the probe (not by unit tests)",
+      "file-remediated": "tools/rsi/genome/grader_a.py; tools/rsi/genome/grader_b.py; tools/rsi/genome/loop.py; tools/rsi/genome/isolation.py; tools/rsi/genome/tests/test_genome.py; docs/remediation_manifest.json",
+      "caught": "Six REAL incomplete-failure-path defects in round 3: (1) MEDIUM/HIGH check_defect_absent still fail-open for no-indicator defect classes, non-improving candidate could score 1.0; (2) MEDIUM grader_b silently dropped unparseable ledger, reporting posture bypass as clean; (3) MEDIUM overspend flagged (exit 137) but never read by compose, so paid overspend had no selection effect; (4) MEDIUM compose averaged over independently supplied lists, so mismatched seed subsets could promote; (5) MEDIUM create_candidate discarded parent's instruction edits on chained candidates (lineage lost); (6) LOW ledger selected from shared TEMP without a time filter (concurrent session evidence). THEN on 2026-11-26 the first REAL-SEED e2e probe (not a unit test) crashed at ~191s: subprocess.run(text=True) decoded opencode.exe UTF-8 byte 0x90 as cp1252, killing the subprocess reader thread and leaving stdout/stderr=None -> TypeError, aborting the probe - a defect every command-check and all 26 unit tests missed.",
+      "severity": "HIGH + MEDIUM x4 + LOW + MEDIUM (e2e crash)",
+      "author_initially": "No false rebuttal: all six round-3 findings reproduced and fixed (5 more regression tests, 26/26 green). The e2e crash was self-caught by running the real probe; RED-first 3 tests failed on buggy bytes, fix applied, GREEN 29/29, committed e91b9b66 with gate CLEAR + notarized and a same-commit remediation-manifest row.",
+      "resolution": "No-indicator fail-closed (env-trap exemption via source field); malformed ledger -> violation; overspend zeroes both layer scores before result write; compose rejects mismatched seed sets; create_candidate inherits parent project dir; ledger filtered to probe window. E2E fix: decode_child_output() in leaf isolation.py (bytes->UTF-8 errors='replace', None->''); probe/run_tests/run_gate_check/git-diff capture use byte capture + helper. Real-seed probe then completed end-to-end (exit 0, live hash unchanged, real gate invoked and returned CLEAR).",
+      "refs": [
+        "Nexusmill .adversary/reviews/gate_20261121-105920.md",
+        "Nexusmill commit 2dbc9b3d",
+        "Nexusmill commit e91b9b66",
+        "Nexusmill .colibri_reviews/grader_a.py__process__de493620.md",
+        "Nexusmill junk/rsi-genome/real_probe_result.json",
+        "work nexusmill/windows-rsi-genome"
+      ]
     }
   ]
 }
