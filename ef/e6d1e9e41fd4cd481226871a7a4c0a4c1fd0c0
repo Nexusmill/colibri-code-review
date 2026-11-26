@@ -1,0 +1,30 @@
+{
+ "type": "CLEAR",
+ "commit": "efe6d1e9e41fd4cd481226871a7a4c0a4c1fd0c0",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=5cfe53fc0bc3",
+ "when": "20261125-215329",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "c559d82d55954d8fc5d5d648cd59012da9bea9475500e6fb845850f96bd34eae",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261125-215326",
+   "artifact": ".adversary\\reviews\\gate_20261125-215326.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261125-215326.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 2736, 'completion_tokens': 406, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=5cfe53fc0bc3 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nNo defects found in `docs/gate_evidence.json`. The staged diff appends an `EV-591` object after `EV-590` and removes the trailing newline. The JSON stays well-formed: the `EV-590` object closes with `}` followed by a comma, the new object is well-formed, and the array and root object close correctly. The missing final newline is style only.\r\n\r\nThe evidence text (the gate verdicts, the fixes, the test counts) describes events outside the provided bytes, so I can't check it against the code. I also can't see the full file, so I can't confirm that `EV-591` is not a duplicate id.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261125-215326.md": {
+   "embedded": "9a6ebc533e70c687decc2271354f1a139caf164335962a0d803c9c86cf166a21",
+   "disk": "9a6ebc533e70c687decc2271354f1a139caf164335962a0d803c9c86cf166a21"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "HkhdD+TMcUQ9V0A/SJtJ8HjFz/Q8WKzyo8/O86JIrgIX2mhHdvNrnXH2c53pNJ+/Ir9It7+RsBJfX7ZBB8pBCA==",
+ "mac": "a12f52a95647a033acc212259f052b59128cf66587872f57ef914fc0d09624ae"
+}
