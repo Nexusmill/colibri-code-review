@@ -8763,6 +8763,23 @@
         "Nexusmill junk/rsi-genome/real_probe_result.json",
         "work nexusmill/windows-rsi-genome"
       ]
+    },
+    {
+      "id": "EV-592",
+      "date": "2026-11-26",
+      "commit": "work 12db551 (chore(work): close nexusmill/windows-rsi-genome; gate BLOCK round 1 then CLEAR)",
+      "repo": "work",
+      "layer": "adversary gate tier-1+tier-2 BLOCK on the close commit's index.json; fixed before re-commit CLEAR",
+      "file-remediated": "work/index.json",
+      "caught": "REAL gate catch: to avoid sweeping another lane's staged index.json blob, the close commit built a surgical index.json from the STAGED bytes plus only this item's row. The gate found this silently REGRESSED seven other lanes' completed item states (knowdit-identical-model-auditor, gate-spec-conformance-layer, gate-warn-silent-exit, arcbox-agent-desktop-control reset done->building; gate-audit-sync-preset, fleet-graph-loop-fix, mcp-bloat-runtime-pin-exa reset to registered) and rewrote their `updated` timestamps back to `created`. Root cause: anti-sweep caution applied to the wrong base - the staged blob predated the other lanes' unstaged completion changes, so using it as the base discarded them.",
+      "severity": "MEDIUM",
+      "author_initially": "No false rebuttal: finding reproduced against the staged/worktree diff (git show :index.json vs worktree) and fixed on merits; no force, no --no-verify.",
+      "resolution": "Restored the FULL worktree index.json bytes (backup taken before the surgical edit) so all lanes' current states are preserved, then re-committed. The scoped commit driver left the other lane's independent staged index blob (7c1934f938a9) untouched. Re-run gate CLEAR + notarized, commit 12db551. work_gate --verify still exit 0 (7 commands).",
+      "refs": [
+        "work .adversary/reviews/gate_20261126-064130.md",
+        "work commit 12db551",
+        "nexusmill junk/rsi-genome/index_full_worktree_backup.json"
+      ]
     }
   ]
 }
