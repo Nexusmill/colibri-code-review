@@ -8780,6 +8780,17 @@
         "work commit 12db551",
         "nexusmill junk/rsi-genome/index_full_worktree_backup.json"
       ]
+    },
+    {
+      "id": "EV-593",
+      "date": "2026-11-27",
+      "commit": "nari-llama.cpp-trellis-sycl c87fb84eb (feat(sycl): implement the Neon XMX review)",
+      "repo": "nari-llama.cpp-trellis-sycl",
+      "layer": "adversary gate tier-2 BLOCK on the first commit attempt; finding applied, re-committed CLEAR",
+      "file-remediated": "ggml/src/ggml-sycl/ggml-sycl.cpp",
+      "caught": "REAL gate catch, MEDIUM, at check_graph_compatibility `case GGML_OP_TRELLIS`. My NeonRank3 change replaced an unconditional `return false` with `if (!ggml_sycl_trellis_is_device_path(node)) return false;`, so graphs became capturable for device-path trellis nodes. The gate pointed out the admitted path allocates from ctx.pool() (x_arg/gathered_out in ggml_sycl_trellis, x_h/x_norm in trellis_product_xmx_sycl) and a synchronous malloc is not capturable, while the neighbouring GGML_OP_MUL_MAT case already gates on `if (!g_ggml_sycl_use_async_mem_op)`. The reviewer was explicit that it could not confirm the reachability from the visible bytes and labelled severity contingent - which is exactly why it was checked rather than applied blindly.",
+      "verification": "Reachability CONFIRMED in source: ggml-sycl.cpp:649 sets `g_ggml_sycl_use_async_mem_op = requested || g_ggml_sycl_enable_graph`, and line 653 then CLEARS it for any device lacking ext_oneapi_async_memory_alloc while graphs stay enabled. A device with graph support but no async-alloc aspect therefore yields graphs-on + sync mallocs, i.e. the state the MUL_MAT guard exists to exclude. Fix: the trellis case now applies the same `if (!g_ggml_sycl_use_async_mem_op) return false;` condition, with the reasoning recorded at the call site. Re-verified after the fix: test-backend-ops -o TRELLIS 380/380, 2/2 backends, rc=0 on BOTH Arc Pro B70 (level_zero:0) and B65 (level_zero:1); tg32 unchanged (5.51 / 3.94 t/s), so the guard costs nothing on capable hardware.",
+      "verdict_rounds": "round 1 BLOCK (tier-2) -> fix applied -> round 2 CLEAR (tier-2), notarized c87fb84eb378"
     }
   ]
 }
