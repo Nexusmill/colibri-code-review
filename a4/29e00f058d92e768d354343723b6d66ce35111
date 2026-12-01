@@ -1,0 +1,37 @@
+{
+ "type": "CLEAR",
+ "commit": "a429e00f058d92e768d354343723b6d66ce35111",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=5cfe53fc0bc3",
+ "when": "20261201-070738",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "213123f03219927ca1fd153094c6ef7785bf9b5adc48d8fcd0a77a3147d50ee3",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261201-070736",
+   "artifact": ".adversary\\reviews\\gate_20261201-070736.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261201-070736.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 3415, 'completion_tokens': 896, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=5cfe53fc0bc3 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nNo defects found in this change. The only edit is to the `verdict_rounds` text of row EV-595, and the new wording is the more accurate reading. The removed line claimed POINTER_CLOSED was \"verified satisfied,\" while the added line says it was \"NOT EXERCISED,\" which matches the row's own reasoning that no repo lost its last valid candidate, so the deny path never ran. The row is kept rather than deleted, the JSON structure is unchanged, and the prior wording stays recoverable from git history.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261201-070705.md",
+  "outcomes": {
+   "fixed": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261201-070736.md": {
+   "embedded": "38d51ef8d1e7cdd866f593e74aebbc0af88341832df3e3006f4f5b16eb5615f3",
+   "disk": "38d51ef8d1e7cdd866f593e74aebbc0af88341832df3e3006f4f5b16eb5615f3"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "nuRMKZVolFp2w+raGUdqSlp5BYFh2NW/oOJhNFAcvTRNRpy0MajiYiHOUw/B7s8Nb+l44wLgr2S2SAM/Mq6wDg==",
+ "mac": "343393323ad3a98e623f1c8f974590825f47659240b9b83bc62332547633f76d"
+}
