@@ -1,0 +1,30 @@
+{
+ "type": "CLEAR",
+ "commit": "b429f4574836180d4b9f2df13f49980b692c1291",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=5cfe53fc0bc3",
+ "when": "20261201-070631",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "a23df9804a6d670cfe5ba5b4c3d006b79633115a6caca0dfc8b1023aa92ff464",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261201-070629",
+   "artifact": ".adversary\\reviews\\gate_20261201-070629.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261201-070629.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 4598, 'completion_tokens': 1197, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=5cfe53fc0bc3 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nLOW: `docs/gate_evidence.json` (new row EV-595, `verdict_rounds` field) overstates what was verified. The row's own `verification` field says `POINTER_CLOSED not exercised`, but `verdict_rounds` then states `invariants verified satisfied on honest grounds`, which covers all three cited invariants, including POINTER_CLOSED. The trigger is any reader who takes the amendment at face value and treats POINTER_CLOSED as checked. The impact is informational only: the evidence ledger overclaims one invariant that the same row admits was never exercised. The JSON structure is otherwise intact (the `},` separator and closing braces line up with the diff), and the other claims I could check against the row's own text are internally consistent, including the 13-invariant count.\r\n\r\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261201-070629.md": {
+   "embedded": "6a70a92bea058d1cb15b904a86676592450492e31e5a433266e7210776b77aee",
+   "disk": "6a70a92bea058d1cb15b904a86676592450492e31e5a433266e7210776b77aee"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "A7GpZXiV1re+vUCaNzBVlVV1Duj37PbjaCKc3ngGBkkGIOupjeWUITu41P8brkBq57XTqe82M0el7vgpREPZBg==",
+ "mac": "75ae37b3d90852639967be2c02a362081a9438987d4f141637bd6e034312b389"
+}
