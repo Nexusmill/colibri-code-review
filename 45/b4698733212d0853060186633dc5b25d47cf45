@@ -1,0 +1,30 @@
+{
+ "type": "CLEAR",
+ "commit": "45b4698733212d0853060186633dc5b25d47cf45",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=5cfe53fc0bc3",
+ "when": "20261201-075542",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "b370a4e6199f2b3fe3449fad3605c2131555d4490b7454279ca975871b2fb3c5",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261201-075540",
+   "artifact": ".adversary\\reviews\\gate_20261201-075540.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261201-075540.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 12525, 'completion_tokens': 2276, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=5cfe53fc0bc3 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nLOW: `docs/gate_evidence.json` (the EV-596 row, `\"commit\"` field) does not name the gate that issued the CLEAR. The quoted text is `\"commit\": \"Nexusmill bfb0cc34 (gate_20261201-075028 -> BLOCK, remediated before the CLEAR at 075028's successor)\"`, while the same row's `\"verdict_rounds\"` says `-> CLEAR, notarized bfb0cc34` with no gate ID. The trigger is any audit that tries to match the notarized CLEAR to a gate record by ID. The impact is only a traceability gap: the record cannot be tied to a specific CLEAR gate from the row alone. This is informational and does not change the content of the evidence.\r\n\r\nI checked the other points and found no defect. The JSON hunk closes the previous object with `},`, adds the EV-596 object, then closes `]` and `}`, so the structure stays valid. The added trailing newline is harmless. The docket section's counts agree with the JSON row: 2 + 2 = 4 MEDIUM, and 13 + 6 + 1 = 20 cases. The four findings match between the two files. I could not check whether an EV-596 ID already exists elsewhere in the 1.2 MB JSON, because the window does not show it, so I make no claim about duplicates. The docket's \"Forty-three findings across thirty-five rows\" header is unchanged by this diff, so it is not affected.\r\n\r\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261201-075540.md": {
+   "embedded": "0a87d2cb4370f4a575dff84d1e1c5a75181b0dc3b6ecb418fdf7afe47c3ad797",
+   "disk": "0a87d2cb4370f4a575dff84d1e1c5a75181b0dc3b6ecb418fdf7afe47c3ad797"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "rvgHucGaEApI+QK+FRRwku/qKWM0kanWjCQDPwI+Ye1EqmIkfndnKtdTonjYYVa4kamIDqht/3G+/P3+UZErDw==",
+ "mac": "dffb02e2864c8fbafe7bc89660c0a30aafa4ba8f81b126c8179b04a161565bcc"
+}
