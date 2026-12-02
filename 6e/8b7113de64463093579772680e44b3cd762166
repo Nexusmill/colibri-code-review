@@ -1,0 +1,30 @@
+{
+ "type": "CLEAR",
+ "commit": "6e8b7113de64463093579772680e44b3cd762166",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261202-003257",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "3f134edce8458479a53d29ca096aec21468e19aca13d4cf01a491ed9009c9fea",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261202-003255",
+   "artifact": ".adversary\\reviews\\gate_20261202-003255.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261202-003255.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 4011, 'completion_tokens': 1299, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nThe diff adds EV-597 as a new object after EV-596 and closes the array correctly. The JSON structure is valid: the EV-596 closing `    }` gains a comma, and the array and root close as before. The only other change is the missing trailing newline at EOF, which is harmless for JSON.\r\n\r\nLOW: `docs/gate_evidence.json` at the EV-597 `\"verification\"` field, quoted as `\"matching the differential arm (31.3/22.9/14.7)\"`. The same field reports 31.4 / 23.7 / 15.5 t/s on the production launcher, so the two arms differ by about 0.8 t/s at 2 clients and 0.8 t/s per client at 4. Calling that \"matching\" overstates the agreement in a record that is meant to be evidence. Trigger: anyone reading this entry as proof that the production curve reproduces the benchmark. Impact: informational only; the change does not alter any code or runtime behaviour.\r\n\r\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261202-003255.md": {
+   "embedded": "dce0b04f531f5682fc8bd5c703d52fcff8315fdee7909f4549aedcd5550a0867",
+   "disk": "dce0b04f531f5682fc8bd5c703d52fcff8315fdee7909f4549aedcd5550a0867"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "xyap/M5hcC6tSC4mpEAQ04934pW7yppMBBFoO6X/8WaV8W+SJvMrHgJJeIdA4GGzMN/DR6kdXE2rvLoroqqkAA==",
+ "mac": "e46880329c79e3a31137c85494337e2800dab6d1e08ccc8ea94c853328210e15"
+}
