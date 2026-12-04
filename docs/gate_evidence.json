@@ -8835,6 +8835,54 @@
       "caught": "The SYCL->Vulkan engine switch for the bonsai seat removed the only device selector (export ONEAPI_DEVICE_SELECTOR=level_zero:1, SYCL-only) without adding the Vulkan equivalent: the exec line had no --device flag, leaving the seat on the Vulkan build's default device enumeration, where the README's measured device map puts Vulkan0 = the AMD iGPU. The author's own differential benchmark (test arm :9081) had used --device Vulkan2, but the production launcher did not carry it, and the same commit's GLOBAL_MEMORY line claimed 'build-vulkan + --device Vulkan2 (2026-12-02, live)', which the committed script could not reproduce.",
       "verification": "Fixed by adding explicit --device Vulkan2 plus a comment marking it mandatory (auto-enumeration is not a contract). Synced to the box, restarted fleet-b65, pgrep confirms the flag on the running process; the curve holds on the explicitly selected device: 31.4 t/s single, 23.7 @2, 15.5 per client @4 (agg 61.3), matching the differential arm (31.3/22.9/14.7). Re-run through the gate: CLEAR, notarized d0f1ef4b, adjudication {'fixed': 1}.",
       "verdict_rounds": "gate_20261201-222347 BLOCK (1 MEDIUM, haiku-55) -> --device Vulkan2 added -> re-run CLEAR, notarized d0f1ef4b. The notable part: the author's own verification had benched the seat WITHOUT the flag and the numbers matched the B65 curve, so auto-enumeration happened to pick correctly on this box - the gate caught a fragility (wrong-GPU-on-next-boot risk, iGPU/B70 contention) that a numbers-only check cannot see. The reviewer also flagged the doc/bytes mismatch, which a numbers check likewise cannot see."
+    },
+    {
+      "id": "EV-598",
+      "date": "2026-12-04",
+      "commit": "fleet pending (same commit as the fix)",
+      "repo": "fleet (fleet/gate_commit.py)",
+      "layer": "adversary gate tier-2 BLOCK, round 2 of the same arc - the remediation introduced a fresh defect.",
+      "file-remediated": "fleet/fleet/gate_commit.py (execute_commit phase-2 refusal handlers)",
+      "caught": "Moving the missing-row demand AFTER active.apply() broke the module's own 'untouched on refusal' contract. The phase-2 handler reverted the patch but never called _restore_snapshot(), so a refusal left the touched paths at their HEAD-reset bytes and DESTROYED the builder's uncommitted edits. The pre-existing sibling test passed throughout because it asserts the refusal, never the bytes - exactly the shape the gate exists to catch.",
+      "verification": "RED-first: test_a_missing_row_refusal_restores_the_builders_dirty_bytes writes CRLF dirty bytes, forces a phase-2 missing-row refusal and asserts the bytes are byte-identical afterwards. Proven RED by removing the _restore_snapshot() call (1 failed) and GREEN with it (1 passed). Both phase-2 handlers (GateCommitRefused and OSError) now revert AND restore, and a failed revert is swallowed so it cannot mask the refusal.",
+      "verdict_rounds": "gate_20261204-143330 BLOCK (1 HIGH) -> fixed -> re-review",
+      "author_disputed": "No - the finding quoted the exact handler and was confirmed against the bytes."
+    },
+    {
+      "id": "EV-597b",
+      "date": "2026-12-04",
+      "commit": "fleet 1190d4a (gate_20261204-141951 BLOCK -> fixed -> CLEAR at gate_20261204-161202)",
+      "repo": "fleet (fleet/gate_commit.py)",
+      "layer": "adversary gate tier-2 BLOCKED the first fix for the commit executor's unsatisfiable clearance demand.",
+      "file-remediated": "fleet/gate_commit.py (reviewed_by_gate / _reviewed_blob_is_binary)",
+      "caught": "The fix's own classifier read the builder's INDEX (git show :path) to decide whether a prose path was binary. The index is neither what the gate reviews (a worktree built from HEAD + the patch) nor what lands. A builder who staged a NUL-bearing .md while the reviewed patch result was text made the path look unreviewed, so no clearance row was demanded AND the applied-bytes comparison skipped it - unverified bytes landing under a CLEAR that only bound the diff text.",
+      "verification": "Reproduced in a scratch repo before fixing: index blob NUL-bearing, HEAD blob text -> reviewed_by_gate('d.md') returned False. Fixed by reading the APPLIED worktree bytes and by making the demand two-phase so the classification runs post-apply without changing the refusal order. RED-first test test_a_binary_index_blob_does_not_skip_a_prose_path_the_gate_reviewed stages the exact trigger and asserts both the classification and the refusal.",
+      "verdict_rounds": "gate_20261204-141951 BLOCK (1 MEDIUM) -> fixed -> gate_20261204-143330 BLOCK (1 HIGH, NEW, in the code written to close the first finding) -> fixed -> gate_20261204-143653 BLOCK (1 MEDIUM, NEW) -> fixed -> CLEAR",
+      "author_disputed": "No - confirmed against the bytes and reproduced before any edit."
+    },
+    {
+      "id": "EV-599",
+      "date": "2026-12-04",
+      "commit": "fleet 1190d4a (same arc, gate_20261204-143330 BLOCK -> CLEAR)",
+      "repo": "fleet (fleet/gate_commit.py)",
+      "layer": "adversary gate tier-2 BLOCK, round 2 of the same arc - the remediation introduced a fresh defect.",
+      "file-remediated": "fleet/gate_commit.py (execute_commit phase-2 refusal handlers)",
+      "caught": "Moving the missing-row demand AFTER active.apply() broke the module's own 'untouched on refusal' contract. The phase-2 handler reverted the patch but never called _restore_snapshot(), so a refusal left the touched paths at their HEAD-reset bytes and DESTROYED the builder's uncommitted edits. The pre-existing sibling test passed throughout because it asserts the refusal, never the bytes - exactly the shape the gate exists to catch.",
+      "verification": "RED-first: test_a_missing_row_refusal_restores_the_builders_dirty_bytes writes CRLF dirty bytes, forces a phase-2 missing-row refusal and asserts the bytes are byte-identical afterwards. Proven RED by removing the _restore_snapshot() call (1 failed) and GREEN with it (1 passed). Both phase-2 handlers (GateCommitRefused and OSError) now revert AND restore, and a failed revert is swallowed so it cannot mask the refusal.",
+      "verdict_rounds": "gate_20261204-143330 BLOCK (1 HIGH) -> fixed -> gate_20261204-143653 BLOCK (1 MEDIUM, NEW) -> fixed -> CLEAR",
+      "author_disputed": "No - the finding quoted the exact handler and was confirmed against the bytes."
+    },
+    {
+      "id": "EV-600",
+      "date": "2026-12-04",
+      "commit": "fleet 1190d4a (gate_20261204-144043 and gate_20261204-150617 BLOCK -> CLEAR)",
+      "repo": "fleet (fleet/gate_commit.py)",
+      "layer": "adversary gate tier-2 BLOCKED twice on the TRUST BOUNDARY the fix introduced by importing the gate module.",
+      "file-remediated": "fleet/gate_commit.py (_resolve_gate_module / _reviewed_blob_is_binary)",
+      "caught": "(1) A shutil.which('adversary_gate.py') PATH fallback let any directory earlier on PATH supply the module this process imports and runs with commit authority - a trust surface the executor never had and did not need. (2) The certified-layout resolution then climbed EVERY ancestor of each candidate, so a nonexistent FLEET_GATE_ENGINE let the walk reach any ancestor directory holding an adversary_gate.py. (3) The HEAD-only fallback for a DELETED path still consulted the builder's index first.",
+      "verification": "All three confirmed and fixed rather than argued. PATH fallback removed; the ancestor walk replaced by the certified layout (.adversary/runtime/launch.py -> its gate root), so no unconfigured directory can supply the module; the deletion fallback is HEAD-only. Tests: test_no_path_search_can_supply_the_gate_module asserts the code shape plus the fail-closed outcome, test_a_nonexistent_engine_does_not_walk_ancestors plants a hostile module in an ANCESTOR and asserts it is never picked up, test_a_deleted_prose_path_is_classified_on_head_not_the_builder_index stages the exact trigger. Each verified RED then GREEN by restoring the defect.",
+      "verdict_rounds": "gate_20261204-144043 BLOCK (1 MEDIUM) -> fixed -> gate_20261204-150617 BLOCK (1 MEDIUM) -> fixed -> CLEAR",
+      "author_disputed": "No - both were reproduced. One related finding (gate_20261204-145352) WAS rebutted with a measurement and is recorded separately."
     }
   ]
 }
