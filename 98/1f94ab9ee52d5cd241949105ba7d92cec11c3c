@@ -1,0 +1,30 @@
+{
+ "type": "CLEAR",
+ "commit": "981f94ab9ee52d5cd241949105ba7d92cec11c3c",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261204-162641",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "e38d145b68bfd8fab346cad49ba56621264ba9b70b6b826ceace24affa694925",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261204-162637",
+   "artifact": ".adversary\\reviews\\gate_20261204-162637.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261204-162637.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 5749, 'completion_tokens': 1870, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\ndocs/gate_evidence.json: LOW. The entries `EV-598` and `EV-599` are duplicates. Both carry the same `\"caught\": \"Moving the missing-row demand AFTER active.apply() broke the module's own 'untouched on refusal' contract. The phase-2 handler reverted the patch but never called _restore_snapshot()...`, the same `\"verification\"` text, and the same finding, but they have different ids and different `verdict_rounds` strings. The `EV-598` record's `\"commit\": \"fleet pending (same commit as the fix)\"` never gets updated to a real commit, so the log holds two records for one defect and one of them is unresolved. The impact is only an inflated or ambiguous evidence trail, not a code defect, so this is informational.\r\n\r\nThe JSON structure looks valid: the added `    },` closes the preceding object, each new object closes, and the final object is followed by `  ]`. The trailing-newline change is harmless.\r\n\r\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261204-162637.md": {
+   "embedded": "cc446471d92de850ec08ac74e7710b890f67cfc4806ece9299c3eca42fa34021",
+   "disk": "cc446471d92de850ec08ac74e7710b890f67cfc4806ece9299c3eca42fa34021"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "WBZ6hwBVNLVzB2Gqh1MM6B4xPbMlVdPGwQ0Xj0QW3EOz0UwRDsBRSsDy6DZwQ3JBuI/VTmFanTlfOK6jZw3eBQ==",
+ "mac": "c5044f9ca061b753ad30978474a41554098398bcf40169deac49c7f8c2c33605"
+}
