@@ -1,0 +1,37 @@
+{
+ "type": "CLEAR",
+ "commit": "00b46f9cbfd2c04811d81d2eaef57066c4e1c582",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261206-080331",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "880027879dae748d320d18a073b67e4615fcc7bb92cac4b6c1c7752d16e8ebfa",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261206-080327",
+   "artifact": ".adversary\\reviews\\gate_20261206-080327.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261206-080327.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 4509, 'completion_tokens': 2212, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nThe staged change only appends five evidence entries (EV-604 through EV-608) to `docs/gate_evidence.json`. Nothing executable changes, and the window does not show the full file, so I can't check JSON validity beyond the hunk.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261206-075923.md",
+  "outcomes": {
+   "fixed": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261206-080327.md": {
+   "embedded": "04ec229961cf724f6f5b8c0e0263410fe32f58a879dd491925246e97cd8c5989",
+   "disk": "04ec229961cf724f6f5b8c0e0263410fe32f58a879dd491925246e97cd8c5989"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "6YP8ajJlkp/RLiEFwBx0qdBwydO3qGW+VLkFIEVp1340Zc2Pqpn5WAdcpg87kolf4e4VuN1od2L7P/2sCQEeCQ==",
+ "mac": "92881d76d2b1e2c66741046417abe59e79dea7fed63642ef40b931a92eeac0b1"
+}
