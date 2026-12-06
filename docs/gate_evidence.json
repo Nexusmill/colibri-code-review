@@ -8883,6 +8883,42 @@
       "verification": "All three confirmed and fixed rather than argued. PATH fallback removed; the ancestor walk replaced by the certified layout (.adversary/runtime/launch.py -> its gate root), so no unconfigured directory can supply the module; the deletion fallback is HEAD-only. Tests: test_no_path_search_can_supply_the_gate_module asserts the code shape plus the fail-closed outcome, test_a_nonexistent_engine_does_not_walk_ancestors plants a hostile module in an ANCESTOR and asserts it is never picked up, test_a_deleted_prose_path_is_classified_on_head_not_the_builder_index stages the exact trigger. Each verified RED then GREEN by restoring the defect.",
       "verdict_rounds": "gate_20261204-144043 BLOCK (1 MEDIUM) -> fixed -> gate_20261204-150617 BLOCK (1 MEDIUM) -> fixed -> CLEAR",
       "author_disputed": "No - both were reproduced. One related finding (gate_20261204-145352) WAS rebutted with a measurement and is recorded separately."
+    },
+    {
+      "id": "EV-601",
+      "date": "2026-12-06",
+      "commit": "fleet e1ecbec (gate_20261206-002308 BLOCK -> fixed -> CLEAR, adjudicated {'fixed': 2})",
+      "repo": "fleet (fleet/watcher/floor.py, fleet/config.py)",
+      "layer": "adversary gate tier-2 BLOCKED the first cut of the stalled-floor trip.",
+      "file-remediated": "fleet/fleet/watcher/floor.py + fleet/fleet/config.py",
+      "caught": "MEDIUM: the new trip fired on TOTAL calls >= 40 with no progress marker. Measured over every productive run on this machine, the pre-artifact call counts are 81 / 179 / 214 / 251 - so that threshold would have paused 4 of 4 HEALTHY runs, the exact false-positive class the change's own rationale says to avoid. The reviewer's demand was concrete: validate the default against a measured productive call count, or gate on a signature that is not raw length.",
+      "verification": "Took the reviewer's second option and MEASURED both candidates. A per-seat discriminator (a seat that OWNS a typed artifact, spends a real budget, submits NONE) looked right on the stalled run - architect 161 calls / 0 submits, chair 85 / 0 - but across every productive run on this machine ZERO seats meet it, so it added nothing the run-wide progress gate does not already do; it was removed rather than shipped as a claim. The shipped trip is the simple run-wide form with a measured threshold of 300: above the 251 healthy maximum, below the 425 stall. New test test_stalled_floor_does_not_pause_the_measured_productive_shape pins the 251 band, and test_stalled_floor_never_pauses_a_run_that_recorded_an_artifact pins that one marker clears a run past 300.",
+      "verdict_rounds": "gate_20261206-002308 BLOCK (1 MEDIUM + 1 LOW) -> measured + simplified -> CLEAR",
+      "author_disputed": "No - the finding was right and the measurement confirmed it."
+    },
+    {
+      "id": "EV-602",
+      "date": "2026-12-06",
+      "commit": "fleet e1ecbec (same arc)",
+      "repo": "fleet (fleet/watcher/floor.py docstring)",
+      "layer": "adversary gate tier-2, LOW finding in the same round.",
+      "file-remediated": "fleet/fleet/watcher/floor.py",
+      "caught": "The floor_verdict docstring said 'the four deterministic trips' while the function had five. Informational, but a docstring that miscounts its own contract is the same drift class as the rest of this file's history.",
+      "verification": "Docstring now reads 'five' and names stalled_floor in the stable reason order it documents.",
+      "verdict_rounds": "same round as EV-601",
+      "author_disputed": "No."
+    },
+    {
+      "id": "EV-603",
+      "date": "2026-12-06",
+      "commit": "fleet e1ecbec (process catch, not a gate finding)",
+      "repo": "fleet (tests/fleet/test_watcher_floor.py)",
+      "layer": "SELF-CAUGHT during mutation testing - the mutation harness reported every guard as non-load-bearing.",
+      "file-remediated": "fleet/tests/fleet/test_watcher_floor.py",
+      "caught": "Four successive mutation probes reported 'all pass' for mutations that removed guard clauses. The cause was NOT that the guards were decorative: fleet/watcher/floor.py and the test file are CRLF, so every `\\n`-based mutation pattern silently failed to match and the file was restored unmutated each time. The harness was testing nothing and reporting success - the same shape as a fake that invents a contract.",
+      "verification": "CRLF-aware mutation testing: dropping the progress gate fails 1 test, dropping the call threshold fails 1, tripping on any call count fails 2. Every clause is load-bearing. One genuine defect WAS found by the same probing: a bespoke COUNT(*) witness fell through the test fake's supported SQL shapes and its AssertionError was swallowed into 0, making every seat look stalled - removed by reusing the query shape repetition_streak already uses.",
+      "verdict_rounds": "self-caught; recorded because the lesson generalises to every mutation harness in this repo",
+      "author_disputed": "No - the author's own harness was the liar."
     }
   ]
 }
