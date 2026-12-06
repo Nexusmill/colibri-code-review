@@ -1,0 +1,37 @@
+{
+ "type": "CLEAR",
+ "commit": "2202bfacad3bfe6af30d5c82b4004867d5852c38",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261206-005056",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "cbcbda59a0a9648e370b7b2186a32b575d0f01561b747f58b9374fc1c32715f4",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261206-005052",
+   "artifact": ".adversary\\reviews\\gate_20261206-005052.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261206-005052.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 8217, 'completion_tokens': 2618, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.colibri_reviews/docs__gate_evidence.json__process__981f94ab.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nI found no defect the change introduces. The staged `.colibri_reviews/docs__gate_evidence.json__process__981f94ab.md` file is documentation. Its claims that EV-601 through EV-603 were appended and that the append is insertion-only are consistent with the staged diff, and its figures (251 healthy maximum, 300 threshold, 425 stall) agree with the EV-601 row.\r\n\r\nThe `docs/gate_evidence.json` hunk is shown in a truncated form. The visible context does not include the original closing `    }` and `}` lines, so I cannot confirm from these bytes that the JSON remains well-formed. I am not reporting that as a finding, because the window does not show the defect.\r\n\r\nThe process review's conclusion that the arc is \"discharged\" is the author's judgment, not a code defect, so it does not change the verdict.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261206-004657.md",
+  "outcomes": {
+   "cleared-unedited": 2
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261206-005052.md": {
+   "embedded": "a5a13a9d0fd73057fdfe21bb5d974a87039656d00924552d329613c592813eb6",
+   "disk": "a5a13a9d0fd73057fdfe21bb5d974a87039656d00924552d329613c592813eb6"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "2tSuxiK5tTPoGEUyJjejc/LqMrShBvqZyy5yG5XHsDl36AF/FmnXNNwxrdrqzA83aXl6wqWitSU61+ldVtDtCA==",
+ "mac": "4bc1ff52fbe3f94a326dff43c621065a6d871fc130d54a70f59a5b46832adaa0"
+}
