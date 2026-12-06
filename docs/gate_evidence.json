@@ -8919,6 +8919,61 @@
       "verification": "CRLF-aware mutation testing: dropping the progress gate fails 1 test, dropping the call threshold fails 1, tripping on any call count fails 2. Every clause is load-bearing. One genuine defect WAS found by the same probing: a bespoke COUNT(*) witness fell through the test fake's supported SQL shapes and its AssertionError was swallowed into 0, making every seat look stalled - removed by reusing the query shape repetition_streak already uses.",
       "verdict_rounds": "self-caught; recorded because the lesson generalises to every mutation harness in this repo",
       "author_disputed": "No - the author's own harness was the liar."
+    },
+    {
+      "id": "EV-604",
+      "date": "2026-12-06",
+      "commit": "fleet 97b402f (docs committed separately)",
+      "repo": "fleet (fleet/providers.py)",
+      "layer": "ADVERSARY GATE - MEDIUM, gate_20261206-063352",
+      "file-remediated": "fleet/providers.py",
+      "caught": "RequestGate raised RateLimitStrikesExceeded from inside a LangChain callback handler, and nothing set `raise_error = True`. BaseCallbackHandler defaults it to False, and langchain_core's dispatcher only re-raises when it is true, so the refusal was logged and swallowed and the paid call went out anyway - the strike ladder stopped nothing in the real invoke path. The unit tests passed only because they called the hook directly and never went through the dispatcher.",
+      "verification": "Reproduced live before the fix: CallbackManager.configure(inheritable_callbacks=[gate]) then on_chat_model_start printed 'NO EXCEPTION: refusal swallowed' with raise_error=False. After the fix the same path raises, pinned by test_the_refusal_reaches_the_caller_through_the_real_dispatcher.",
+      "status": "fixed"
+    },
+    {
+      "id": "EV-605",
+      "date": "2026-12-06",
+      "commit": "fleet 97b402f (docs committed separately)",
+      "repo": "fleet (fleet/providers.py)",
+      "layer": "ADVERSARY GATE - MEDIUM, gate_20261206-063352",
+      "file-remediated": "fleet/providers.py",
+      "caught": "RequestGate.from_config() caught every exception and returned None, so ANY bad FLEET_* env value silently disabled pacing for the whole run - fail-open - while fleet.config's own contract is that a bad env value is a loud config error.",
+      "verification": "A config fault now propagates; pinned by test_a_config_fault_propagates_instead_of_silently_disabling_pacing (FLEET_LLM_RATE_LIMIT_STRIKES=-2 must raise).",
+      "status": "fixed"
+    },
+    {
+      "id": "EV-606",
+      "date": "2026-12-06",
+      "commit": "fleet 97b402f (docs committed separately)",
+      "repo": "fleet (fleet/providers.py)",
+      "layer": "ADVERSARY GATE - LOW, gate_20261206-063352",
+      "file-remediated": "fleet/providers.py",
+      "caught": "`llm_max_concurrency` was documented as bounding in-flight calls and nothing read it: `_wait_turn` serialised only the timestamp update. A documented bound with no implementation is worse than none.",
+      "verification": "Implemented as a real BoundedSemaphore acquired at call start and released on on_llm_end/on_llm_error. Writing the test exposed a SECOND defect of my own: the hold flag was per-instance while one gate serves every call in the process, so a second concurrent call skipped the acquire. Now keyed per call (run id, else thread). Pinned by test_max_concurrency_bounds_simultaneous_calls and test_the_slot_is_released_on_an_error_too.",
+      "status": "fixed"
+    },
+    {
+      "id": "EV-607",
+      "date": "2026-12-06",
+      "commit": "fleet 97b402f (docs committed separately)",
+      "repo": "fleet (fleet/providers.py)",
+      "layer": "ADVERSARY GATE - LOW, gate_20261206-063352",
+      "file-remediated": "fleet/providers.py",
+      "caught": "The rate-limit classifier matched a bare `\"429\"` substring, so any error text containing those digits (a 4290-token prompt, a gen-179429... id) counted as a strike.",
+      "verification": "Replaced with a word-boundary regex plus the numeric status check; pinned by test_a_number_containing_429_is_not_a_rate_limit and test_a_bare_429_status_is_still_a_rate_limit.",
+      "status": "fixed"
+    },
+    {
+      "id": "EV-608",
+      "date": "2026-12-06",
+      "commit": "fleet 97b402f (docs committed separately)",
+      "repo": "fleet (fleet/providers.py)",
+      "layer": "ADVERSARY GATE - MEDIUM, gate_20261206-070115",
+      "file-remediated": "fleet/providers.py",
+      "caught": "The strike lockout had no recovery. `_strikes` only reset in `_record_success` (on_llm_end), and a REFUSED call never reaches on_llm_end, so after one burst of 429s a long-lived process (round table, dashboard, notebook) refused every LLM call forever - while the docstring said 'stop calling', not 'stop for the rest of the process', and the 429 it was reacting to carried `Retry-After: 10`. My own tests covered the threshold and reset-on-success but not recovery after the refusal, which is why the first version shipped with it.",
+      "verification": "Added `llm_rate_limit_cooldown_s` (default 60s) and a half-open probe: once the cooldown elapses ONE call is allowed through; success clears the ladder, failure restarts the cooldown. Pinned by tests/fleet/test_request_pacing_recovery.py (5 tests), and the mutation harness now proves both new guards can fail (the cooldown never opening, and a strike not recording its time).",
+      "status": "fixed"
     }
   ]
 }
