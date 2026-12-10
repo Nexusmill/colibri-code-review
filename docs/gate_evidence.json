@@ -1431,7 +1431,7 @@
       "caught": "A FALSE refusal, twice, recorded because it is evidence about the layer: the tranche moved `_bounded_gunzip` from runtime/http_routes.py to security.bounded_gunzip so import-scip could share the gzip-bomb guard. Round 1 kept the old name bound with `from ..security import bounded_gunzip as _bounded_gunzip`; round 2 with a module-level `_bounded_gunzip = bounded_gunzip` assignment. The pre-check compares DEFINITIONS (def/class) between the old and new bytes, saw the def gone with six unstaged references in tests/test_v1_108_95.py, and refused before any review - both times, while that test file passed on both trees. Only staging the caller re-pointed (the test now imports the helper from its new home) let the review run.",
       "severity": "NONE (false positive of the layer) - the code was correct on all three trees",
       "author_initially": "Believed an import alias was a binding the check would honour; then believed an assignment would be. Neither is: the check is definition-based by design - Tools de3f953 added it after Tools 8245433 shipped exactly the hole where a reviewer never sees unstaged callers (EV-060) - and an alias is exactly what a reviewer cannot verify without the callers staged.",
-      "resolution": "tests/test_v1_108_95.py re-pointed to `from jcodemunch_mcp.security import bounded_gunzip as _bounded_gunzip` (one import statement; six usages unchanged) and staged; http_routes.py keeps the assignment alias for any other caller. Landed as jcodemunch-mcp d9f2521 after round 4 CLEAR (gate_20260913-201642.md). Lesson for the layer: a definition-based removed-symbol check treats `import … as` and `name = other` rebindings as removals; whether that is the right conservatism (it forces callers into the reviewed set, which is the point) or a gap (a move-with-alias is a common, safe refactor) is a Tools decision - recorded here as data, not as a verdict.",
+      "resolution": "tests/test_v1_108_95.py re-pointed to `from jcodemunch_mcp.security import bounded_gunzip as _bounded_gunzip` (one import statement; six usages unchanged) and staged; http_routes.py keeps the assignment alias for any other caller. Landed as jcodemunch-mcp d9f2521 after round 4 CLEAR (gate_20260913-201642.md). Lesson for the layer: a definition-based removed-symbol check treats `import \u2026 as` and `name = other` rebindings as removals; whether that is the right conservatism (it forces callers into the reviewed set, which is the point) or a gap (a move-with-alias is a common, safe refactor) is a Tools decision - recorded here as data, not as a verdict.",
       "refs": [
         "jcodemunch-mcp .adversary/reviews/ (rounds 1-2 wrote NO artifact - a REFUSED pre-check exits before the review; the captures are the session scratchpad gate_scipcap_r1.txt / gate_scipcap_r2.txt)",
         "jcodemunch-mcp .adversary/reviews/gate_20260913-200639.md (round 3 BLOCK, first round the pre-check let through)",
@@ -6862,7 +6862,7 @@
       "repo": "Nexusmill/fleet",
       "layer": "gate-review",
       "severity": "LOW",
-      "resolution": "severity derived 2026-11-12 from gate_20261111-133515.md after the named-bold finding form (`**Finding N — SEV — ...**`) was added to _parse_findings (Tools, 2026-11-12) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e",
+      "resolution": "severity derived 2026-11-12 from gate_20261111-133515.md after the named-bold finding form (`**Finding N \u2014 SEV \u2014 ...**`) was added to _parse_findings (Tools, 2026-11-12) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e",
       "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
       "refs": [
         "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -8974,6 +8974,17 @@
       "caught": "The strike lockout had no recovery. `_strikes` only reset in `_record_success` (on_llm_end), and a REFUSED call never reaches on_llm_end, so after one burst of 429s a long-lived process (round table, dashboard, notebook) refused every LLM call forever - while the docstring said 'stop calling', not 'stop for the rest of the process', and the 429 it was reacting to carried `Retry-After: 10`. My own tests covered the threshold and reset-on-success but not recovery after the refusal, which is why the first version shipped with it.",
       "verification": "Added `llm_rate_limit_cooldown_s` (default 60s) and a half-open probe: once the cooldown elapses ONE call is allowed through; success clears the ladder, failure restarts the cooldown. Pinned by tests/fleet/test_request_pacing_recovery.py (5 tests), and the mutation harness now proves both new guards can fail (the cooldown never opening, and a strike not recording its time).",
       "status": "fixed"
+    },
+    {
+      "id": "EV-609",
+      "date": "2026-12-09",
+      "commit": "work 23ad98b (+ Tools 08dc9cd specs)",
+      "repo": "work (registry) + Tools (specs)",
+      "layer": "ADVERSARY GATE - MEDIUM, gate_20261209-171214 (SPEC_INSIDE)",
+      "file-remediated": "work/nexusmill/{no-foreground-mechanical-enforcement,wake-on-completion-protocol}/state.json + active pointers; Tools/specs/enforcement/**",
+      "caught": "A full item's spec was recorded in the WORK repo while its pointers authorized edits in Tools. The work gate's B7 exemption (work/gate/work_gate.mjs:486-494) accepts a WORK-repo spec for ANY pointed repo, but the ACTIVE work-contract invariant SPEC_INSIDE says the spec must resolve INSIDE the edited repository. I read the skill's 'or in the WORK repo' wording and stopped there; the gate applied the contract and BLOCKed: 'every candidate in active/tools-962efd96/ fails validation with a broken full-path spec'. Second, the tier-2 rung returned a bare 14-byte CLEAR (sha 9daf0bfa..., the same response the gate's own comment names from 2026-12-07/08) and the substance floor refused it - the gate held while its reviewer failed.",
+      "verification": "Specs moved into the target repo (Tools/specs/enforcement/{no-foreground,wake-protocol}/spec.md, Tools 08dc9cd); state.json repo=Tools; NEX pointers for the two Tools-only items removed (never committed, so no deletion hunk exists - proven via git ls-files); registry tranche landed work 23ad98b under a WARN clearance stating 'no repo is bricked and no edit is wrongly authorized'. Diff floor repaired: json.dumps(indent=2) had reformatted the 60KB index.json (HEAD is 1-space indent) inflating the diff to 140KB; restored HEAD formatting and inserted rows in the file's own key order -> 12KB diff, review floor 300.",
+      "status": "closed"
     }
   ]
 }
