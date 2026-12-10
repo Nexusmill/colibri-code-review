@@ -8985,6 +8985,17 @@
       "caught": "A full item's spec was recorded in the WORK repo while its pointers authorized edits in Tools. The work gate's B7 exemption (work/gate/work_gate.mjs:486-494) accepts a WORK-repo spec for ANY pointed repo, but the ACTIVE work-contract invariant SPEC_INSIDE says the spec must resolve INSIDE the edited repository. I read the skill's 'or in the WORK repo' wording and stopped there; the gate applied the contract and BLOCKed: 'every candidate in active/tools-962efd96/ fails validation with a broken full-path spec'. Second, the tier-2 rung returned a bare 14-byte CLEAR (sha 9daf0bfa..., the same response the gate's own comment names from 2026-12-07/08) and the substance floor refused it - the gate held while its reviewer failed.",
       "verification": "Specs moved into the target repo (Tools/specs/enforcement/{no-foreground,wake-protocol}/spec.md, Tools 08dc9cd); state.json repo=Tools; NEX pointers for the two Tools-only items removed (never committed, so no deletion hunk exists - proven via git ls-files); registry tranche landed work 23ad98b under a WARN clearance stating 'no repo is bricked and no edit is wrongly authorized'. Diff floor repaired: json.dumps(indent=2) had reformatted the 60KB index.json (HEAD is 1-space indent) inflating the diff to 140KB; restored HEAD formatting and inserted rows in the file's own key order -> 12KB diff, review floor 300.",
       "status": "closed"
+    },
+    {
+      "id": "EV-610",
+      "date": "2026-12-09",
+      "commit": "Tools c12b444 (+ fb3bf4b)",
+      "repo": "Tools (opencode-sync)",
+      "layer": "ADVERSARY GATE - MEDIUM x2: gate_20261209-182857, gate_20261209-183125",
+      "file-remediated": "opencode-sync/templates/enforcement_plugin.js.tpl + tests/test_foreground_guard.mjs",
+      "caught": "The fleet's new foreground guard had three bypasses, all in the whitelist/background logic. R1 (182857): the whitelist was a bare substring test over the whole command, so `git status; npm run build` with a 600s timeout passed as a 'whitelisted lookup'; and a command-text regex treated any mention of async/background as a background signal, so `npm run build # async` skipped the timeout check. R2 (183125): a lone `&` is both a separator and the background operator, so `git status & sleep 3600` stayed one whitelisted segment. Closing that class also exposed command substitution: `git log $(rm -rf build)` and `git log > /tmp/x` start with a whitelist entry but are not pure lookups.",
+      "verification": "Per-segment whitelist (split on && ; || | & newline, every segment must START with an entry at a word boundary), structured background flags + trailing `&` only, and segments carrying ` $ < > ( ) are never whitelisted. RED-first each round: 7/2 -> 9/9, then 9/2 -> 11/11 on the emitted plugin after regeneration. Landed Tools c12b444 with a CLEAR note. Also exposed a gate-infrastructure defect the same session: the tier-1 rung returned a bare 14-byte verdict deterministically (sha 9daf0bfa, the same response the gate's own source names from 2026-12-07/08), so the substance floor refused every tier-1 CLEAR; the owner authorized the ladder's tier-2 rung (ADVERSARY_MODEL) to proceed.",
+      "status": "closed"
     }
   ]
 }
