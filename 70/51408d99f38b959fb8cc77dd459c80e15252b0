@@ -1,0 +1,44 @@
+{
+ "type": "CLEAR",
+ "commit": "7051408d99f38b959fb8cc77dd459c80e15252b0",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261210-050338",
+ "files": {
+  ".githooks/.gitattributes": {
+   "sha": "cf13a25291b665406cbcd548772af2ab584ac57cc2d21a949a67b3b2ccd07bfb",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261210-050332",
+   "artifact": ".adversary\\reviews\\gate_20261210-050332.md"
+  },
+  ".githooks/adversary_audit.py": {
+   "sha": "6f3bc180ca9ec6294763037dd19fdc46c95e665e05641d61d731eacfbd6fdbad",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261210-050332",
+   "artifact": ".adversary\\reviews\\gate_20261210-050332.md"
+  },
+  ".githooks/note_signing.py": {
+   "sha": "de623f856a1f4d0db733ea5e0356ece3b9a94b637c54bc4343105aa54bd06eb0",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261210-050332",
+   "artifact": ".adversary\\reviews\\gate_20261210-050332.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261210-050332.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 33050, 'completion_tokens': 3676, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.githooks/.gitattributes', '.githooks/adversary_audit.py', '.githooks/note_signing.py'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nReviewed all three staged files. `.githooks/.gitattributes` is a pure pin list: it adds `note_signing.py text eol=lf` and leaves the other seven rows unchanged. `.githooks/adversary_audit.py` is the only file with logic changes: the `_KEYED_CACHE`/`_note_mac` memoization, the `_first_keyed_ancestor` and `_first_chain_bound_ancestor` walks, the rewritten `_verify_chain_mac` (signature-before-legacy ordering, commit and chain_prior position checks, artifact-hash handling), the type guards in `_audit_commit`, and the HEAD-tree baseline read in `main`. I checked the removal of `import datetime` against the visible body and found no remaining use in the visible hunks. `.githooks/note_signing.py` is new; I checked `canonical_body` against `_UNSIGNED`, `verify`'s return taxonomy against the branches in `_verify_chain_mac`, the trust-anchor loader, and the keygen 0600 create path. Several candidate concerns did not survive checking. A signed note without `commit` or `chain_prior` is grandfathered only before any chain-bound note, which is the documented design. The unknown-key transition fall-through to the legacy path predates this change, and strict mode closes it. `adversary_gate.py`, which produces `chain_prior`, is not staged, so I could not check the producer side and report nothing on it.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261210-050332.md": {
+   "embedded": "d117df041c36fad065e7073d5a8bc39918b4e63dcf4390b49a3d3fa3b1c808da",
+   "disk": "d117df041c36fad065e7073d5a8bc39918b4e63dcf4390b49a3d3fa3b1c808da"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "BCITpLoXsTOeJ5F3B2gaFr6Vkhebsx52g3vyiM1pGJAdlzQxtO+HUOUN4CxxOrO2D7Cz2JEZK66OgJja4w6ZCA==",
+ "mac": "6981a45721a9484b2fd75dc4f4af44a033e2556ee47ae2d554b72238648fab52"
+}
