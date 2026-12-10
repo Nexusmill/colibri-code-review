@@ -1,0 +1,30 @@
+{
+ "type": "CLEAR",
+ "commit": "247bfa5198ad3f904b4b73771cb344b561a338e5",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261209-172239",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "eeba497dd8363e5dc0e65e64fd2cca7d7893cf782c4e135c86f2a9b43373a5ca",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261209-172235",
+   "artifact": ".adversary\\reviews\\gate_20261209-172235.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261209-172235.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 5513, 'completion_tokens': 855, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nThe three hunks are a no-op re-escaping of two existing strings and one appended, well-formed record. I found no defect the change introduces.\r\n\r\n- The first two hunks only change how `\u2026` and `\u2014` are written inside existing `resolution` strings (raw character vs. `\\u2026` / `\\u2014`). Both forms decode to the same JSON string, so no record's content changes.\r\n- The third hunk appends an `EV-609` object after the last `EV-*` record, with the comma added to the preceding `}`. The record's string values contain no unescaped double quotes, so the file should still parse as JSON.\r\n- The record's claims about other repos (work commit 23ad98b, Tools 08dc9cd, gate file lines) cannot be checked from the staged bytes, so I have not treated them as findings.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261209-172235.md": {
+   "embedded": "285bce441dd110ee9f780d714f342acbb4bc0d2bc4d605669e03780d61dccc1c",
+   "disk": "285bce441dd110ee9f780d714f342acbb4bc0d2bc4d605669e03780d61dccc1c"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "/YgxPCN1cq+KauZYNe+cfcNKIb6tmU+ZviuJ8n2P76j+pEt0ABoxSVYzfHj7YgXet+3WrvX21q0VZu8f5gn9Dw==",
+ "mac": "51b4de14e859fa7a695eb02c110c934cb8a4dabd09a83f8dafc2653c85967260"
+}
