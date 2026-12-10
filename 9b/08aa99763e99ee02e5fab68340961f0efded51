@@ -1,0 +1,37 @@
+{
+ "type": "CLEAR",
+ "commit": "9b08aa99763e99ee02e5fab68340961f0efded51",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261210-101220",
+ "files": {
+  ".gate-trust/keys.json": {
+   "sha": "6087f83655467b799718fe8c8d1e1100111cd5bcdb78b86300c1103978e17e75",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261210-101215",
+   "artifact": ".adversary\\reviews\\gate_20261210-101215.md"
+  },
+  ".githooks/adversary_audit.py": {
+   "sha": "45d6dff23d7f5e0792b2703c62ff12fc3c37c7f4184f7bd5a3463ad31a500144",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261210-101215",
+   "artifact": ".adversary\\reviews\\gate_20261210-101215.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261210-101215.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 7023, 'completion_tokens': 1260, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.gate-trust/keys.json', '.githooks/adversary_audit.py'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nReviewed 2 staged files: `keys.json` (under `.gate-trust/`) and `adversary_audit.py` (under `.githooks/`).\r\n\r\nkeys.json: I checked the 9-line JSON body against the diff. It is a single `keys` array with one entry, carrying an id, a base64 pubkey, and an owner string. The content is inert data. The file itself verifies nothing, so no logic, parsing, or injection defect is visible here. Whether the pin is authorized is a process question that the visible bytes cannot settle, and the rebuttal's provenance claim cites no code, so I do not rely on it either way.\r\n\r\nadversary_audit.py: I checked the only hunk, the added stream-reconfiguration block in `main` (lines 719-736 of the window). It runs after `parse_args` and before any output. It calls `reconfigure(errors=\"replace\")` on stdout and stderr, catching `AttributeError` and `ValueError`, which covers streams without `reconfigure` and streams that cannot be reconfigured. It changes only how unencodable bytes are rendered, so it cannot alter exit codes, violation counting, or the baseline and ROOT handling below it. The rest of the visible `main` body (baseline read from HEAD's tree, the fail-closed ROOT path, and the violation return codes) is unchanged by this diff and I found no new defect in it.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261210-101215.md": {
+   "embedded": "5469bf54e9ef57b769e9f69762c11dcf3f054ee079efa61dd791f73d2dbd4c9f",
+   "disk": "5469bf54e9ef57b769e9f69762c11dcf3f054ee079efa61dd791f73d2dbd4c9f"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "qZ+rgoiBfoteLRpBW24jw1NbYA32yKCLpzzj8oRd5dwPlOagj3RlUgmqDEECXkLETBLrLPLUXBQYBnZBYLCtAw==",
+ "mac": "beb64e814ae65764943fcbf3809f449be264843ecc7a1a709988939f17f7af78"
+}
