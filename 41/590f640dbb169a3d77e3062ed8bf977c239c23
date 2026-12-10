@@ -1,0 +1,30 @@
+{
+ "type": "CLEAR",
+ "commit": "41590f640dbb169a3d77e3062ed8bf977c239c23",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261209-183816",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "2067ac0ca19fda5013249b1e5443e9d3bf5092fd2f7a95744a387b6eb8c2d5f3",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261209-183813",
+   "artifact": ".adversary\\reviews\\gate_20261209-183813.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261209-183813.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 3526, 'completion_tokens': 1243, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@2 (langfuse) | caller: unknown\r\n\r\nNo defects found in this change.\r\n\r\nThe staged diff appends one record, `EV-610`, to the `docs/gate_evidence.json` array. The JSON stays well-formed: the hunk header counts check out (11 old lines, 22 new, so 11 added), and the added `\"    },\"` closes the previous object while the new object's closing `\"    }\"` is context before `\"  ]\"`. The `status` line has no trailing comma, which is correct because it is the last key of the last object.\r\n\r\nThe narrative fields (commit hashes, gate IDs, session history) are not verifiable from the bytes provided, so I make no claim about them.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261209-183813.md": {
+   "embedded": "07db8b3a0cb19bd00650e6eabcdbea8769bfe9f79affca839f69904efeed816d",
+   "disk": "07db8b3a0cb19bd00650e6eabcdbea8769bfe9f79affca839f69904efeed816d"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "WX06wseCosO+8kM+PboVm2qZLYMckqyf9/DYgKJHPztorvwISbOV2jbrkZVg+L3y/v3G1FF1KgUdLldiu0m5Ag==",
+ "mac": "ac0bd78b0b3859754fe85f3a7129199e3752c4e780944bd98b970a5729c09150"
+}
