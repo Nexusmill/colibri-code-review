@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "e6ce30735325891601e8671c9a60b6ad30e537a9",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261211-095812",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "594b510553b31aa24d167bb8ee2798bdad702dcab7d6e20c3800951ff73aaa1b",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261211-095808",
+   "artifact": ".adversary\\reviews\\gate_20261211-095808.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261211-095808.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 4348, 'completion_tokens': 1314, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nThe only staged file is `docs/gate_evidence.json`. I reviewed the hunk at line 8991 and the diff. The change appends two evidence entries, EV-611 and EV-612, after EV-610 inside the `\"gates\"` array (or equivalent top-level array). I checked the JSON structure at the seam. The added `+    },` closes the previous entry, and the new `{` opens the next object. EV-612 closes with the original `    }` followed by `  ]`, so the bracket and comma placement is valid JSON. The added fields (id, date, commit, repo, layer, file-remediated, caught, verification, status) are consistent with the existing entries. The only oddity is the leading `{` at column zero and the deeper `\"id\"` indentation, which is cosmetic and out of scope. I looked for duplicate ids, but the full file is omitted from the window, so I cannot check them and do not report them. The commit hashes, test counts, and gate ids in the prose cannot be checked against code in the provided bytes, so I make no claim about them. I found no defect the change introduces.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261211-095808.md": {
+   "embedded": "2e8c1ffce8fedb478032661e0f5e24d0473459e9ad763212a3e39468de48ce2b",
+   "disk": "2e8c1ffce8fedb478032661e0f5e24d0473459e9ad763212a3e39468de48ce2b"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "beb64e814ae65764943fcbf3809f449be264843ecc7a1a709988939f17f7af78",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "ZLdBZuA/lWougQ7MUZUlvZXWBvaTnUGk/AqbOu59UMZYlo9VHjIyTWMnJZ/YRU+9t1gixq+j45woLX28uoSpBw==",
+ "mac": "8c87474099c06768d7d62c3981e2b61db7961a2104eed69b4e7d01d74ed3ed46"
+}
