@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "cadfb51a9d7f6ca45097af769d0877bc009e17d8",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261211-123221",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "f1d7fbbd513a6380da6677bbcff30ff321cfaafd98686e410f5101580e7e7989",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261211-123217",
+   "artifact": ".adversary\\reviews\\gate_20261211-123217.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261211-123217.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 3659, 'completion_tokens': 715, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nI reviewed the one staged file, `docs/gate_evidence.json`, which is an append-only evidence log. The diff appends a single object, `EV-613`, to the end of its `entries` array. I checked the hunk for JSON well-formedness: the previous object closes with `\"status\": \"closed\"` followed by `},`, the new object opens and closes cleanly, and the trailing `]` and `}` are preserved as context, so the array and document structure stay valid. I also checked the new row's keys against the sibling row shown in the window (`id`, `date`, `commit`, `repo`, `layer`, `file-remediated`, `caught`, `verification`, `status`) and they match. The claims in `caught` and `verification` describe changes to `tools/arcbox/arcbox-gui.py` and other repos, which are not in the provided bytes, so I cannot verify them and do not treat them as defects. I also could not see the full file, so I cannot confirm that `EV-613` is a unique id; that is not visible in this window and I do not report it. No logic, security, or contract defect is introduced by this data-only append.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261211-123217.md": {
+   "embedded": "bc4b675ecb2aab970162f6003b6d816030986b37407b6279a15ae4ff7e084fea",
+   "disk": "bc4b675ecb2aab970162f6003b6d816030986b37407b6279a15ae4ff7e084fea"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "8c87474099c06768d7d62c3981e2b61db7961a2104eed69b4e7d01d74ed3ed46",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "7I5tu+rozlFFp0E5cCKLSFCotECjk53awV7Kts7KCD7PYq6bjBXEf1t8FZluffew23obunuPw/RyGYi0F+CrCw==",
+ "mac": "256b8433a8a2cbd1ea154a0801ecced71ef21256799cbb94b80a1c29dbe21782"
+}
