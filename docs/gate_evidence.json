@@ -8996,6 +8996,28 @@
       "caught": "The fleet's new foreground guard had three bypasses, all in the whitelist/background logic. R1 (182857): the whitelist was a bare substring test over the whole command, so `git status; npm run build` with a 600s timeout passed as a 'whitelisted lookup'; and a command-text regex treated any mention of async/background as a background signal, so `npm run build # async` skipped the timeout check. R2 (183125): a lone `&` is both a separator and the background operator, so `git status & sleep 3600` stayed one whitelisted segment. Closing that class also exposed command substitution: `git log $(rm -rf build)` and `git log > /tmp/x` start with a whitelist entry but are not pure lookups.",
       "verification": "Per-segment whitelist (split on && ; || | & newline, every segment must START with an entry at a word boundary), structured background flags + trailing `&` only, and segments carrying ` $ < > ( ) are never whitelisted. RED-first each round: 7/2 -> 9/9, then 9/2 -> 11/11 on the emitted plugin after regeneration. Landed Tools c12b444 with a CLEAR note. Also exposed a gate-infrastructure defect the same session: the tier-1 rung returned a bare 14-byte verdict deterministically (sha 9daf0bfa, the same response the gate's own source names from 2026-12-07/08), so the substance floor refused every tier-1 CLEAR; the owner authorized the ladder's tier-2 rung (ADVERSARY_MODEL) to proceed.",
       "status": "closed"
+    },
+{
+          "id": "EV-611",
+      "date": "2026-12-11",
+      "commit": "Tools 77a5275 (+ 0ebcda3)",
+      "repo": "Tools (opencode-sync)",
+      "layer": "ADVERSARY GATE - sampled tier-1 audit (post-hoc) on 0ebcda3: gate_20261211-061831",
+      "file-remediated": "opencode-sync/templates/enforcement_plugin.js.tpl + opencode-sync/tests/test_foreground_guard.mjs",
+      "caught": "The new foreground guard's empty-config branch. The auditor's finding was mechanically right and its premise was wrong: it observed that `{}` DENIED while the doc comment promised 'absent/empty config disables the guard entirely', and called that a contradiction. Restoring 'off' would have made the config file itself a bypass - the guard's own configuration able to switch it off - the fail-open failure mode measured the same day (a plugin that is absent fails open and looks exactly like one that passes). The owner ruled the contract, not the branch, is the hole: a guard that can be disabled by configuration is not a guard.",
+      "verification": "Two commits, each probed before the next: 0ebcda3 made a call that declares NO timeout deny (the harness's own 120 s default had hidden ten long foreground calls behind 'no-declared-timeout'); 77a5275 made absent/null/empty config fail CLOSED - deny - while background signals and whitelisted lookups still authorise. node --test opencode-sync/tests/test_foreground_guard.mjs 11/11 after each, plugin regenerated (rule at index.js:747), and the live guard then denied this session's own next foreground call, twice (a no-timeout call and a 260 s sleep).",
+      "status": "closed"
+    },
+{
+          "id": "EV-612",
+      "date": "2026-12-11",
+      "commit": "Tools f5c16ab",
+      "repo": "Tools (autoland, openrouter-observability)",
+      "layer": "ADVERSARY GATE - sampled tier-1 audits (post-hoc): gate_20261206-141233 HIGH, gate_20261207-012233, gate_20261207-041934, gate_20261207-050710",
+      "file-remediated": "openrouter-observability/poller.py + tests/test_orobs_poller.py, autoland/presence.py + test_presence.py, autoland/tiering.py + test_tiering.py, autoland/negotiation.py",
+      "caught": "Four BLOCKs still real at HEAD, triaged out of an 80-row audit log (48 CLEAR / 18 BLOCK / 7 WARN / 7 REJECTED). HIGH (141233): the OTLP span carried the OpenRouter generation id ('gen-...') as traceId; OTLP trace ids are 32 hex characters, so Langfuse rejected the span while the poller marked the record processed and never retried. (012233): presence._fold called .get on a non-dict row and on a truthy non-dict payload before its try, so one malformed row raised AttributeError instead of being counted. (041934): tiering._entry_ok validated only key NAMES, so a truthy non-string prefix (\"path_prefix\": 1) reached str.startswith and len() and exited with a traceback instead of a verdict. (050710): the negotiation CLI block documented ack|object|retract ... [--reason X] while ack's parser accepts only --note, so the documented ack invocation died in argparse.",
+      "verification": "Each verified against HEAD before editing (G35), one RED-first test per finding added: the OTLP traceId is 32 lowercase hex, stable across a re-post, distinct per record, with openrouter_id retained in the span metadata for the feed -> poller JOIN; _fold counts a non-dict row and a non-dict payload without raising; a non-string prefix is never honored and never raises; the documented ack form parses. pytest autoland/test_tiering.py autoland/test_presence.py -q -> 18 passed; python openrouter-observability/tests/test_orobs_poller.py -> Ran 36 tests, OK. Landed Tools f5c16ab with a CLEAR note. Two December-4 dialogue.py BLOCKs adjudicated stale: later CLEAR rows on the same files, no re-fix (G35).",
+      "status": "closed"
     }
   ]
 }
