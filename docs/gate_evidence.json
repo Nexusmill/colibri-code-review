@@ -9018,6 +9018,17 @@
       "caught": "Four BLOCKs still real at HEAD, triaged out of an 80-row audit log (48 CLEAR / 18 BLOCK / 7 WARN / 7 REJECTED). HIGH (141233): the OTLP span carried the OpenRouter generation id ('gen-...') as traceId; OTLP trace ids are 32 hex characters, so Langfuse rejected the span while the poller marked the record processed and never retried. (012233): presence._fold called .get on a non-dict row and on a truthy non-dict payload before its try, so one malformed row raised AttributeError instead of being counted. (041934): tiering._entry_ok validated only key NAMES, so a truthy non-string prefix (\"path_prefix\": 1) reached str.startswith and len() and exited with a traceback instead of a verdict. (050710): the negotiation CLI block documented ack|object|retract ... [--reason X] while ack's parser accepts only --note, so the documented ack invocation died in argparse.",
       "verification": "Each verified against HEAD before editing (G35), one RED-first test per finding added: the OTLP traceId is 32 lowercase hex, stable across a re-post, distinct per record, with openrouter_id retained in the span metadata for the feed -> poller JOIN; _fold counts a non-dict row and a non-dict payload without raising; a non-string prefix is never honored and never raises; the documented ack form parses. pytest autoland/test_tiering.py autoland/test_presence.py -q -> 18 passed; python openrouter-observability/tests/test_orobs_poller.py -> Ran 36 tests, OK. Landed Tools f5c16ab with a CLEAR note. Two December-4 dialogue.py BLOCKs adjudicated stale: later CLEAR rows on the same files, no re-fix (G35).",
       "status": "closed"
+    },
+    {
+      "id": "EV-613",
+      "date": "2026-12-11",
+      "commit": "Nexusmill 3b2c1dbb",
+      "repo": "Nexusmill (tools/arcbox GUI)",
+      "layer": "ADVERSARY GATE - pre-commit review BLOCK (gate_20261211-122224, tier-1+tier-2)",
+      "file-remediated": "tools/arcbox/arcbox-gui.py",
+      "caught": "HIGH: GET /h3out served binary artifacts via _send(200, data.decode('latin-1'), ctype) whose _send re-encodes body.encode() as UTF-8, so every byte >= 0x80 became two bytes - a well-formed response with corrupted, unplayable media, the feature's main output. MEDIUM x2: (a) h3_start had no lock, so two concurrent POST /api/h3gen could both pass h3_running() and spawn two GPU jobs, the second orphaning the first from Stop; (b) the sd.cpp branch validated cfg and lora then dropped them (hardcoded --cfg-scale 1.0, no LoRA), so a changed setting was silently ignored while the panel reported success.",
+      "verification": "All three fixed in the same file: _send_bytes() writes raw bytes and /h3out uses it (artifact fetch sha256 == on-disk sha256, 38260 bytes after the fix); H3_LOCK.acquire(blocking=False) wraps start/stop (concurrent double POST -> [200, 400] 'a generation job is already running'); sd.cpp passes --cfg-scale str(cfg) and rejects lora != 1.0 with a 400 naming the reason. Re-deployed (repo == box sha256 0e165275...), py_compile and service active, re-ran the gate: CLEAR note for 3b2c1dbb.",
+      "status": "closed"
     }
   ]
 }
