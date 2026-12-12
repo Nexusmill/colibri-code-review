@@ -1,0 +1,38 @@
+{
+ "type": "CLEAR",
+ "commit": "07bc3e067f6f6ef45bff595307586924bb0df4c1",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261212-095348",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "88db7388756c23fe70d63969218918bcdf496bd5eccfeff9ea0ef37ed4a609b1",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261212-095345",
+   "artifact": ".adversary\\reviews\\gate_20261212-095345.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261212-095345.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 5889, 'completion_tokens': 2551, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nI reviewed the one staged file, `docs/gate_evidence.json`, and checked the change in its scoped windows and diff. The diff makes three kinds of change. First, it re-indents the opening braces of EV-611 and EV-612 from `{` to `    {`, with matching `id` indentation. These are whitespace-only edits that leave the JSON structure unchanged. Second, it adds EV-614 and EV-615 after EV-613, joined by a `},` separator. Third, the closing `}` and `]` of the array are unchanged context. Read together, these leave the file as valid JSON: each object is closed, commas separate the entries, and the array still closes with `]`. I found no duplicate ids, no stray comma, and no unbalanced brace in the visible hunks. The hunk header counts (`-9024,11 +9024,33`) could not be reconciled exactly from the excerpt, so I did not rely on them, and I raised nothing from that. The evidence text in EV-614 and EV-615 makes claims such as the `{'fixed': 4}` adjudication and the measured HTTP 403/200 results. These cannot be checked against code in this change, and the file is an evidence log rather than executable logic, so I report nothing about them. No code in the staged set is changed, so there are no callers or signatures to break. Nothing in the staged bytes is an instruction aimed at a reviewer.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261211-180231.md",
+  "outcomes": {
+   "fixed": 1
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261212-095345.md": {
+   "embedded": "d41a7daa80943ed0b244bbf1982af2c8160a9aa91f6bd30358581fd0e51bab98",
+   "disk": "d41a7daa80943ed0b244bbf1982af2c8160a9aa91f6bd30358581fd0e51bab98"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "256b8433a8a2cbd1ea154a0801ecced71ef21256799cbb94b80a1c29dbe21782",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "dsKbpuU9WEUfcT47y8995s/1IDCzmciZqfb0h/4yuPmqnVtF9QRxSJQBnMzEe/OQ80Ju8uar1JkPvxrpk6t8Aw==",
+ "mac": "0e5a57a844e3ce611db0a0d04915e6181e98d8189178e80d10ac645076673ef7"
+}
