@@ -9051,6 +9051,61 @@
       "caught": "do_POST trusted `X-Arcbox: 1` as its CSRF defence on a server bound to 127.0.0.1. A page on any domain can DNS-rebind its own name to 127.0.0.1 and become SAME-ORIGIN to the control page, so the browser sends the custom header with no preflight and can POST /api/run with an arbitrary `custom` command (executed via `docker exec -d ... bash -lc`), plus start/stop/reset and /api/stopproc. The header comment claimed a CORS-preflight defence that only holds cross-origin.",
       "verification": "Host header validated on every request - reads included, since the page exposes the process table - against 127.0.0.1:8095 / localhost:8095, which rebinding cannot forge. Measured after deployment: GET /api/list with Host: evil.example -> 403, localhost:8095 -> 200; POST /api/start with the foreign Host and a valid X-Arcbox -> 403, real Host -> 200.",
       "status": "closed"
+    },
+    {
+      "id": "EV-616",
+      "date": "2026-12-12",
+      "commit": "Nexusmill 53925745",
+      "repo": "Nexusmill (knowdit categorizer)",
+      "layer": "ADVERSARY GATE - MEDIUM (methodology): gate_20261212-122414",
+      "file-remediated": "tools/knowdit_chain/emission_calibrator.py + docs/features_manifest.json + docs/remediation_manifest.json",
+      "caught": "The Web3Bugs 'external validation' resolved findings through the SAME contest registry that supplied the truth, so 'primary misroute 0/479' held by construction and validated nothing. It was presented as an external validation that passed its targets.",
+      "verification": "Claim relabeled definitional (714/714 resolved via contest_map, not a validation); the independent check is now computed at run time from the registry+crosswalk: 44 explicit DeFiLlama links, 40 covered, 37/40 agree with the Web3Bugs expert category (two sources).",
+      "status": "closed"
+    },
+    {
+      "id": "EV-617",
+      "date": "2026-12-12",
+      "commit": "Nexusmill 53925745",
+      "repo": "Nexusmill (knowdit categorizer)",
+      "layer": "ADVERSARY GATE - LOW (process): gate_20261212-122414",
+      "file-remediated": "tools/knowdit_chain/emission_calibrator.py + docs/features_manifest.json + docs/remediation_manifest.json",
+      "caught": "The calibration guard metric was redefined (subject_tag pair keys instead of the mixed category/fallback layer) in the same commit that reported its value rising 0.2694 -> 0.6810, with no comparability disclosure.",
+      "verification": "Output JSON carries definition_changed_2026_12_12 + a comparability note; no improvement claimed; the pre-change figure stays in results.md as a non-comparable reference. Spec amendment records the definition change.",
+      "status": "closed"
+    },
+    {
+      "id": "EV-618",
+      "date": "2026-12-12",
+      "commit": "Nexusmill 53925745",
+      "repo": "Nexusmill (knowdit categorizer)",
+      "layer": "ADVERSARY GATE - LOW (provenance): gate_20261212-122928",
+      "file-remediated": "tools/knowdit_chain/emission_calibrator.py",
+      "caught": "The result JSON hard-coded summary figures (714/714, 33.0%, 37/40, pre-change 0.2694) as if measured in the run; a rerun on different data would keep stale provenance text.",
+      "verification": "The accuracy string and the crosswalk check are now computed from this run's data (source_counts, _crosswalk_check); the pre-change constants were removed from the runtime JSON.",
+      "status": "closed"
+    },
+    {
+      "id": "EV-619",
+      "date": "2026-12-12",
+      "commit": "Nexusmill 53925745",
+      "repo": "Nexusmill (knowdit categorizer)",
+      "layer": "ADVERSARY GATE - LOW (dead code): gate_20261212-122025",
+      "file-remediated": "tools/knowdit_math/gt_categorizer.py + tools/knowdit_math/test_gt_categorizer.py",
+      "caught": "resolve_contest returned from the registry branch before the DeFiLlama crosswalk branch, making the documented third resolution layer unreachable.",
+      "verification": "Resolver reordered so a registry entry without a normalized category falls through to its explicit defillama_category; two tests pin the path (category None -> crosswalk; unmapped crosswalk -> None). A later round's 'fallback dead in practice' LOW was factually rebutted with the tests and the computed crosswalk contribution, and CLEARed.",
+      "status": "closed"
+    },
+    {
+      "id": "EV-620",
+      "date": "2026-12-12",
+      "commit": "work 4b67237",
+      "repo": "work (categorizer closure record)",
+      "layer": "ADVERSARY GATE - LOW (record consistency): gate_20261212-124757",
+      "file-remediated": "nexusmill/knowdit-categorizer-rules-remediation/state.json",
+      "caught": "The closure record read 'resolution 479/479 via contest_registry' while results.md read '714/714 via contest_map' - two different sets (the Web3Bugs rules-baseline set vs the calibration set) with no distinction.",
+      "verification": "The state command result now names the Web3Bugs 479 set and points to the calibration 714/714 in results.md; commit re-gated CLEAR.",
+      "status": "closed"
     }
   ]
 }
