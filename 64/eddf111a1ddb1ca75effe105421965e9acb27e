@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "64eddf111a1ddb1ca75effe105421965e9acb27e",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261212-125908",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "18952dcd97fee3eb0fa9041cad463db3d64d7ca3f4bb43b895f1cb9e9b060db6",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261212-125904",
+   "artifact": ".adversary\\reviews\\gate_20261212-125904.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261212-125904.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 12131, 'completion_tokens': 1430, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nReviewed the two staged files, both documentation and evidence-record changes with no executable code.\r\n\r\ndocs/GATE_EVIDENCE_DOCKET.md: The diff appends a new \"EV-616..620\" section after the EV-596 section. I checked that the heading is well-formed, that the section sits after the earlier entries in date order, and that the figures repeat consistently across entries (0.2694 -> 0.6810 in EV-617, 37/40 and 44 links in EV-616, the 479/714 sets in EV-620). The window does not show every EV id in the file, so I could not rule out an earlier EV-616 elsewhere. That is a limit of the window, not a finding.\r\n\r\ndocs/gate_evidence.json: The diff adds five objects (EV-616 through EV-620) to the array that ends near line 9111. I checked the JSON structure at the splice point: the prior object closes with `}`, the new objects are comma-separated, and the array closes with `]` and then the root `}`. Each object has the same keys as its neighbours (id, date, commit, repo, layer, file-remediated, caught, verification, status). The ids and dates are consistent with the docket text. The window does not show whether these ids already exist earlier in the array, so again no finding.\r\n\r\nNo logic, security, or data-safety defect is present in the bytes provided. The change is a docs-and-record addition with no callers or code paths affected.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261212-125904.md": {
+   "embedded": "8e85adf10d082b03855877146f73ce703e2f01326e086112507fe6bce99562c3",
+   "disk": "8e85adf10d082b03855877146f73ce703e2f01326e086112507fe6bce99562c3"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "0e5a57a844e3ce611db0a0d04915e6181e98d8189178e80d10ac645076673ef7",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "3FtmwO2/aI7ScsvNOOuHffO06Aho+MD5Blf6SDp9In3EgZ/AfNolqk5CuZR7X0y7lrwEz5NYn50wA7zAhRl3Cw==",
+ "mac": "4c86ebc5c70d9442f5fec2b4bfc4ef2e24fb06787451e51d3d89cd74783d9806"
+}
