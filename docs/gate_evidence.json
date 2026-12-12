@@ -8997,8 +8997,8 @@
       "verification": "Per-segment whitelist (split on && ; || | & newline, every segment must START with an entry at a word boundary), structured background flags + trailing `&` only, and segments carrying ` $ < > ( ) are never whitelisted. RED-first each round: 7/2 -> 9/9, then 9/2 -> 11/11 on the emitted plugin after regeneration. Landed Tools c12b444 with a CLEAR note. Also exposed a gate-infrastructure defect the same session: the tier-1 rung returned a bare 14-byte verdict deterministically (sha 9daf0bfa, the same response the gate's own source names from 2026-12-07/08), so the substance floor refused every tier-1 CLEAR; the owner authorized the ladder's tier-2 rung (ADVERSARY_MODEL) to proceed.",
       "status": "closed"
     },
-{
-          "id": "EV-611",
+    {
+      "id": "EV-611",
       "date": "2026-12-11",
       "commit": "Tools 77a5275 (+ 0ebcda3)",
       "repo": "Tools (opencode-sync)",
@@ -9008,8 +9008,8 @@
       "verification": "Two commits, each probed before the next: 0ebcda3 made a call that declares NO timeout deny (the harness's own 120 s default had hidden ten long foreground calls behind 'no-declared-timeout'); 77a5275 made absent/null/empty config fail CLOSED - deny - while background signals and whitelisted lookups still authorise. node --test opencode-sync/tests/test_foreground_guard.mjs 11/11 after each, plugin regenerated (rule at index.js:747), and the live guard then denied this session's own next foreground call, twice (a no-timeout call and a 260 s sleep).",
       "status": "closed"
     },
-{
-          "id": "EV-612",
+    {
+      "id": "EV-612",
       "date": "2026-12-11",
       "commit": "Tools f5c16ab",
       "repo": "Tools (autoland, openrouter-observability)",
@@ -9028,6 +9028,28 @@
       "file-remediated": "tools/arcbox/arcbox-gui.py",
       "caught": "HIGH: GET /h3out served binary artifacts via _send(200, data.decode('latin-1'), ctype) whose _send re-encodes body.encode() as UTF-8, so every byte >= 0x80 became two bytes - a well-formed response with corrupted, unplayable media, the feature's main output. MEDIUM x2: (a) h3_start had no lock, so two concurrent POST /api/h3gen could both pass h3_running() and spawn two GPU jobs, the second orphaning the first from Stop; (b) the sd.cpp branch validated cfg and lora then dropped them (hardcoded --cfg-scale 1.0, no LoRA), so a changed setting was silently ignored while the panel reported success.",
       "verification": "All three fixed in the same file: _send_bytes() writes raw bytes and /h3out uses it (artifact fetch sha256 == on-disk sha256, 38260 bytes after the fix); H3_LOCK.acquire(blocking=False) wraps start/stop (concurrent double POST -> [200, 400] 'a generation job is already running'); sd.cpp passes --cfg-scale str(cfg) and rejects lora != 1.0 with a 400 naming the reason. Re-deployed (repo == box sha256 0e165275...), py_compile and service active, re-ran the gate: CLEAR note for 3b2c1dbb.",
+      "status": "closed"
+    },
+    {
+      "id": "EV-614",
+      "date": "2026-12-12",
+      "commit": "Tools 3ad32fb",
+      "repo": "Tools (arcbox control page)",
+      "layer": "ADVERSARY GATE - LOW collapsed to BLOCK: gate_20261212-085712",
+      "file-remediated": "tools/arcbox/arcbox-gui.py + docs/remediation_manifest.json",
+      "caught": "models() cached the MODELS_DIR listing in a process-global with no expiry, so a model added after the first /api/models call stayed invisible to the launch panel and build_run rejected it as 'model not in catalog' until the GUI restarted. Found on the control-page redesign diff.",
+      "verification": "30 s TTL on the cache; the catalog re-reads while the owner is still looking at the page. Recorded in docs/remediation_manifest.json in the same commit; the gate's re-review adjudication reads {'fixed': 4} for that file's findings.",
+      "status": "closed"
+    },
+    {
+      "id": "EV-615",
+      "date": "2026-12-12",
+      "commit": "Tools 3ad32fb",
+      "repo": "Tools (arcbox control page)",
+      "layer": "ADVERSARY GATE - MEDIUM (security): gate_20261212-090620",
+      "file-remediated": "tools/arcbox/arcbox-gui.py + docs/remediation_manifest.json",
+      "caught": "do_POST trusted `X-Arcbox: 1` as its CSRF defence on a server bound to 127.0.0.1. A page on any domain can DNS-rebind its own name to 127.0.0.1 and become SAME-ORIGIN to the control page, so the browser sends the custom header with no preflight and can POST /api/run with an arbitrary `custom` command (executed via `docker exec -d ... bash -lc`), plus start/stop/reset and /api/stopproc. The header comment claimed a CORS-preflight defence that only holds cross-origin.",
+      "verification": "Host header validated on every request - reads included, since the page exposes the process table - against 127.0.0.1:8095 / localhost:8095, which rebinding cannot forge. Measured after deployment: GET /api/list with Host: evil.example -> 403, localhost:8095 -> 200; POST /api/start with the foreign Host and a valid X-Arcbox -> 403, real Host -> 200.",
       "status": "closed"
     }
   ]
