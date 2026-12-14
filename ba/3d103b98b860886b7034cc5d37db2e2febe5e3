@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "ba3d103b98b860886b7034cc5d37db2e2febe5e3",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261213-170020",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "dc82bdc9515a933d28227f18dc33dba103b11fdae81bee93fc96c2401cceff75",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261213-170016",
+   "artifact": ".adversary\\reviews\\gate_20261213-170016.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261213-170016.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 5117, 'completion_tokens': 3312, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nPreamble: I reviewed the single staged file, `docs/gate_evidence.json`, using the three hunks and the scoped windows provided. Hunk 1 (around line 1426, EV-077) and hunk 2 (around line 6857, the EV-451 row) only change how two characters are written. The old text used `\\u2026` and `\\u2014` escapes and the new text uses the literal `\u2026` and `\u2014` characters. Both forms parse to the same string, so the data is unchanged. Hunk 3 (around line 9101) appends a new object `arcbox-fp8-row-false-success` to the top-level array. I checked the hunk header: old 11 lines became new 23 lines, a net +12. That is consistent with the visible `+` lines once the closing `    }` of the previous object is read as replaced by `    },`, which leaves valid JSON: the previous object closes, a comma separates it from the new object, and the new object is last with `  ]` and `}` following. I checked whether the new row's `\"catch\"` key breaks anything. Other rows use `\"caught\"`, so the schema is inconsistent, but no consumer is visible in the window, so I cannot show a concrete breakage. I also left the claimed commit `a39d41f4` and the claimed proof of the fp8 fix unverified, because the bytes available here cannot confirm them. Nothing in the change introduces a parse error, a duplicate id, or a semantic change to existing rows.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261213-170016.md": {
+   "embedded": "8c52b9dd1a0d4b4f08f135e26639681dd0d5b90edc3a2d1cf441d71bde6c9348",
+   "disk": "8c52b9dd1a0d4b4f08f135e26639681dd0d5b90edc3a2d1cf441d71bde6c9348"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "4c86ebc5c70d9442f5fec2b4bfc4ef2e24fb06787451e51d3d89cd74783d9806",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "t1FKcF5Giv++AhzrF4MLAYmiuxdO10akVGchMkJlC6clZVn6vUpvar1dnzlieeXsQokUqSrWwRs/jm8Qm4axCg==",
+ "mac": "fed9f2797becab1be8c05e3bd7bbf48d402b9c5db1f60efbc4202fac92c027af"
+}
