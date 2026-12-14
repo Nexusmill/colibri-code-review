@@ -1431,7 +1431,7 @@
       "caught": "A FALSE refusal, twice, recorded because it is evidence about the layer: the tranche moved `_bounded_gunzip` from runtime/http_routes.py to security.bounded_gunzip so import-scip could share the gzip-bomb guard. Round 1 kept the old name bound with `from ..security import bounded_gunzip as _bounded_gunzip`; round 2 with a module-level `_bounded_gunzip = bounded_gunzip` assignment. The pre-check compares DEFINITIONS (def/class) between the old and new bytes, saw the def gone with six unstaged references in tests/test_v1_108_95.py, and refused before any review - both times, while that test file passed on both trees. Only staging the caller re-pointed (the test now imports the helper from its new home) let the review run.",
       "severity": "NONE (false positive of the layer) - the code was correct on all three trees",
       "author_initially": "Believed an import alias was a binding the check would honour; then believed an assignment would be. Neither is: the check is definition-based by design - Tools de3f953 added it after Tools 8245433 shipped exactly the hole where a reviewer never sees unstaged callers (EV-060) - and an alias is exactly what a reviewer cannot verify without the callers staged.",
-      "resolution": "tests/test_v1_108_95.py re-pointed to `from jcodemunch_mcp.security import bounded_gunzip as _bounded_gunzip` (one import statement; six usages unchanged) and staged; http_routes.py keeps the assignment alias for any other caller. Landed as jcodemunch-mcp d9f2521 after round 4 CLEAR (gate_20260913-201642.md). Lesson for the layer: a definition-based removed-symbol check treats `import \u2026 as` and `name = other` rebindings as removals; whether that is the right conservatism (it forces callers into the reviewed set, which is the point) or a gap (a move-with-alias is a common, safe refactor) is a Tools decision - recorded here as data, not as a verdict.",
+      "resolution": "tests/test_v1_108_95.py re-pointed to `from jcodemunch_mcp.security import bounded_gunzip as _bounded_gunzip` (one import statement; six usages unchanged) and staged; http_routes.py keeps the assignment alias for any other caller. Landed as jcodemunch-mcp d9f2521 after round 4 CLEAR (gate_20260913-201642.md). Lesson for the layer: a definition-based removed-symbol check treats `import … as` and `name = other` rebindings as removals; whether that is the right conservatism (it forces callers into the reviewed set, which is the point) or a gap (a move-with-alias is a common, safe refactor) is a Tools decision - recorded here as data, not as a verdict.",
       "refs": [
         "jcodemunch-mcp .adversary/reviews/ (rounds 1-2 wrote NO artifact - a REFUSED pre-check exits before the review; the captures are the session scratchpad gate_scipcap_r1.txt / gate_scipcap_r2.txt)",
         "jcodemunch-mcp .adversary/reviews/gate_20260913-200639.md (round 3 BLOCK, first round the pre-check let through)",
@@ -6862,7 +6862,7 @@
       "repo": "Nexusmill/fleet",
       "layer": "gate-review",
       "severity": "LOW",
-      "resolution": "severity derived 2026-11-12 from gate_20261111-133515.md after the named-bold finding form (`**Finding N \u2014 SEV \u2014 ...**`) was added to _parse_findings (Tools, 2026-11-12) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e",
+      "resolution": "severity derived 2026-11-12 from gate_20261111-133515.md after the named-bold finding form (`**Finding N — SEV — ...**`) was added to _parse_findings (Tools, 2026-11-12) - matches the handoff derivation; the round's fixes landed as Nexusmill 4e1bac9e",
       "author_initially": "not recorded by the authoring lane (parked row; metadata added by the landing tranche per the covenant)",
       "refs": [
         "paid ladder (@preset/gate-minimax-m3-1-flash on gate/adversary-review@3); battery junk/test_git_do_round_20261110.py (Nexusmill, 27/27 with T24-T35 RED-proven)"
@@ -9106,6 +9106,18 @@
       "caught": "The closure record read 'resolution 479/479 via contest_registry' while results.md read '714/714 via contest_map' - two different sets (the Web3Bugs rules-baseline set vs the calibration set) with no distinction.",
       "verification": "The state command result now names the Web3Bugs 479 set and points to the calibration 714/714 in results.md; commit re-gated CLEAR.",
       "status": "closed"
+    },
+    {
+      "id": "arcbox-fp8-row-false-success",
+      "date": "2026-12-13",
+      "repo": "Nexusmill",
+      "commit": "a39d41f4",
+      "severity": "MEDIUM",
+      "catch": "Gate tier-2, MEDIUM: the fp8 GUI rows ran only `systemctl start`, so with a 4bit profile holding that card and port the press reported 'started' while the unit could not bind - a false success on a GPU seat. The seat-variant script carried the same gap: only start:4bit released the card.",
+      "remediation": "start:fp8 now stops the unit, releases the card (selector + orphan rules) and then starts; both fp8 GUI rows route through the script. Proven in the exact scenario: 4bit live on :8289, then the fp8 row printed 'card1 free 31.68 GiB' and the unit came up active with health 200.",
+      "second_finding": "LOW, same commit: the router's docstring and README claimed streaming 'passes through untouched' while r.read() buffered the whole response. Now streams in 8KB chunks with flush() and copies content-encoding back.",
+      "status": "fixed",
+      "lesson": "A status button that returns success without proving the thing it started is worse than no button: it converts a visible failure into a silent one. The symptom was in the GUI row, the cause was in the script."
     }
   ]
 }
