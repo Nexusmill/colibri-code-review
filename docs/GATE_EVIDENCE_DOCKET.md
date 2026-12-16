@@ -1795,3 +1795,26 @@ fleet wedge-fix tranche (item fleet/submit-fix-empty-files-changed):
   passes post; targeted 9 passed; full suite 1786 passed / 16 deselected.
 - **Lesson.** A landed-test must prove presence, not absence of dirt - and widening a candidate set widens
   every latent decision rule inside it.
+
+## fleet-drop-landed-deletion-blind-spot (fleet, 2026-12-16, HIGH)
+
+Tier-1 sampled audit 20261207-083932 (audit_20261207-083800-a6d0abc9d3.md; item fleet/sampled-audit-backlog-adjudication),
+remediated in commit e696f8da1a70.
+
+- **Catch (HIGH).** `_drop_landed_sections` gated "landed" on HEAD-presence (`git cat-file -e HEAD:<f>`) + clean
+  status + a reverse-apply proof. A landed DELETION leaves the file ABSENT from HEAD, so `cat-file -e` failed,
+  the loop never reached the reverse-apply proof, and the deletion's section was kept - the next `submit_patch`
+  re-validated bytes that no longer apply ("already exists in working directory") and wedged the run (the
+  ce49ecc2de wedge shape, one commit later). G36-confirmed against current bytes 2026-12-16.
+- **Resolution.** HEAD-presence dropped from the landed gate: a clean worktree plus a successful reverse-apply
+  proof is the landed test. The reverse-apply core is unchanged - a fabricated-but-unapplied section still fails
+  it and is kept (gate_20261215-213214 contract preserved), and an addition against an absent file also fails it.
+  RED-first: test_drop_landed_sections_drops_a_landed_deletion failed on the pre-fix bytes (section kept
+  verbatim, exit 1) and passes after (1 passed); full fleet battery 1787 passed / 16 deselected. G35 manifest
+  row 2026-12-16 status 'fixed' in fleet/docs/remediation_manifest.json (same commit).
+- **Sibling (verified-stale, no re-fix).** Audit 20261125-100948 (traditional-diff false-success in
+  _accumulate_patch) was already fixed as C12/C16/C18 in the 2026-11-29/30 tranches; the C12 sibling invariant
+  tests re-ran green (2 passed). Recorded, not re-fixed.
+- **Lesson.** A landed gate must hold for EVERY shape the diff can take: a landed deletion removes the file from
+  HEAD, so any HEAD-presence precondition excludes it. The reverse-apply proof (changes are PRESENT) is the
+  shape-independent test - drop redundant preconditions rather than special-casing each shape.

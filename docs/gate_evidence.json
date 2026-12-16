@@ -9130,6 +9130,18 @@
       "second_finding": "",
       "status": "fixed",
       "lesson": "A 'landed' test must prove the changes are PRESENT, not merely that the worktree is clean: HEAD-presence + dirty-free also describes a patch recorded but never applied. Widening a candidate set (list -> every diff section) widens every latent decision rule inside it - re-audit inherited tests when widening scope."
+    },
+    {
+      "id": "fleet-drop-landed-deletion-blind-spot",
+      "date": "2026-12-16",
+      "repo": "fleet",
+      "commit": "e696f8da1a70",
+      "severity": "HIGH",
+      "catch": "Fleet tier-1 sampled audit 20261207-083932 (.adversary/reviews/audit_20261207-083800-a6d0abc9d3.md, item fleet/sampled-audit-backlog-adjudication): _drop_landed_sections gated 'landed' on HEAD-presence (git cat-file -e HEAD:<f>) + clean status + a reverse-apply proof. A landed DELETION leaves the file ABSENT from HEAD, so cat-file -e failed, the loop never reached the reverse-apply proof, and the deletion's section was kept - the next submit_patch re-validated bytes that no longer apply ('already exists in working directory') and wedged the run (the ce49ecc2de wedge shape, one commit later). G36-confirmed against current bytes 2026-12-16.",
+      "remediation": "HEAD-presence is dropped from the landed gate: a clean worktree plus a successful reverse-apply proof (git apply --check --reverse of the section) is the landed test. The reverse-apply proof is the conservative core and is unchanged - a fabricated-but-unapplied section still fails it and is kept (gate_20261215-213214 contract preserved), and an addition against an absent file also fails it. RED-first: tests/fleet/test_patch_accumulation.py::test_drop_landed_sections_drops_a_landed_deletion failed on the pre-fix bytes (section kept verbatim, exit 1) and passes after (1 passed). Full fleet battery 1787 passed / 16 deselected. G35 manifest row 2026-12-16 status 'fixed' in fleet/docs/remediation_manifest.json (same commit).",
+      "second_finding": "",
+      "status": "fixed",
+      "lesson": "A landed gate must hold for EVERY shape the diff can take: a landed deletion removes the file from HEAD, so any HEAD-presence precondition excludes it. The reverse-apply proof (changes are PRESENT) is the shape-independent test - drop redundant preconditions rather than special-casing each shape. The sibling 20261125-100948 audit row (traditional-diff false-success) was verified-stale: already fixed as C12/C16/C18 with green sibling invariant tests - never re-fix."
     }
   ]
 }
