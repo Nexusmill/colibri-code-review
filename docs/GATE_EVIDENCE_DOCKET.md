@@ -1818,3 +1818,19 @@ remediated in commit e696f8da1a70.
 - **Lesson.** A landed gate must hold for EVERY shape the diff can take: a landed deletion removes the file from
   HEAD, so any HEAD-presence precondition excludes it. The reverse-apply proof (changes are PRESENT) is the
   shape-independent test - drop redundant preconditions rather than special-casing each shape.
+
+## work-adjudication-identical-timestamps (2026-12-16, work 73cb9d9, MEDIUM)
+
+**Catch:** Gate round gate_20261216-101556 (tier-2 @preset/gate-haiku-55) on the registry adjudication tranche (item fleet/sampled-audit-backlog-adjudication): five appended verification entries across win5080, seat-capability, echo-injection, arcbox and knowdit state.json carried the IDENTICAL timestamp 2026-12-16T17:14:19+00:00 while describing different hosts/cwds - structurally valid under VERIFY_ARTIFACT (so --verify would accept them) but implausible as real execution; the record read as fabricated evidence. The probes WERE real (raw outputs in Nexusmill junk/r2b_work_triage2/3.txt); the single-script NOW stamp was the artifact - but a false-success signal that passes --verify is exactly the harm class the invariant names.
+
+**Remediation:** ADDRESSED, not rebutted: per-entry EXECUTION PROVENANCE notes added (evidence log paths + the triage runs' true completion windows 17:05:07Z / 17:06:34Z UTC from file mtimes), timestamp semantics relabeled record-write-time-under-one-stamp, knowdit amended_at clarified as a record-edit time. Round-2 review confirmed the entries 'carry timestamps' with no invariant break.
+
+**Source:** work/.adversary/reviews/gate_20261216-101556.md; in-session adjudication of the sampled tier-1 backlog (fleet run 9bda21c877 dispositions); evidence junk/r2b_work_triage2.txt / r2b_work_triage3.txt
+
+## work-adjudication-regex-concat-fix (2026-12-16, work 73cb9d9, MEDIUM)
+
+**Catch:** Gate round gate_20261216-101814 on the same tranche: the adjudication's OWN correction of the compaction-plan Step-1 regex was defective - tools/skill-gate-compaction-resets-stamps/plan.md holds the pattern as TWO joined fragments; fragment 1 ends `runGate\(\s*'compact',\s*\{`, so replacing fragment 2 with another full `runGate('compact', { session_id: sid })` shape made the joined pattern require a literal second runGate after the brace - it can never match the plan's own Step-3 sketch, so Step 4 could never pass against compliant code. The correction note claimed a fix the bytes did not deliver. (The original audit claim 20261123-132931 - inline String(e.data.sessionID) shape - was real; the first correction round fixed the wrong half of the concatenation.)
+
+**Remediation:** ADDRESSED: fragment 2 corrected to the continuation `\s*session_id:\s*sid\s*\}\)`; the joined pattern was compiled EXACTLY as the file holds it and searched against a subject built from the sketch - match PROVEN at the correction, negative control (wrong payload) clean. EOF PLAN-CORRECTION note rewritten to describe both rounds honestly.
+
+**Source:** work/.adversary/reviews/gate_20261216-101814.md; measurement evidence in the adjudication session log (junk/r2b_w4_out.txt: joined-pattern match True, negative control False)
