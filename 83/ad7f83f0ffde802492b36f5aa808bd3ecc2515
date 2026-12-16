@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "83ad7f83f0ffde802492b36f5aa808bd3ecc2515",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261216-094712",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "683b9a912084ee758d25104c578debd8f164c65fba9f08c608470218912b5dad",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261216-094708",
+   "artifact": ".adversary\\reviews\\gate_20261216-094708.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261216-094708.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 9170, 'completion_tokens': 1749, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nTwo staged files were reviewed; both are evidence records with no executable code.\r\n\r\n**docs/GATE_EVIDENCE_DOCKET.md:** The hunk appends a new section, \"fleet-drop-landed-deletion-blind-spot\", after the existing fleet-submit-fix entry. I checked the markdown structure, the heading level, and the consistency of figures with the prior entry (the prior battery was 1786 passed, this one 1787 passed, which is coherent). I also checked the logic the prose describes: a reverse-apply of a deletion section against a clean worktree where the file is absent should succeed, and a reverse-apply of an addition against an absent file should fail. Both match the stated behaviour. The referenced source changes to `_drop_landed_sections` and the test are not in the staged bytes, so I cannot verify the RED-first claims, the test counts, or the commit e696f8da1a70. Per scope, I emit no finding for those.\r\n\r\n**docs/gate_evidence.json:** The hunk appends one object to the `entries` array, after the existing fleet-submit-fix entry. I checked the JSON syntax at the seam: the previous final object's closing brace is followed by `},` and the new object closes with `}` before `]`, so the array remains well-formed. The new `id` is distinct from the entry shown in the window, and the field set matches the adjacent entries (id, date, repo, commit, severity, catch, remediation, second_finding, status, lesson). The `severity` value HIGH is a valid label. The earlier entry's `commit` still reads \"pending\", but that line is unchanged by this diff and is outside the change under review.\r\n\r\nNo staged content introduces a logic error, broken caller, or contract break that is visible in the provided bytes. The change is documentation-only, so there is no runtime path to refute.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261216-094708.md": {
+   "embedded": "8f62d99bae8c597932703db9e3bd998ac1ad02b84f6c5e8df6fbd5d1cad1c23e",
+   "disk": "8f62d99bae8c597932703db9e3bd998ac1ad02b84f6c5e8df6fbd5d1cad1c23e"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "d0b4c96fe02154b1c5c47194d6220370ac4e3b3f1b800e423766b6abb87f2ed1",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "JNMMhPVUVDmkPzZMlb7RTQSprkHzx1t7yRxWwu4E0y5N2MZFsThuE/Xmc4qQTVm4lPVS6pL4afEd028wt9i+Cg==",
+ "mac": "c0d6ff00dd5f37fca36a0e6930a56bcbf95e7181367c55941e9fd4d3c6b7f3d6"
+}
