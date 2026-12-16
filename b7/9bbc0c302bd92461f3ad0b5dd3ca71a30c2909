@@ -1,0 +1,38 @@
+{
+ "type": "CLEAR",
+ "commit": "b79bbc0c302bd92461f3ad0b5dd3ca71a30c2909",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261216-102406",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "2105853b5c832b3d02556377a0bfa1b59ebca37148bd3b749457c428aef4046a",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261216-102402",
+   "artifact": ".adversary\\reviews\\gate_20261216-102402.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261216-102402.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 9310, 'completion_tokens': 3817, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nReviewed both staged files.\r\n\r\n**docs/GATE_EVIDENCE_DOCKET.md:** The hunk at `@@ -1813,8 +1813,24 @@` appends three markdown sections after the `fleet-drop-landed-deletion-blind-spot` block: `work-adjudication-identical-timestamps`, `work-adjudication-regex-concat-fix` (the second heading is in the diff as `## work-adjudication-regex-concat-fix`), and their Catch/Remediation/Source paragraphs. I checked that the post-image line numbers line up with the hunk header, so the window shows the staged content and the sections are not duplicated. The existing EV-616 to EV-620 entries and the earlier sections are untouched. I checked the regex example in the second section: the markdown backslashes are single, and the JSON copy doubles them, which is the correct escaping. The commit reference `73cb9d9` matches the JSON. I found one inconsistency. The Catch paragraph of the timestamps section cites the evidence as `junk/r2b_work_triage2/3.txt`, while the Source line cites `junk/r2b_work_triage2.txt / r2b_work_triage3.txt`. These are two spellings of the same evidence pointers, so an auditor following one of them may not find the file the other names. This is a documentation accuracy issue only, with no runtime effect, so it is LOW.\r\n\r\n**docs/gate_evidence.json:** The hunk `@@ -9137,11 +9137,31 @@` closes the previous last entry with `},` and appends two objects, `work-adjudication-identical-timestamps` and `work-adjudication-regex-concat-fix`, each with the fields id, date, repo, commit, severity, catch, remediation, and source. The array's closing `]` and `}` are intact. The string escaping (`\\\\(`, `\\\\s*`, `\\\\}\\\\)`) is valid JSON. Both entries use `repo: \"work\"` and `commit: \"73cb9d9\"`, matching the docket. I could not verify uniqueness of the ids against the rest of the 1.2 MB file from the visible window, so I make no finding there.\r\n\r\nLOW (docs/GATE_EVIDENCE_DOCKET.md, work-adjudication-identical-timestamps section): the Catch paragraph cites `junk/r2b_work_triage2/3.txt` and the Source paragraph cites `junk/r2b_work_triage2.txt / r2b_work_triage3.txt`. Trigger: an auditor follows the path in the Catch paragraph and finds no such file, or follows the Source line and finds a different spelling. Impact: the evidence trail is harder to verify. The impact is informational and does not change any recorded result, so this is LOW.\r\n\r\nVERDICT: WARN"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261216-102250.md",
+  "outcomes": {
+   "cleared-unedited": 2
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261216-102402.md": {
+   "embedded": "27ff766cf007e04466d476ddc48065e858901d1e5323a76f0b44e58cdcaae596",
+   "disk": "27ff766cf007e04466d476ddc48065e858901d1e5323a76f0b44e58cdcaae596"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "c0d6ff00dd5f37fca36a0e6930a56bcbf95e7181367c55941e9fd4d3c6b7f3d6",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "Zlc5yCqvcft1AIiRqh8VGN4GYKUYpTCbyVqKs2YrFjm1MoF+Ra7+tzfsKIAu8rWaavII5UBUaEbtkzzaXdpMCw==",
+ "mac": "ef0103c4c537c2931d113b3e15e7cf243d0fd40ae65703d40fe60dd51c1102db"
+}
