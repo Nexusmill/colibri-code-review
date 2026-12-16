@@ -1776,3 +1776,22 @@ A new set-fans-curve.sh (CPU_OPT fan on the nct6799's own Smart Fan IV curve, pu
 - **EV-619 (LOW, dead code; gate_20261212-122025).** resolve_contest returned from the registry branch before the crosswalk branch, making the documented third layer unreachable. Reordered + two tests pin the path; a later "fallback dead in practice" LOW was factually rebutted with the tests and the computed crosswalk contribution, and CLEARed.
 - **EV-620 (LOW, record consistency; gate_20261212-124757, work repo).** The closure record read 479/479 via contest_registry while results.md read 714/714 via contest_map (two different sets). The state command now names the Web3Bugs 479 set and points to the calibration 714/714.
 - **Resolution.** Nexusmill 53925745 (protocol-first two-layer categorizer, 44 tests, pins 25/25, calibration primary -0.0565 DECORATION) + work 4b67237 (close, spec amendment, results). All commits gated CLEAR + notarized.
+
+
+## fleet-submit-fix-landed-proof - 2026-12-16 - fleet - submit_fix wedge tranche (1 gate-BLOCK round, LOW)
+
+Gate round gate_20261215-213214 (@preset/gate-haiku-55; model WARN collapsed to BLOCK by policy) on the
+fleet wedge-fix tranche (item fleet/submit-fix-empty-files-changed):
+
+- **Catch (LOW).** `_drop_landed_sections` decided "landed" from HEAD-presence + clean worktree alone, so a
+  recorded section never applied to the worktree (file already committed) dropped as landed and its pending
+  bytes were lost. The diff-authority delta widened the candidate set from the files_changed list to every
+  diff section, extending the class to seats that omit files_changed. Reachability unconfirmed from visible
+  bytes (reviewer's own rating); adjudicator anchored it on both tier rungs.
+- **Resolution.** Addressed in-tranche, not rebutted: the rebuttal path needs staged blobs and staging was
+  gated by a stale tier-3 broadcast from a lapsed session (releaser dead). Landed now requires a
+  reverse-apply proof (`git apply --check --reverse` of the section against the clean worktree) before
+  dropping; a failed proof keeps the section. RED-first test failed pre-hardening (dropped bytes printed),
+  passes post; targeted 9 passed; full suite 1786 passed / 16 deselected.
+- **Lesson.** A landed-test must prove presence, not absence of dirt - and widening a candidate set widens
+  every latent decision rule inside it.

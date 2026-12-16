@@ -9118,6 +9118,18 @@
       "second_finding": "LOW, same commit: the router's docstring and README claimed streaming 'passes through untouched' while r.read() buffered the whole response. Now streams in 8KB chunks with flush() and copies content-encoding back.",
       "status": "fixed",
       "lesson": "A status button that returns success without proving the thing it started is worse than no button: it converts a visible failure into a silent one. The symptom was in the GUI row, the cause was in the script."
+    },
+    {
+      "id": "fleet-submit-fix-landed-proof",
+      "date": "2026-12-16",
+      "repo": "fleet",
+      "commit": "pending (wedge tranche, this session)",
+      "severity": "LOW",
+      "catch": "Gate tier-2 round gate_20261215-213214 (@preset/gate-haiku-55, model WARN collapsed to BLOCK): in _drop_landed_sections the 'landed' test was HEAD-presence + clean worktree, so a recorded section never applied to the worktree (file already committed) dropped as landed and its pending bytes were lost. The diff-authority delta widened the candidate set from the files_changed list to EVERY diff section, extending the class to seats that omit files_changed. The reviewer rated it LOW because reachability could not be confirmed from the visible bytes; the adjudicator counted the same catch anchored on both tier rungs.",
+      "remediation": "Addressed in-tranche rather than rebutted (the --context rebuttal path needs staged blobs, and shared-index staging was gated by a stale tier-3 broadcast from a lapsed session whose only releaser - broadcaster retract - is dead): 'landed' now requires the section to REVERSE-APPLY against the clean worktree (git apply --check --reverse) before it drops; a failed proof keeps the section (conservative: never lose pending work). RED-first: test_drop_landed_sections_keeps_a_section_never_applied_to_the_worktree failed against pre-hardening bytes (dropped section printed), passes post. Targeted battery 9 passed; full fleet suite 1786 passed / 16 deselected / 0 failed.",
+      "second_finding": "",
+      "status": "fixed",
+      "lesson": "A 'landed' test must prove the changes are PRESENT, not merely that the worktree is clean: HEAD-presence + dirty-free also describes a patch recorded but never applied. Widening a candidate set (list -> every diff section) widens every latent decision rule inside it - re-audit inherited tests when widening scope."
     }
   ]
 }
