@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "8d0989b6de147e35a9faeed6795ec92627464055",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261215-225007",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "58798a71a8a82db4bc3a64ab8afb897e94d9b5a607c4cbd11cb7620e1c351352",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261215-225003",
+   "artifact": ".adversary\\reviews\\gate_20261215-225003.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261215-225003.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 10326, 'completion_tokens': 1777, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nThe staged change touches two files, both documentation-only. I checked each for correctness against the bytes visible in the review message.\r\n\r\n**docs/GATE_EVIDENCE_DOCKET.md:** The hunk appends a new section, \"fleet-submit-fix-landed-proof\", after the EV-616..620 block. It records a gate BLOCK (LOW) on `_drop_landed_sections` and a fix requiring `git apply --check --reverse` before a section is dropped. The section's claims about the fleet code, the RED-first test, and the suite counts (1786 passed / 16 deselected) cannot be checked, because the fleet source and test files are not in the provided windows. I found no inconsistency between the new section and the surrounding EV entries, and no broken markdown structure in the hunk.\r\n\r\n**docs/gate_evidence.json:** The hunk adds one object to the array, with the id `fleet-submit-fix-landed-proof`. The hunk header reads `-9113,11 +9113,23`. The added lines close the prior object with `},`, open the new object, and close it with `}` before `]`. That is valid JSON structure. The `\"commit\": \"pending (wedge tranche, this session)\"` value is a placeholder that the author should replace with a real sha later. It is informational and does not affect correctness of the file. The `\"repo\"`, `\"severity\"`, `\"status\"`, and `\"lesson\"` fields match the docket entry.\r\n\r\nNeither file contains executable code, so there is no call-site, signature, or runtime path that this change can break. The claimed fix itself lives in fleet code that is not part of this commit, so I cannot confirm its behavior from these bytes and I raise no finding about it. No defect is introduced or enabled by the staged change.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261215-225003.md": {
+   "embedded": "e081b030cc9597d54b01f4847823c3e0d43c6a2b6922d12610d4f8f291da8338",
+   "disk": "e081b030cc9597d54b01f4847823c3e0d43c6a2b6922d12610d4f8f291da8338"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "fed9f2797becab1be8c05e3bd7bbf48d402b9c5db1f60efbc4202fac92c027af",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "mKxE3KQOAhOcM7Qev+QkwLSoaBMsKrnC61XMUM66hdNGB5H5n+gGOYTGYudWmfq3mof71Pn/x1j9vrZ4Vz68Bw==",
+ "mac": "d0b4c96fe02154b1c5c47194d6220370ac4e3b3f1b800e423766b6abb87f2ed1"
+}
