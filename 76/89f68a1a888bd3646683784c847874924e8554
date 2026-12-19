@@ -1,0 +1,38 @@
+{
+ "type": "CLEAR",
+ "commit": "7689f68a1a888bd3646683784c847874924e8554",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261219-143542",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "7a102461d45cef17203c577cf5146311232b7284f69b95214aa9e66ee239f8ec",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261219-143537",
+   "artifact": ".adversary\\reviews\\gate_20261219-143537.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261219-143537.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 20442, 'completion_tokens': 2296, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.colibri_reviews/docs__gate_evidence.json__process__feb2ef76.md', 'docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nReviewed all three staged files.\r\n\r\n**`.colibri_reviews/docs__gate_evidence.json__process__feb2ef76.md`** is a process retrospective. I checked its internal arithmetic and cross-references against the other staged bytes. The 618 pre-existing entries plus the 3 added rows give 621, matching the stated parse-gate count. The three ids it names match the diff. It makes no manifest row and no clearance claim, which the repo doctrine allows. Its P2 line/column and char-offset claims refer to a repaired defect that is not present in the staged bytes, so I did not treat them as defects.\r\n\r\n**`docs/GATE_EVIDENCE_DOCKET.md`** adds three sections whose content mirrors the three JSON rows. I checked that the 12288 \u2192 13312 \u2192 14336 supersession chain is stated consistently in the disk-retention, 1mx1, and self-catch sections, and that the 1mx1 and 1mx2 queue values are described the same way throughout. The sections are append-only and do not alter earlier entries.\r\n\r\n**`docs/gate_evidence.json`** adds three objects to the `entries` array. The hunk at line 9157 shows the previous entry's `source` line without a trailing comma, followed by an added `},`. That closes the entry correctly, and the final added `}` is followed by the unchanged `]`. Backslashes are escaped as `\\\\`, the Windows path is written as `%LOCALAPPDATA%\\\\Win5080`, and the embedded quotes are single quotes, so no string terminates early. The JSON structure is valid as written.\r\n\r\nI found no logic, structural, or contract defect that this change introduces. Claims about gate rounds, valve counts, and live measurements cannot be checked from the provided bytes, so I did not report them.\r\n\r\nVERDICT: CLEAR"
+ },
+ "adjudication": {
+  "denial": "reviews/gate_20261219-142716.md",
+  "outcomes": {
+   "fixed": 2
+  },
+  "detail": ".adversary/adjudications.json"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261219-143537.md": {
+   "embedded": "261519634c8406d69368844111efe4db2b81206c81ca48e89a2234be39841bf6",
+   "disk": "261519634c8406d69368844111efe4db2b81206c81ca48e89a2234be39841bf6"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "ef0103c4c537c2931d113b3e15e7cf243d0fd40ae65703d40fe60dd51c1102db",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "HWv16NniL85inPHcE7vdACLSqc+DzsRQ4A4mPsRvf6+duKabrBggbfpYqrRTXdsK2NHNyvQI56YEM80o2BAyAw==",
+ "mac": "ab8fed8ffe869052a4ce3dcd23838740db08922d161cd646aa33c668be1160a9"
+}
