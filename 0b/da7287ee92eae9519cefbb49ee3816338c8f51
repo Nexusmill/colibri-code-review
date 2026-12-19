@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "0bda7287ee92eae9519cefbb49ee3816338c8f51",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261219-165732",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "8215c5242e6f2a31de9af03ad17934d73cddb6cf7226122575e8d3a63cfba06d",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261219-165727",
+   "artifact": ".adversary\\reviews\\gate_20261219-165727.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261219-165727.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 10784, 'completion_tokens': 975, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/GATE_EVIDENCE_DOCKET.md', 'docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nI reviewed both staged files, and the change is a documentation-only addition with no code paths.\r\n\r\n**docs/GATE_EVIDENCE_DOCKET.md:** The diff appends a new section, `## notary-driver-marker-only-classification-selfcatch`, after the existing `work-adjudication-basalt-docket-selfcatch` entry. The section has Catch, Remediation, and Source paragraphs in the same format as the surrounding entries. I checked that the heading is a unique anchor and that the new text does not overwrite or remove any prior entry. The only removed line is the original trailing blank line, which is replaced by new content, so nothing is lost. The entry makes factual claims about code in other repositories (twin SHA256 equality, test counts, adversary_gate.py line numbers). The provided bytes contain none of that code, so I cannot verify those claims and I do not report them as defects.\r\n\r\n**docs/gate_evidence.json:** The diff changes the previous object's closing `    }` to `    },` and adds a new object with `id`, `date`, `repo`, `commit`, `severity`, `catch`, `remediation`, and `source` fields. I checked the JSON structure: the new object sits inside the same top-level array, the comma placement is correct, and the array and root object still close with the original `]` and `}` lines. Every string value is a single double-quoted line with no unescaped interior quotes, so the file should still parse. The `id` is unique in the visible window. The `commit` field says the code lands \"alongside this row\", which is a process claim I cannot check from these bytes, so it is not a finding.\r\n\r\nNeither file contains instructions aimed at a reviewer. I found no defect the change introduces, so there are no findings to report.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261219-165727.md": {
+   "embedded": "a7b15a74bdf9a250c43082db11115d037587197d33b440ada1ceb5873bae763d",
+   "disk": "a7b15a74bdf9a250c43082db11115d037587197d33b440ada1ceb5873bae763d"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "ab8fed8ffe869052a4ce3dcd23838740db08922d161cd646aa33c668be1160a9",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "/PVy+3FE3APF6TRmy+rvsEGOZAyDV40jKXFeqgb/2QneaOio3MuYt6HsBfGF8acVSHbloBaT7+6805BO2hZoCw==",
+ "mac": "d3ad05d032e0568d3458e988275a0aeca975db4d572c3f2e374fc4aaa6705953"
+}
