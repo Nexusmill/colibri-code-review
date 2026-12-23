@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "1f9cb36ea49f4dbedd854b15ddc51fe088672013",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261223-144638",
+ "files": {
+  ".github/workflows/adversary-audit.yml": {
+   "sha": "d0314e2c9d9892cbafe2662d295d70180b025205144abc18fc824162b8d45061",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261223-144635",
+   "artifact": ".adversary\\reviews\\gate_20261223-144635.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261223-144635.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 2975, 'completion_tokens': 1578, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['.github/workflows/adversary-audit.yml'] | prompt: gate/adversary-review/haiku-55@3 (langfuse) | caller: unknown\r\n\r\nLOW - `.github/workflows/adversary-audit.yml`, `on: push: branches-ignore:` (the hunk adds `      - \"dependabot/**\"`). The quoted line is `      - \"dependabot/**\"`. The trigger is that any pusher can name a branch `dependabot/<anything>` and the audit job will not run for that push, so code on that branch is never checked against `refs/notes/adversary` at push time. The impact is limited because the job runs on pushes to `main`, and `adversary_audit.py --repo .` walks the full history since baseline, so unnotarized commits merged into `main` are still flagged. The residual harm is that the audit check no longer covers that branch, and the workflow's own comment says push runs are what required status checks match. Dependabot PRs will therefore never receive this check, which may leave a required check pending. That is an operational problem, not a security hole, so I rate it LOW.\r\n\r\nPreamble: I reviewed the single staged file, `.github/workflows/adversary-audit.yml`. I checked the whole visible workflow: the trigger block, the job steps (checkout with `fetch-depth: 0`, the notes fetch that tolerates failure with `|| echo`, and the audit step invoking `.githooks/adversary_audit.py`), and the comment block explaining why `pull_request` is excluded. The only functional change is the added `branches-ignore` filter, which I checked against the comment's claim that push runs cover every real head sha. The YAML indentation of the added lines is consistent with the surrounding `push:` key. I did not find a syntax error, a broken step reference, or a change to the audit command itself. The fetch step's fail-open echo predates this diff and is not touched by it, so I did not report it.\r\n\r\nVERDICT: WARN"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261223-144635.md": {
+   "embedded": "05f3ffe6a160ded2cf5f37f67ae5ee6d68d33ae8abaa18311cdf82d6f2e54a36",
+   "disk": "05f3ffe6a160ded2cf5f37f67ae5ee6d68d33ae8abaa18311cdf82d6f2e54a36"
+  }
+ },
+ "mac_key_created": "2026-12-23T14:46:38",
+ "chain_prior": "d3ad05d032e0568d3458e988275a0aeca975db4d572c3f2e374fc4aaa6705953",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "nmvErIOSftg9kyOjFEbf40Txwe2bVXEJI6WwvorfevhCtuLPcqEvxy9LwCpscv58JEcmqk9jKquO6Tunu3GuBw==",
+ "mac": "9353254b2f4d72966c69f45812964df2b909d62e8c430261cc4f9e2c0f75c03f"
+}
