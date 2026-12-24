@@ -1,0 +1,31 @@
+{
+ "type": "CLEAR",
+ "commit": "4f94551ed07c248a6aec810c8bf3e874096cd388",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261223-230204",
+ "files": {
+  "docs/gate_evidence.json": {
+   "sha": "030d24963c16d4d910509a2ac824d624ecd315d609e345830e7c4fedb7765579",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "CLEAR",
+   "when": "20261223-230201",
+   "artifact": ".adversary\\reviews\\gate_20261223-230201.md"
+  }
+ },
+ "artifacts": {
+  ".adversary\\reviews\\gate_20261223-230201.md": "model: @preset/gate-haiku-55 | provider: anthropic-messages | usage: {'prompt_tokens': 11087, 'completion_tokens': 1053, 'cached_tokens': 0, 'cost': 0} | scrubbed: 0 | ladder=cheap-pair sha=428f0c1c1209 | files: ['docs/gate_evidence.json'] | prompt: gate/adversary-review/haiku-55@3 (cache) | caller: unknown\r\n\r\nI reviewed one staged file, `docs/gate_evidence.json`, which is a JSON array of adjudication and evidence rows. The staged diff touches only the tail of that array: it adds a trailing comma to the existing `notary-driver-marker-only-classification-selfcatch` object and appends four new objects (`audit-20261221-win5080-gui-nonstring-rowid`, `audit-20261221-strata-seat-liveness`, `audit-20261222-anvil-lab-six-findings`, `audit-20261221-basalt-telemetry-arithmetic`), then closes the array with `  ]` and `}`. I checked the bracket and brace structure of the hunk, the comma placement between objects, and whether any string value contains an unescaped double quote or a backslash that would break parsing; none does, so the hunk looks like valid JSON. I also checked that every new key (`id`, `date`, `repo`, `commit`, `severity`, `catch`, `remediation`, `source`) matches the shape of the surrounding rows. The full file body is omitted from the window, so I cannot confirm that the four new `id` values are unique across the file or that the whole document parses; I am not reporting those as defects because the bytes needed to show them are absent. The remediation text claims verification runs (bash -n, stub checks, py_compile) that I cannot reproduce from the provided bytes, and I am treating them as author assertions rather than defects in this data change. No code is executed by this diff, so there is no runtime path to trace. Nothing in the visible hunk introduces a logic, security, or contract defect.\r\n\r\nVERDICT: CLEAR"
+ },
+ "artifacts_sha256": {
+  ".adversary\\reviews\\gate_20261223-230201.md": {
+   "embedded": "187e197f93d9ff2cb92f3eaefecc39fbeb999d58d36501ac3b9f3293c3c49b86",
+   "disk": "187e197f93d9ff2cb92f3eaefecc39fbeb999d58d36501ac3b9f3293c3c49b86"
+  }
+ },
+ "mac_key_created": "2026-10-09T07:25:41",
+ "chain_prior": "d3ad05d032e0568d3458e988275a0aeca975db4d572c3f2e374fc4aaa6705953",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "hDXisoAhXzir9ePdUGiBRyi8cmScKUYe67KnmsAPIx4WeGw/ND4Dwx2YnmEvXgEHDXHnV/0PuQAAbGIGSLrWCw==",
+ "mac": "65107d4c021192e3fc00377f33d9c4ccc3820be38c8b7e5c708c8676ce55c25d"
+}
