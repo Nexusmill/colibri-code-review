@@ -1,0 +1,24 @@
+{
+ "type": "CLEAR",
+ "commit": "a517ea555e89632206b3e98cb6b221f42f5c44e6",
+ "caller": "unknown",
+ "ladder": "ladder=cheap-pair sha=428f0c1c1209",
+ "when": "20261224-073701",
+ "files": {
+  ".github/workflows/adversary-audit.yml": {
+   "sha": "c82a2124e3741eadf902034acc3a031637177f249862289a3aeaedb8cf44427c",
+   "model": "@preset/gate-haiku-55",
+   "verdict": "WARN",
+   "when": "20261223-144800",
+   "artifact": ".adversary\\reviews\\gate_20261223-144800.md"
+  }
+ },
+ "artifacts": {},
+ "artifacts_sha256": {},
+ "mac_key_created": "2026-12-24T07:37:01",
+ "chain_prior": "65107d4c021192e3fc00377f33d9c4ccc3820be38c8b7e5c708c8676ce55c25d",
+ "sig_alg": "ed25519",
+ "sig_key_id": "e1d861e41bcdcfec",
+ "sig": "2WRdtJ/w3LS2EX91YHS6cic9fy0TcGpST0snpRBpRZz0cJZ4J1x1E0YVuUxRmEP6Q6ob7aQ82NxZfdHHDwf+AQ==",
+ "mac": "cb93ffa587ea67eb6f46dee26589e3ec93380bc63a223d1286a37d2096058105"
+}
