@@ -9202,6 +9202,46 @@
       "catch": "Tier-2 gate review of the round-1 notary-classification tranche (staged: _git_do.py, tools/git_do_only.py, worktree-gate/worktree_gate.py, 2 test files, manifest) returned BLOCK (artifact Tools/.adversary/reviews/gate_20261219-164445.md, response sha af2b5b1d4c947932ce211708a7bf214d229b04c2b57c6ff3e14e52189f3613c4, adjudicator CONFIRMED_ANCHOR 'findings stand'): both driver twins labeled a note-less landed commit as docs-only-exempt purely from the absence of record's 'note written' marker, never checking paths. Trigger: a code commit whose record run is rc=0-silent without a note (lost or misattributed) - cmd_record IS silent on its exempt path (adversary_gate.py:8349-8350, emits nothing), so the loud alarm was suppressed exactly where it matters, and the drivers disagreed with worktree_gate (which path-classifies). Finding stands on merits - no rebuttal; author-addressed.",
       "remediation": "ADDRESSED same session (2026-12-19): path-gated classification per the reviewer's suggested remedy - _missing_note_line(ours_short, record_text, paths) in both git_do_only.py twins + resolver helpers (_load_gate_audit via env ADVERSARY_AUDIT_MODULE -> GATE sibling -> <repo>/adversary-gate/ -> <repo>/.githooks/, config-first per G47), inline path-gating in both _git_do.py copies via rel_paths; any classifier doubt falls LOUD (AC3 preserved). G11 correction: the round-1 comment misquoted a source comment as record output. RED-first: pins re-cut to the 3-arg signature + 2 new round-2 pins, observed failing (3x TypeError + seam absent) before the fix; fresh battery 29/29 passed RC 0; twins SHA256-identical (prefix 5E714605B036D0BC); py_compile x4 RC 0. G41 contract: Nexusmill junk/fix_contracts/notary-path-classification-round2-20261219.md. Manifest addendum rows land in the same commits (Tools + Nexusmill).",
       "source": "Tools/.adversary/reviews/gate_20261219-164445.md; .adversary/adjudication_20261219-164445; .adversary/runs/ea2fcb682da94aeabb97171474c120fc.jsonl; adversary_gate.py:8336-8394 + :8538 measured directly; owner directive 2026-12-19 (work the false alarm until fixed)."
+    },
+    {
+      "id": "audit-20261221-win5080-gui-nonstring-rowid",
+      "date": "2026-12-23",
+      "repo": "Nexusmill",
+      "commit": "audit-fix tranche (same commit as this row)",
+      "severity": "MEDIUM",
+      "catch": "Sampled tier-1 post-hoc audit of landed commit 241e28d4 (tree 4c3f201e9c) returned BLOCK: tools/win5080/win5080-gui.py run_action called row_id.startswith('basalt-') before the try/except, raising AttributeError for a non-string row_id instead of returning its documented (ok, output) tuple (artifact .adversary/reviews/audit_20261221-090721-4c3f201e9c.md).",
+      "remediation": "ADDRESSED 2026-12-23 by subagent on the Muse seat: isinstance(row_id, str) guard at the top of run_action returning (False, 'invalid row_id'); verified py_compile and direct non-string/valid-string calls (report in subagent session).",
+      "source": ".adversary/reviews/audit_20261221-090721-4c3f201e9c.md"
+    },
+    {
+      "id": "audit-20261221-strata-seat-liveness",
+      "date": "2026-12-23",
+      "repo": "Nexusmill",
+      "commit": "audit-fix tranche (same commit as this row)",
+      "severity": "MEDIUM",
+      "catch": "Sampled tier-1 post-hoc audit of landed commit cd299f8c (tree 8db8fb7359) returned BLOCK: tools/arcbox/arcbox-strata-seat.sh do_start printed success without a liveness check; do_stop printed stopped after 1 s regardless of SIGTERM outcome (artifact .adversary/reviews/audit_20261221-141332-8db8fb7359.md).",
+      "remediation": "ADDRESSED 2026-12-23: do_start checks $PY executable, polls child liveness ~5 s, errors rc 1 on immediate exit; do_stop waits ~10 s, SIGKILL fallback, verifies gone; bash -n + stub failure-path runs rc 1 with no success line.",
+      "source": ".adversary/reviews/audit_20261221-141332-8db8fb7359.md"
+    },
+    {
+      "id": "audit-20261222-anvil-lab-six-findings",
+      "date": "2026-12-23",
+      "repo": "Nexusmill",
+      "commit": "audit-fix tranche (same commit as this row)",
+      "severity": "MEDIUM",
+      "catch": "Sampled tier-1 post-hoc audit of landed commit 2cb04231 (tree 991a5a2197) returned BLOCK with 6 findings in tools/arcbox/arcbox-anvil-lab.sh: start/pid ownership false success, evm_revert false ignored in reset, --args instead of --constructor-args for forge create, --args for forge script (needs --sig), stale-PID trust, misleading 'no key material' comment with embedded public mnemonic (artifact .adversary/reviews/audit_20261222-083843-991a5a2197.md).",
+      "remediation": "ADDRESSED 2026-12-23: pid-aware wait_ready + occupied-port refusal, evm_revert true check with fresh-restart fallback, --constructor-args, deploy-script --sig <signature> [args...], anvil-identity check in pid_alive, truthful mnemonic comment; bash -n + 13/13 stub checks.",
+      "source": ".adversary/reviews/audit_20261222-083843-991a5a2197.md"
+    },
+    {
+      "id": "audit-20261221-basalt-telemetry-arithmetic",
+      "date": "2026-12-23",
+      "repo": "Nexusmill",
+      "commit": "audit-fix tranche (same commit as this row)",
+      "severity": "LOW",
+      "catch": "Sampled tier-1 post-hoc audit of landed commit 1f787f9d (tree e1cebfb53c) returned WARN: BASALT_MISTRAL_TELEMETRY.md V0 row label pass-chunks 6 vs Pass cell 9; prefill deficit arithmetic inconsistent with fixed free VRAM (artifact .adversary/reviews/audit_20261221-101739-e1cebfb53c.md).",
+      "remediation": "ADDRESSED 2026-12-23: V0 label annotated with the unresolved discrepancy (no surviving log settles 6 vs 9); cause paragraph rewritten to the prompt.cpp sizing formula without asserting unverifiable MiB figures.",
+      "source": ".adversary/reviews/audit_20261221-101739-e1cebfb53c.md"
     }
   ]
 }
